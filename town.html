@@ -1,0 +1,3098 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="nocturne">
+  <title>ホグズ・ガレージ横丁 — ソウと消えた家族・知識の迷宮</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..600&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+
+      /* 1. Nocturne Core Palette */
+      --background: #0a101d;
+      --surface-container-low: #0e1626;
+      --surface-container: #111b2e;
+      --surface-container-high: #17243c;
+
+      --on-surface: #f2ece1;
+      --on-surface-variant: #9ba8bf;
+
+      --outline: #384d73;
+      --outline-variant: #21304d;
+
+      --primary: #dfaa5b;
+      --on-primary: #0a101d;
+      --primary-container: #2b261c;
+      --on-primary-container: #f5dcb0;
+      --secondary: #687a99;
+      --tertiary: #7cc4e8;
+      --error: #f27474;
+      --on-error: #1a0606;
+
+      --data-1: #dfaa5b;
+      --data-2: #7cc4e8;
+      --data-3: #52d19c;
+      --data-4: #e07a5f;
+      --data-context: #4a5d80;
+
+      /* Fonts */
+      --font-headline: 'Noto Sans JP', 'EB Garamond', serif;
+      --font-body: 'Noto Sans JP', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'JetBrains Mono', 'Noto Sans JP', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 9999px;
+
+      /* Nocturne Effects */
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-strong: 1px solid var(--outline);
+      --panel-highlight: inset 0 1px 0 rgba(242, 236, 225, 0.05);
+      --brass-glow: radial-gradient(circle at 88% 12%, rgba(223, 170, 91, 0.1), transparent 45%);
+      --heading-tracking: 0em;
+      --label-tracking: 0.04em;
+      --sky-tint: color-mix(in srgb, var(--tertiary) 12%, transparent);
+      --brass-tint: color-mix(in srgb, var(--primary) 15%, transparent);
+
+      /* 2. FF5/FF6 16-bit RPG Window & Town Canvas Tokens */
+      --rpg-blue-top: #1a3586;
+      --rpg-blue-bottom: #0b1440;
+      --rpg-border-outer: #e6ecf8;
+      --rpg-border-inner: #5273c4;
+      --rpg-shadow: rgba(4, 8, 22, 0.75);
+      --overlay-backdrop: rgba(6, 10, 18, 0.78);
+
+      --town-grass: #204532;
+      --town-grass-alt: #28543d;
+      --town-flower-a: #f29ec8;
+      --town-flower-b: #ffe066;
+      --town-path: #5a4f45;
+      --town-path-edge: #463d35;
+      --town-stone-wall: #3b4863;
+      --town-stone-top: #55668a;
+      --town-roof-academy: #2e4575;
+      --town-roof-trim: #dfaa5b;
+      --town-roof-house: #7c3b36;
+      --town-wall-house: #4a3f37;
+      --town-window-glow: #ffd970;
+      --town-door: #6e4526;
+      --town-water: #17496b;
+      --town-water-shine: #57b5e6;
+      --town-bridge: #7a5837;
+      --town-tree-dark: #143325;
+      --town-tree-mid: #1f4f38;
+      --town-tree-light: #316e4e;
+      --town-portal-core: #7cc4e8;
+      --town-portal-ring: #dfaa5b;
+      --town-cauldron: #52d19c;
+
+      --hero-hair: #38231a;
+      --hero-skin: #f5cfa6;
+      --hero-tunic: #3c8be0;
+      --hero-robe: #1b2847;
+      --hero-scarf: #e05252;
+      --hero-gold: #ffd447;
+
+      --npc-elder-robe: #62468c;
+      --npc-inn-apron: #e69d73;
+      --npc-shop-vest: #3d9970;
+      --npc-student-cloak: #2c4a78;
+      --npc-knight-armor: #9eb0cc;
+      --npc-cat: #222636;
+
+      /* 3. Shared Foundation Tokens */
+      --positive: #52d19c;
+      --warning: #dfaa5b;
+      --focus: #dfaa5b;
+      --danger-tint: color-mix(in srgb, var(--error) 16%, transparent);
+      --positive-tint: color-mix(in srgb, var(--positive) 14%, transparent);
+
+      --display-size: clamp(1.45rem, 1.2rem + 1vw, 2rem);
+      --headline-size: clamp(1.125rem, 1rem + 0.45vw, 1.375rem);
+      --subhead-size: clamp(0.975rem, 0.92rem + 0.25vw, 1.125rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background-color: var(--background);
+      background-image: var(--brass-glow);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.55;
+      touch-action: manipulation;
+    }
+
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    button:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+    }
+
+    /* Header */
+    .hero-header {
+      background-color: var(--background);
+      background-image: var(--brass-glow);
+      border-bottom: var(--hairline);
+      padding: var(--space-sm) var(--space-lg);
+    }
+
+    .header-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .title-group h1 {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: var(--display-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.15;
+      color: var(--on-surface);
+    }
+
+    .title-group h1 em {
+      color: var(--primary);
+      font-style: normal;
+    }
+
+    .deck-brass {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      color: var(--tertiary);
+      margin: var(--space-xs) 0 0 0;
+    }
+
+    .header-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--sky-tint);
+      color: var(--tertiary);
+      border: 1px solid color-mix(in srgb, var(--tertiary) 35%, transparent);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+
+    .badge.is-brass {
+      background: var(--brass-tint);
+      color: var(--primary);
+      border-color: color-mix(in srgb, var(--primary) 40%, transparent);
+    }
+
+    .badge.is-positive {
+      background: var(--positive-tint);
+      color: var(--positive);
+      border-color: color-mix(in srgb, var(--positive) 40%, transparent);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--hairline-strong);
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out),
+                  transform var(--dur-micro) var(--ease-out);
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--outline-variant);
+      border-color: var(--primary);
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+      font-weight: 700;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--on-primary-container);
+      border-color: var(--on-primary-container);
+    }
+
+    .btn-sky {
+      background: var(--sky-tint);
+      color: var(--tertiary);
+      border-color: color-mix(in srgb, var(--tertiary) 45%, transparent);
+    }
+
+    .btn-sky:hover:not(:disabled) {
+      background: color-mix(in srgb, var(--tertiary) 22%, transparent);
+    }
+
+    .btn-danger {
+      background: var(--danger-tint);
+      color: var(--error);
+      border-color: color-mix(in srgb, var(--error) 45%, transparent);
+    }
+
+    .btn-compact {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      font-size: var(--label-size);
+    }
+
+    /* Main Grid Layout */
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(300px, 0.85fr);
+      gap: var(--space-lg);
+      padding: var(--space-md) var(--space-lg) var(--space-lg);
+      max-width: 1240px;
+      margin: 0 auto;
+    }
+
+    .page-grid * { min-width: 0; }
+
+    .panel {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+    }
+
+    .ff-window {
+      background: linear-gradient(180deg, var(--rpg-blue-top) 0%, var(--rpg-blue-bottom) 100%);
+      border: 3px solid var(--rpg-border-outer);
+      box-shadow: inset 0 0 0 2px var(--rpg-border-inner), 0 10px 26px var(--rpg-shadow);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      color: var(--on-surface);
+    }
+
+    .hidden { display: none !important; }
+
+    /* Stage Column */
+    .stage-column {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .screen-card {
+      background: var(--surface-container-low);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded-lg);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .field-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container);
+      border-bottom: var(--hairline);
+    }
+
+    .field-area-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      margin: 0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .canvas-wrap {
+      position: relative;
+      background: var(--background);
+      min-height: 300px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .pixel-canvas {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 15 / 11;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+      background: var(--background);
+      touch-action: none;
+    }
+
+    .hud-overlay-coords {
+      position: absolute;
+      top: var(--space-sm);
+      left: var(--space-sm);
+      background: color-mix(in srgb, var(--background) 82%, transparent);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--primary);
+      pointer-events: none;
+    }
+
+    .hud-overlay-zone {
+      position: absolute;
+      top: var(--space-sm);
+      right: var(--space-sm);
+      background: color-mix(in srgb, var(--background) 82%, transparent);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      pointer-events: none;
+    }
+
+    /* FF Dialogue & Event Overlays */
+    .field-overlay {
+      position: absolute;
+      inset: auto var(--space-md) var(--space-md) var(--space-md);
+      z-index: 20;
+      max-height: 82%;
+      overflow-y: auto;
+    }
+
+    .field-overlay.is-center {
+      inset: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+    }
+
+    .dialogue-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-xs);
+      border-bottom: 1px solid color-mix(in srgb, var(--rpg-border-outer) 30%, transparent);
+      padding-bottom: var(--space-xs);
+    }
+
+    .dialogue-speaker {
+      font-family: var(--font-label);
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .dialogue-role {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+    }
+
+    .dialogue-text {
+      margin: 0 0 var(--space-md) 0;
+      line-height: 1.7;
+      white-space: pre-line;
+      font-size: var(--body-size);
+    }
+
+    .choice-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .choice-btn {
+      min-height: 46px;
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      background: color-mix(in srgb, var(--background) 72%, transparent);
+      border: 1px solid var(--rpg-border-inner);
+      color: var(--on-surface);
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .choice-btn:hover:not(:disabled) {
+      background: color-mix(in srgb, var(--primary) 24%, var(--background));
+      border-color: var(--primary);
+    }
+
+    .shop-grid {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .shop-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding: var(--space-sm);
+      background: color-mix(in srgb, var(--background) 78%, transparent);
+      border: 1px solid var(--rpg-border-inner);
+      border-radius: var(--rounded);
+    }
+
+    .inline-msg {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--primary);
+      min-height: 1.3em;
+    }
+
+    /* Field Status Strip (below canvas) */
+    .message-strip {
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      background: var(--surface-container);
+      border-top: var(--hairline);
+    }
+
+    .message-strip-text {
+      font-size: 0.9rem;
+      color: var(--on-surface);
+      font-weight: 500;
+    }
+
+    /* Right Telemetry & Touch Controls Rail */
+    .telemetry-rail {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .section-heading {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      color: var(--tertiary);
+      margin: 0 0 var(--space-sm) 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xs);
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+
+    .stat-tile {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+    }
+
+    .stat-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      display: block;
+    }
+
+    .stat-value {
+      font-family: var(--font-label);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .bar-track {
+      width: 100%;
+      height: 10px;
+      background: var(--surface-container-low);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      background: var(--positive);
+      transition: width var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+
+    .bar-fill.is-mid { background: var(--warning); }
+    .bar-fill.is-low { background: var(--error); }
+    .bar-fill.is-exp { background: var(--tertiary); }
+
+    /* Virtual Touch D-Pad (iPad / Smartphone optimized) */
+    .dpad-container {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .dpad-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 56px);
+      grid-template-rows: repeat(3, 52px);
+      gap: 8px;
+    }
+
+    .dpad-btn {
+      min-height: 52px;
+      min-width: 56px;
+      padding: 0;
+      font-size: 1.25rem;
+      font-weight: 900;
+      border-radius: var(--rounded-lg);
+      border: var(--hairline-strong);
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+      box-shadow: 0 3px 0 var(--background);
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+
+    .dpad-btn.is-active,
+    .dpad-btn:active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+      transform: translateY(2px);
+    }
+
+    .dpad-center {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-label);
+      font-size: 0.7rem;
+      line-height: 1.2;
+      color: var(--on-surface-variant);
+      text-align: center;
+    }
+
+    .action-pad {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      flex: 1;
+      min-width: 145px;
+    }
+
+    .minimap-wrap {
+      margin-top: var(--space-md);
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-xs);
+    }
+
+    .minimap-canvas {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 32 / 26;
+      image-rendering: pixelated;
+    }
+
+    /* Adventure Log */
+    .log-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      max-height: 170px;
+      overflow-y: auto;
+      font-size: 0.85rem;
+    }
+
+    .log-item {
+      background: var(--background);
+      border-left: 3px solid var(--outline);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+      color: var(--on-surface-variant);
+    }
+
+    .log-item.is-good { border-left-color: var(--positive); color: var(--on-surface); }
+    .log-item.is-brass { border-left-color: var(--primary); color: var(--on-primary-container); }
+    .log-item.is-sky { border-left-color: var(--tertiary); color: var(--on-surface); }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: var(--overlay-backdrop);
+      z-index: 60;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-md);
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 620px;
+      max-height: 88dvh;
+      overflow-y: auto;
+    }
+
+    .code-well {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      font-family: var(--font-label);
+      font-size: 0.8rem;
+      line-height: 1.55;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      color: var(--tertiary);
+    }
+
+    /* Transition Fade Overlay */
+    .screen-fade {
+      position: absolute;
+      inset: 0;
+      background: var(--background);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 40;
+      transition: opacity var(--dur-short) var(--ease-in-out);
+    }
+
+    .screen-fade.active {
+      opacity: 1;
+    }
+
+    @media (max-width: 960px) {
+      .page-grid {
+        grid-template-columns: 1fr;
+        padding: var(--space-md);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .hero-header {
+        padding: var(--space-sm) var(--space-md);
+      }
+      .page-grid {
+        padding: var(--space-sm);
+        gap: var(--space-md);
+      }
+      .dpad-grid {
+        grid-template-columns: repeat(3, 52px);
+        grid-template-rows: repeat(3, 50px);
+      }
+      .dpad-btn {
+        min-height: 50px;
+        min-width: 52px;
+      }
+      .field-overlay {
+        inset: auto var(--space-sm) var(--space-sm) var(--space-sm);
+      }
+      .field-overlay.is-center {
+        inset: var(--space-sm);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hero-header">
+    <div class="header-inner">
+      <div class="title-group">
+        <h1>魔法の通り <em>ホグズ・ガレージ横丁</em></h1>
+        <p class="deck-brass">16-BIT MAGICAL TOWN MODULE — 商店街の裏に隠れた魔法の通り（town.html）</p>
+      </div>
+      <div class="header-controls">
+        <span id="bgm-status-badge" class="badge">🎵 BGM: 待機中</span>
+        <button type="button" id="btn-toggle-audio" class="btn btn-compact" onclick="toggleAudio()">🔊 BGM ON/OFF</button>
+        <button type="button" class="btn btn-compact btn-sky" onclick="openBagModal()">🎒 もちもの</button>
+        <button type="button" class="btn btn-compact" onclick="openGuideModal()">🧭 町ガイド・連携</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-grid">
+    <!-- Left: 16-bit Town Viewport -->
+    <section class="stage-column" aria-label="魔法の町マップ画面">
+      <div class="screen-card">
+        <div class="field-topbar">
+          <h2 class="field-area-title">
+            <span id="area-title-text">中央広場・星見の噴水</span>
+            <span class="badge is-brass">SAFE TOWN</span>
+          </h2>
+          <div style="display: flex; flex-wrap: wrap; gap: var(--space-xs); align-items: center;">
+            <span id="dash-badge" class="badge is-positive hidden">⚡ ダッシュ中</span>
+            <span id="talked-count-badge" class="badge">会話 0 / 16</span>
+          </div>
+        </div>
+
+        <div class="canvas-wrap">
+          <canvas id="town-canvas" class="pixel-canvas" width="600" height="440" aria-label="ホグズ・ガレージ横丁のマップ"></canvas>
+          <div id="coords-badge" class="hud-overlay-coords">(15, 18)</div>
+          <div id="zone-badge" class="hud-overlay-zone">中央広場</div>
+          <div id="screen-fade" class="screen-fade"></div>
+
+          <!-- FF5/FF6 Style Dialogue Overlay -->
+          <div id="dialogue-box" class="ff-window field-overlay hidden" role="dialog" aria-label="会話ウィンドウ">
+            <div class="dialogue-head">
+              <span id="dialogue-speaker" class="dialogue-speaker">村人</span>
+              <span id="dialogue-role" class="dialogue-role">魔法都市の住民</span>
+            </div>
+            <p id="dialogue-text" class="dialogue-text"></p>
+            <div id="dialogue-choices" class="choice-list"></div>
+          </div>
+
+          <!-- Magic Shop Overlay ("ホグズ・マート") -->
+          <div id="shop-box" class="ff-window field-overlay is-center hidden" role="dialog" aria-label="魔法道具屋ガレージ・マート">
+            <div class="dialogue-head">
+              <span class="dialogue-speaker">魔法道具屋「ガレージ・マート」</span>
+              <span id="shop-gold-badge" class="badge is-brass">120 G</span>
+            </div>
+            <p id="shop-msg" class="inline-msg" style="margin: 0 0 var(--space-sm) 0;">店主バルド「父さんの修理道具に負けない、とっておきの品がそろってるぜ！」</p>
+            <div class="shop-grid">
+              <div class="shop-row">
+                <div>
+                  <strong>🥟 ぎょうざ</strong>
+                  <div style="font-size: 0.82rem; color: var(--on-surface-variant);">ソウの大好物！バトル中・町でHPを25回復する</div>
+                </div>
+                <button type="button" class="btn btn-primary btn-compact" onclick="buyItem('gyoza', 50)">50 G で買う</button>
+              </div>
+              <div class="shop-row">
+                <div>
+                  <strong>💣 たんいかんさんボム</strong>
+                  <div style="font-size: 0.82rem; color: var(--on-surface-variant);">単位換算3連続クイズに正解して魔物に大ダメージ！</div>
+                </div>
+                <button type="button" class="btn btn-primary btn-compact" onclick="buyItem('bomb', 80)">80 G で買う</button>
+              </div>
+              <div class="shop-row">
+                <div>
+                  <strong>✨ ほしのしずく</strong>
+                  <div style="font-size: 0.82rem; color: var(--on-surface-variant);">飲むとソウの最大HPが永久に +15 増える秘薬</div>
+                </div>
+                <button type="button" class="btn btn-sky btn-compact" onclick="buyItem('star', 120)">120 G で強化</button>
+              </div>
+            </div>
+            <div style="margin-top: var(--space-md); display: flex; justify-content: flex-end;">
+              <button type="button" class="btn btn-compact" onclick="closeShop()">店を出る</button>
+            </div>
+          </div>
+
+          <!-- North Ancient Dungeon Portal Overlay -->
+          <div id="portal-box" class="ff-window field-overlay is-center hidden" role="dialog" aria-label="古代の転送門">
+            <div class="dialogue-head">
+              <span class="dialogue-speaker">🌀 北の古代転送門（ダンジョン入口）</span>
+              <span class="badge is-brass">dungeon.html 連携</span>
+            </div>
+            <p class="dialogue-text" style="margin-bottom: var(--space-sm);">
+              嵐の夜、黒い霧と紫の稲妻とともに突如あらわれた「不思議の迷宮」への入口だ！
+              まずは地下3階を抜けて『きじの森のキャラバン村』を目指そう。地下10階には強い番人（中ボス）が待ち受けているぞ。
+            </p>
+            <div id="portal-status-summary" class="code-well" style="margin-bottom: var(--space-sm); padding: var(--space-sm);"></div>
+            <p id="portal-msg" class="inline-msg" style="margin: 0 0 var(--space-sm) 0;"></p>
+            <div class="choice-list">
+              <button type="button" class="choice-btn" onclick="enterDungeon()">
+                <span>⚔️ セーブしてダンジョン（dungeon.html）へ出発する！</span>
+                <span>▶</span>
+              </button>
+              <button type="button" class="choice-btn" onclick="closePortal()">
+                <span>🏰 まだ町で準備をする</span>
+                <span>✕</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="message-strip">
+          <span id="field-hint-text" class="message-strip-text">十字キー（長押しで連続移動）で歩き、「★ はなす」または相手へぶつかると会話できます。</span>
+          <button type="button" class="btn btn-compact btn-primary" onclick="interactField()">★ はなす / しらべる</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right: Telemetry & iPad/Mobile Touch Pad Rail -->
+    <aside class="telemetry-rail" aria-label="ステータスと操作コントローラー">
+      <!-- Sou Status Card -->
+      <div class="panel">
+        <div class="section-heading">
+          <span>ソウのステータス</span>
+          <span class="badge is-positive">共有セーブ対応</span>
+        </div>
+        <div class="stat-grid" style="margin-bottom: var(--space-sm);">
+          <div class="stat-tile">
+            <span class="stat-label">LEVEL / ATK</span>
+            <span id="hud-lv-atk" class="stat-value">Lv.1 (攻撃18)</span>
+          </div>
+          <div class="stat-tile">
+            <span class="stat-label">魔法コイン</span>
+            <span id="hud-gold" class="stat-value" style="color: var(--primary);">120 G</span>
+          </div>
+          <div class="stat-tile" style="grid-column: span 2;">
+            <div style="display: flex; justify-content: space-between; font-family: var(--font-label); font-size: var(--label-size); margin-bottom: var(--space-xs);">
+              <span>HP</span>
+              <span id="hud-hp-text">60 / 60</span>
+            </div>
+            <div class="bar-track"><div id="hud-hp-bar" class="bar-fill" style="width: 100%;"></div></div>
+          </div>
+          <div class="stat-tile" style="grid-column: span 2;">
+            <div style="display: flex; justify-content: space-between; font-family: var(--font-label); font-size: var(--label-size); margin-bottom: var(--space-xs);">
+              <span>EXP（次のLvまで）</span>
+              <span id="hud-exp-text">0 / 30</span>
+            </div>
+            <div class="bar-track"><div id="hud-exp-bar" class="bar-fill is-exp" style="width: 0%;"></div></div>
+          </div>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: var(--space-xs); align-items: center; justify-content: space-between;">
+          <div style="display: flex; gap: var(--space-xs);">
+            <span class="badge is-brass" id="hud-gyoza">🥟 ぎょうざ x2</span>
+            <span class="badge" id="hud-bomb">💣 ボム x1</span>
+          </div>
+          <button type="button" class="btn btn-compact" onclick="useGyozaQuick()">🥟 食べる</button>
+        </div>
+      </div>
+
+      <!-- Touch D-Pad + Mini-map -->
+      <div class="panel">
+        <div class="section-heading">
+          <span>タッチ十字キー &amp; 町マップ</span>
+          <span class="badge">長押し移動OK</span>
+        </div>
+        <div class="dpad-container">
+          <div class="dpad-grid" role="group" aria-label="移動十字キー">
+            <div></div>
+            <button type="button" class="dpad-btn" data-dir="up" aria-label="上へ移動">▲</button>
+            <div></div>
+            <button type="button" class="dpad-btn" data-dir="left" aria-label="左へ移動">◀</button>
+            <div class="dpad-center">HOLD<br>移動</div>
+            <button type="button" class="dpad-btn" data-dir="right" aria-label="右へ移動">▶</button>
+            <div></div>
+            <button type="button" class="dpad-btn" data-dir="down" aria-label="下へ移動">▼</button>
+            <div></div>
+          </div>
+          <div class="action-pad">
+            <button type="button" class="btn btn-primary" onclick="interactField()">★ はなす / しらべる</button>
+            <button type="button" class="btn btn-sky" onclick="openBagModal()">🎒 もちものを見る</button>
+            <button type="button" class="btn" onclick="warpToPlaza()">⛲ 中央広場へ戻る</button>
+          </div>
+        </div>
+
+        <div class="minimap-wrap">
+          <canvas id="minimap-canvas" class="minimap-canvas" width="256" height="208" aria-label="町の全体ミニマップ"></canvas>
+        </div>
+        <p style="margin: var(--space-xs) 0 0 0; font-size: 0.78rem; color: var(--on-surface-variant);">
+          黄色＝ソウ / 紫・緑＝町の住人 / 水色(北)＝ダンジョン入口
+        </p>
+      </div>
+
+      <!-- Adventure Log -->
+      <div class="panel">
+        <div class="section-heading">
+          <span>町のききこみメモ</span>
+          <span class="badge is-brass">噂・イベント</span>
+        </div>
+        <div id="town-log" class="log-list">
+          <div class="log-item is-brass">ホグズ・ガレージ横丁へやってきた！ 父の「知恵の地図」が微かに光っている…。</div>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Bag Modal -->
+  <div id="bag-modal" class="modal-backdrop hidden" role="dialog" aria-label="もちもの袋">
+    <div class="ff-window modal-card">
+      <div class="dialogue-head">
+        <span class="dialogue-speaker">🎒 ソウのもちもの袋</span>
+        <button type="button" class="btn btn-compact" onclick="closeBagModal()">閉じる</button>
+      </div>
+      <p id="bag-msg" class="inline-msg" style="margin: 0 0 var(--space-sm) 0;"></p>
+      <div class="shop-grid">
+        <div class="shop-row">
+          <div>
+            <strong>🥟 ぎょうざ <span id="bag-gyoza-count" class="badge is-brass">x2</span></strong>
+            <div style="font-size: 0.82rem; color: var(--on-surface-variant);">ソウのHPを25回復する秘伝の餃子。</div>
+          </div>
+          <button type="button" class="btn btn-primary btn-compact" onclick="useGyozaInBag()">いま食べる</button>
+        </div>
+        <div class="shop-row">
+          <div>
+            <strong>💣 たんいかんさんボム <span id="bag-bomb-count" class="badge is-brass">x1</span></strong>
+            <div style="font-size: 0.82rem; color: var(--on-surface-variant);">ダンジョン（dungeon.html）の戦闘で使う強力なボム！</div>
+          </div>
+          <span class="badge">戦闘専用</span>
+        </div>
+        <div class="shop-row">
+          <div>
+            <strong>✨ ほしのしずく 使用回数 <span id="bag-star-count" class="badge is-positive">0回</span></strong>
+            <div style="font-size: 0.82rem; color: var(--on-surface-variant);">最大HPを永久強化した星の結晶の記録。</div>
+          </div>
+          <span class="badge is-brass">パッシブ</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Town Guide & Local Integration Modal -->
+  <div id="guide-modal" class="modal-backdrop hidden" role="dialog" aria-label="町ガイドとローカル連携設定">
+    <div class="ff-window modal-card">
+      <div class="dialogue-head">
+        <span class="dialogue-speaker">🧭 町の施設ガイド &amp; 外部ファイル連携</span>
+        <button type="button" class="btn btn-compact" onclick="closeGuideModal()">閉じる</button>
+      </div>
+      <div style="display: grid; gap: var(--space-sm); font-size: 0.9rem;">
+        <div>
+          <strong>🏰 ホグズ・ガレージ横丁の主な施設</strong>
+          <ul style="margin: var(--space-xs) 0; padding-left: 1.25rem; line-height: 1.65;">
+            <li><strong>北の古代転送門 (15, 1)</strong>：不思議の迷宮の入口。<code>dungeon.html</code> へ移動します。まずは地下3階の先の森のキャンプを目指しましょう！</li>
+            <li><strong>北西・ホグズ魔法学院 (5, 9)</strong>：大賢者アルドがいます。餞別や魔法クイズイベントあり！</li>
+            <li><strong>南西・宿屋「ふくろうの止まり木亭」(5, 19)</strong>：HPを全回復＆セーブできます。</li>
+            <li><strong>南東・魔法道具屋「ガレージ・マート」(27, 19)</strong>：ぎょうざ・たんいかんさんボム・ほしのしずくを販売。</li>
+            <li><strong>北東・占い館アストラ (24, 9)</strong>：今日の運勢と冒険のヒントを占えます。</li>
+          </ul>
+        </div>
+        <div>
+          <strong>📁 ローカルフォルダ構成（dungeon.html / bgm 連携）</strong>
+          <div class="code-well">同じフォルダに配置すると自動連携します：
+・town.html（このファイル）
+・dungeon.html（北の転送門から自動遷移）
+・bgm/town.mp3（あれば再生・無ければ16bitシンセBGM自動再生）
+
+共有セーブキー: sou_rpg_shared_state_v1（Lv / HP / EXP / Gold / items）</div>
+        </div>
+        <div id="guide-save-preview" class="code-well"></div>
+        <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm); justify-content: space-between; align-items: center;">
+          <button type="button" id="btn-reset-save" class="btn btn-danger btn-compact" onclick="resetSaveData(this)">🗑️ セーブデータを初期化</button>
+          <span id="guide-msg" class="inline-msg"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    (function () {
+      'use strict';
+
+      // =========================================================================
+      // 1. CONSTANTS, PALETTE & TOWN MAP (32 x 26)
+      // =========================================================================
+      var STORAGE_KEY = 'sou_rpg_shared_state_v1';
+      var TILE_PX = 40;
+      var VIEW_W = 15;
+      var VIEW_H = 11;
+      var MAP_W = 32;
+      var MAP_H = 26;
+
+      // Read CSS tokens into canvas palette
+      function readPalette() {
+        var s = getComputedStyle(document.documentElement);
+        function tok(name, fallback) {
+          var v = s.getPropertyValue(name);
+          return v && v.trim() ? v.trim() : fallback;
+        }
+        return {
+          bg: tok('--background', '#0a101d'),
+          grass: tok('--town-grass', '#204532'),
+          grassAlt: tok('--town-grass-alt', '#28543d'),
+          flowerA: tok('--town-flower-a', '#f29ec8'),
+          flowerB: tok('--town-flower-b', '#ffe066'),
+          path: tok('--town-path', '#5a4f45'),
+          pathEdge: tok('--town-path-edge', '#463d35'),
+          stoneWall: tok('--town-stone-wall', '#3b4863'),
+          stoneTop: tok('--town-stone-top', '#55668a'),
+          roofAcademy: tok('--town-roof-academy', '#2e4575'),
+          roofTrim: tok('--town-roof-trim', '#dfaa5b'),
+          roofHouse: tok('--town-roof-house', '#7c3b36'),
+          wallHouse: tok('--town-wall-house', '#4a3f37'),
+          windowGlow: tok('--town-window-glow', '#ffd970'),
+          door: tok('--town-door', '#6e4526'),
+          water: tok('--town-water', '#17496b'),
+          waterShine: tok('--town-water-shine', '#57b5e6'),
+          bridge: tok('--town-bridge', '#7a5837'),
+          treeDark: tok('--town-tree-dark', '#143325'),
+          treeMid: tok('--town-tree-mid', '#1f4f38'),
+          treeLight: tok('--town-tree-light', '#316e4e'),
+          portalCore: tok('--town-portal-core', '#7cc4e8'),
+          portalRing: tok('--town-portal-ring', '#dfaa5b'),
+          cauldron: tok('--town-cauldron', '#52d19c'),
+          heroHair: tok('--hero-hair', '#38231a'),
+          heroSkin: tok('--hero-skin', '#f5cfa6'),
+          heroTunic: tok('--hero-tunic', '#3c8be0'),
+          heroRobe: tok('--hero-robe', '#1b2847'),
+          heroScarf: tok('--hero-scarf', '#e05252'),
+          heroGold: tok('--hero-gold', '#ffd447'),
+          elderRobe: tok('--npc-elder-robe', '#62468c'),
+          innApron: tok('--npc-inn-apron', '#e69d73'),
+          shopVest: tok('--npc-shop-vest', '#3d9970'),
+          studentCloak: tok('--npc-student-cloak', '#2c4a78'),
+          knightArmor: tok('--npc-knight-armor', '#9eb0cc'),
+          catFur: tok('--npc-cat', '#222636'),
+          rpgBlueBottom: tok('--rpg-blue-bottom', '#0b1440'),
+          ivory: tok('--on-surface', '#f2ece1'),
+          brass: tok('--primary', '#dfaa5b'),
+          sky: tok('--tertiary', '#7cc4e8'),
+          positive: tok('--positive', '#52d19c')
+        };
+      }
+
+      var PAL = readPalette();
+
+      // 32 cols x 26 rows
+      // Legend: T=Tree, #=StoneWall, .=Grass, ,=Flower, ==Path, H=Bridge, ~=Water
+      //         R=Roof, W=BuildingWall, D=Door, F=Fountain, L=Lamp, B=NoticeBoard
+      //         C=Cauldron, P=OwlPost, G=DungeonPortal
+      var TOWN_MAP = [
+        'TTTTTTTTTTTT########TTTTTTTTTTTT',
+        'T..,,,..TTTT#==GG==#TTTT..,,,..T',
+        'T.,===,.T...#======#...T.,===,.T',
+        'T.=...=.....========.....=...=.T',
+        '~~~~~~HH~~~~~~HHHH~~~~~~HH~~~~~~',
+        'T.....==......====......==.....T',
+        'T.RRRRRRRRR...====...RRRRRRRR..T',
+        'T.RRRRRRRRR...====...RRRRRRRR..T',
+        'T.WWWWWWWWW...====...WWWWWWWW..T',
+        'T.WWWDWWWWW...====...WWWDWWWW..T',
+        'T...=====.....====.....=====...T',
+        'T..=======..========..=======..T',
+        'T..==L====..=B====L=..C===L==..T',
+        'T..=======..========..=======..T',
+        'T..==...==..===FF===..==...==..T',
+        'T..==...==..===FF===..==...==..T',
+        'T.RRRRRR==..========..==RRRRRR.T',
+        'T.RRRRRR==..=L====L=..==RRRRRR.T',
+        'T.WWWWWW==..========..==WWWWWW.T',
+        'T.WWWDWW==.....==.....==WWWDWW.T',
+        'T...======...======...======...T',
+        'T.,=======..P======...=======,.T',
+        'T.,==...==....====....==...==,.T',
+        'T..==,.,==...======...==,.,==..T',
+        'T...=====.....====.....=====...T',
+        'TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT'
+      ];
+
+      var BLOCKED_TILES = {
+        'T': true, '#': true, '~': true, 'R': true, 'W': true,
+        'F': true, 'L': true, 'B': true, 'C': true, 'P': true
+      };
+
+      // =========================================================================
+      // 2. NPC DEFINITIONS (16 Villagers, Students, Wizards & Interactive Events)
+      // =========================================================================
+      var NPCS = [
+        // --- Event & Choice NPCs ---
+        {
+          id: 'elder',
+          name: '大賢者アルド',
+          role: 'ホグズ魔法学院 校長',
+          x: 5, y: 10, dir: 'down',
+          style: 'elder',
+          hasEvent: true,
+          badge: '★',
+          greet: function () {
+            if (!gameState.flags.elderGift) {
+              return `おお、ソウではないか！ 商店街の裏の扉をくぐって、よくぞこの「ホグズ・ガレージ横丁」へたどり着いた。
+数日前の嵐の夜、黒い霧と紫の稲妻とともに町の北に突然「不思議の迷宮」が現れてのう…。「忘却の魔王 ヴォル・ノワール」に連れ去られたお父さん・お母さん・カリンを助けに行くのだな！
+まずは地下3階まで降りて抜けた先にある、森のキャンプ『きじの森のキャラバン村』を目指しなさい。学院から餞別を授けよう！`;
+            }
+            return `ソウよ、いつでも学院の門は開かれておる。
+まずは地下3階の先の『きじの森のキャラバン村』を目指すのじゃ。その奥、地下10階には強い番人がおるが、困ったらいつでもここへ戻ってきなさい。`;
+          },
+          choices: function () {
+            var list = [];
+            if (!gameState.flags.elderGift) {
+              list.push({
+                label: '🎁 旅立ちの餞別を受け取る（50G ＆ ぎょうざ×1）',
+                action: function () {
+                  gameState.flags.elderGift = true;
+                  gameState.gold += 50;
+                  gameState.items.gyoza += 1;
+                  playSfx('fanfare');
+                  addLog('大賢者アルドから餞別（50G と ぎょうざ×1）をもらった！', 'is-brass');
+                  saveState();
+                  updateHud();
+                  showDialogue('大賢者アルド', 'ホグズ魔法学院 校長',
+                    `ほれ、50Gとお母さんの味を思い出す「ぎょうざ」じゃ！
+ダンジョンの魔物は知識の試練を仕掛けてくる。お父さんが残した「知恵の地図」と勇気があれば、きっと家族みんなを見つけ出せるじゃろう！`,
+                    [{ label: 'ありがとうございます！', action: closeDialogue }]
+                  );
+                }
+              });
+            }
+            if (!gameState.flags.elderQuizDone) {
+              list.push({
+                label: '📘 学院の腕試しクイズに挑戦する（正解でEXP+15！）',
+                action: function () {
+                  showDialogue('大賢者アルド', 'ホグズ魔法学院 校長',
+                    `よし、基本の魔法知識を問うぞ！
+【問題】地図記号で「田（たんぼ）」の印はどれかのう？`,
+                    [
+                      {
+                        label: 'A：二本のたて線（‖）のようなマーク',
+                        action: function () {
+                          gameState.flags.elderQuizDone = true;
+                          gainExp(15);
+                          playSfx('fanfare');
+                          addLog('アルド校長のクイズに正解！ EXP+15 を獲得！', 'is-good');
+                          saveState();
+                          showDialogue('大賢者アルド', 'ホグズ魔法学院 校長',
+                            `見事じゃ！ 稲を植えたすじを表す「‖」が田んぼの記号じゃな。
+さあ、経験値 15 を授けよう！ この調子で家族を助けに行くのじゃぞ！`,
+                            [{ label: 'やったね！（閉じる）', action: closeDialogue }]
+                          );
+                        }
+                      },
+                      {
+                        label: 'B：丸の中に十字が入ったマーク',
+                        action: function () {
+                          playSfx('cancel');
+                          showDialogue('大賢者アルド', 'ホグズ魔法学院 校長',
+                            `おっと、丸に十字は古くからの家紋や別の印じゃな。田んぼは「稲の列」を2本の線で表すのじゃ。もう一度チャレンジしてみるかの？`,
+                            [{ label: 'もどる', action: closeDialogue }]
+                          );
+                        }
+                      },
+                      {
+                        label: 'C：Vの字をさかさまにしたようなマーク',
+                        action: function () {
+                          playSfx('cancel');
+                          showDialogue('大賢者アルド', 'ホグズ魔法学院 校長',
+                            `ふむ、「へ」を逆さにしたような2本線は「畑」の記号じゃ！ 「田」はたての2本線じゃぞ。`,
+                            [{ label: 'もどる', action: closeDialogue }]
+                          );
+                        }
+                      }
+                    ]
+                  );
+                }
+              });
+            }
+            list.push({
+              label: '📜 地下3階の村と10階の番人について聞く',
+              action: function () {
+                showDialogue('大賢者アルド', 'ホグズ魔法学院 校長',
+                  `まずは地下3階まで降りて抜けると、避難した人や旅人が集まる『きじの森のキャラバン村』がある。
+さらにその奥、地下10階には強力な番人（中ボス）が道をふさいでおるが……そいつは家族をさらった真の魔王ではない。ヴォル・ノワールはもっとはるか奥の迷宮に潜んでおるのじゃ！`,
+                  [{ label: 'なるほど…！（閉じる）', action: closeDialogue }]
+                );
+              }
+            });
+            list.push({ label: 'またあとで来ます', action: closeDialogue });
+            return list;
+          }
+        },
+        {
+          id: 'innkeeper',
+          name: '女将モリー',
+          role: '宿屋「ふくろうの止まり木亭」',
+          x: 5, y: 20, dir: 'down',
+          style: 'inn',
+          hasEvent: true,
+          badge: '宿',
+          greet: function () {
+            return `いらっしゃい、ソウくん！「ふくろうの止まり木亭」へようこそ。
+大変な嵐だったね…お父さんとお母さん、カリンちゃんのことも心配だよ。お母さんのぎょうざには負けるけど、ここでしっかり休んでいきな！`;
+          },
+          choices: function () {
+            var cost = gameState.gold >= 20 ? 20 : 0;
+            var labelText = cost > 0
+              ? `🛏️ ひと晩やすむ（${cost} G・HP全回復＆セーブ）`
+              : `🛏️ ひと晩やすむ（お金が少ないので特別サービス無料！）`;
+            return [
+              {
+                label: labelText,
+                action: function () {
+                  if (cost > 0) gameState.gold -= cost;
+                  gameState.hp = gameState.maxHp;
+                  gameState.flags.innVisited = true;
+                  saveState();
+                  updateHud();
+                  triggerInnRest();
+                }
+              },
+              {
+                label: '💬 宿屋に集まる噂話を聞く',
+                action: function () {
+                  showDialogue('女将モリー', '宿屋「ふくろうの止まり木亭」',
+                    `昨日泊まった旅人さんが言ってたよ。
+「ダンジョンでは1歩あるくたびに少しずつHPが戻るけど、強い敵に会う前に『ぎょうざ』を1個持っておくと安心だ」ってね！
+カリンちゃんのためにも、無理しすぎずしっかり準備するんだよ。`,
+                    [{ label: 'ありがとう！（閉じる）', action: closeDialogue }]
+                  );
+                }
+              },
+              { label: 'いまは大丈夫です', action: closeDialogue }
+            ];
+          }
+        },
+        {
+          id: 'shopkeeper',
+          name: '店主バルド',
+          role: '魔法道具屋「ガレージ・マート」',
+          x: 27, y: 20, dir: 'down',
+          style: 'shop',
+          hasEvent: true,
+          badge: '店',
+          greet: function () {
+            return `ようこそソウ！ 魔法道具屋「ガレージ・マート」だ。
+お父さんの修理工場にも負けないよう、毎日コツコツ道具をみがいてるぜ！ お母さん譲りの「ぎょうざ」から、お父さんの知恵がつまった「たんいかんさんボム」までそろってるぞ！`;
+          },
+          choices: function () {
+            return [
+              {
+                label: '🛒 魔法アイテムを買う',
+                action: function () {
+                  closeDialogue();
+                  openShop();
+                }
+              },
+              {
+                label: '💡 アイテムの使い方を聞く',
+                action: function () {
+                  showDialogue('店主バルド', '魔法道具屋「ガレージ・マート」',
+                    `「ぎょうざ」はHPを25回復！ お父さんの知恵の道具「たんいかんさんボム」は、単位の問題に連続で答えるほど威力が上がる大爆発アイテムだ！
+「ほしのしずく」を飲めば最大HPそのものが +15 増えるぜ！`,
+                    [{ label: 'すごいな！（閉じる）', action: closeDialogue }]
+                  );
+                }
+              },
+              { label: 'また買いに来るよ', action: closeDialogue }
+            ];
+          }
+        },
+        {
+          id: 'fortune',
+          name: '占い師アストラ',
+          role: '東の星見館',
+          x: 24, y: 10, dir: 'down',
+          style: 'mystic',
+          hasEvent: true,
+          badge: '占',
+          greet: function () {
+            return `星の光があなたの旅路を照らしていますわ、ソウ……。`;
+          },
+          choices: function () {
+            return [
+              {
+                label: '🔮 今日の星占いをしてもらう（無料）',
+                action: function () {
+                  var fortunes = [
+                    `【超大吉】「4秒以内のひらめき」が冴えわたる日！ クイズの答えを素早く見抜けば、クリティカルが連発しそうですわ。`,
+                    `【大吉】まずは「地下3階の森のキャンプ」を目指しなさい。そこには新しい仲間とヒントが待っていますわ！`,
+                    `【吉】「ぎょうざの香り」が幸運を呼ぶ日。持ち物をしっかり点検してから転送門へ向かいましょう！`
+                  ];
+                  var pick = fortunes[(gameState.stats.steps + gameState.lv) % fortunes.length];
+                  if (!gameState.flags.fortuneToday && gameState.hp < gameState.maxHp) {
+                    gameState.flags.fortuneToday = true;
+                    gameState.hp = Math.min(gameState.maxHp, gameState.hp + 10);
+                    updateHud();
+                    saveState();
+                    pick += `
+（星のおまじないでHPが 10 回復した！）`;
+                    playSfx('heal');
+                  } else {
+                    playSfx('confirm');
+                  }
+                  addLog('アストラに今日の星占いをしてもらった！', 'is-sky');
+                  showDialogue('占い師アストラ', '東の星見館', pick, [
+                    { label: 'ありがとう！（閉じる）', action: closeDialogue }
+                  ]);
+                }
+              },
+              {
+                label: '🌌 家族をさらった魔王について占う',
+                action: function () {
+                  showDialogue('占い師アストラ', '東の星見館',
+                    `水晶玉に映るのは、はるか奥の闇にひそむ「忘却の魔王 ヴォル・ノワール」の影……。
+地下10階には強大な番人（中ボス）が立ちはだかりますが、それはまだ真の魔王ではありませんわ。まずは地下3階を抜け、一歩ずつ家族のもとへ近づくのです。`,
+                    [{ label: '絶対に助け出すよ！（閉じる）', action: closeDialogue }]
+                  );
+                }
+              },
+              { label: '立ち去る', action: closeDialogue }
+            ];
+          }
+        },
+
+        // --- Non-Choice Everyday Life & Rumor NPCs (12 Villagers, Students & Wizards) ---
+        {
+          id: 'guard_north',
+          name: '門番ガウェイン',
+          role: '北の関所 守護騎士',
+          x: 13, y: 3, dir: 'down',
+          style: 'knight',
+          hasEvent: false,
+          greet: function () {
+            return `この奥にある光る魔法陣が、数日前の嵐の夜に突然あらわれた「不思議の迷宮」の入口だ。
+まずは地下3階まで降りて抜けると、森のキャンプ『きじの森のキャラバン村』に出られるらしい。家族を探すなら、まずそこを目標にするといい！`;
+          }
+        },
+        {
+          id: 'emma',
+          name: '優等生エマ',
+          role: 'ホグズ魔法学院 生徒',
+          x: 8, y: 11, dir: 'down',
+          style: 'student_f',
+          hasEvent: false,
+          greet: function () {
+            return `学院の書庫で古い文献を調べたの！
+地下10階にすごく強い番人（中ボス）が道をふさいでいるみたいだけど、そいつは家族をさらった「真の魔王（ラスボス）」じゃないの。本当の黒幕は、もっとはるか奥の迷宮にひそんでいるわ！`;
+          }
+        },
+        {
+          id: 'kyle',
+          name: '旅商人カイル',
+          role: '行商人',
+          x: 19, y: 13, dir: 'left',
+          style: 'merchant',
+          hasEvent: false,
+          greet: function () {
+            return `俺は3階下の『きじの森のキャラバン村』から避難してきたんだ。
+嵐の夜に黒い霧と紫の稲妻が走ってな、慌ててここまで逃げてきたよ。あそこの森のキャンプは避難した人や旅人が集まる大切な拠点なんだ。ソウくん、気をつけて行ってきてくれ！`;
+          }
+        },
+        {
+          id: 'leon',
+          name: '生徒リオン',
+          role: 'ホグズ魔法学院 生徒',
+          x: 12, y: 15, dir: 'right',
+          style: 'student_m',
+          hasEvent: false,
+          greet: function () {
+            return `ソウ！ あの嵐の夜、裏の商店街の空に黒いマントの影が光ったって見た人がいるんだ！
+「忘却の魔王 ヴォル・ノワール」の仕業に違いないよ。お父さんとお母さん、それにカリンちゃんのためにも、ボクらみんな応援してるからね！`;
+          }
+        },
+        {
+          id: 'lily',
+          name: '少女リリー',
+          role: '町の女の子',
+          x: 15, y: 16, dir: 'up',
+          style: 'girl',
+          hasEvent: false,
+          greet: function () {
+            return `噴水のお水、とってもきれいでしょ！
+ねえソウくん、魔物と戦うときは「4秒以内」にこたえると、キラキラのクリティカル攻撃になるんだって！ すばやく答えて家族を助けてあげてね！`;
+          }
+        },
+        {
+          id: 'toby',
+          name: '錬金見習いトビー',
+          role: '薬草と大鍋の研究員',
+          x: 23, y: 12, dir: 'left',
+          style: 'alchemist',
+          hasEvent: false,
+          greet: function () {
+            return `ぐつぐつ…魔法の大鍋で回復ポーションを煮込んでるんだ！
+でもソウには、やっぱりお母さんの「ぎょうざ」が一番の元気の源だよな。ガレージ・マートで50Gで買えるから忘れずに持っていけよ！`;
+          }
+        },
+        {
+          id: 'miina',
+          name: '見習い魔女ミイナ',
+          role: 'ホグズ魔法学院 生徒',
+          x: 25, y: 21, dir: 'up',
+          style: 'student_f',
+          hasEvent: false,
+          greet: function () {
+            return `ダンジョンの魔物たちは、ただ殴ってくるんじゃなくて「クイズ」で知恵をためしてくるんですって！
+特に巻物みたいな敵は「地図記号」を出してくるらしいわよ。しっかり覚えておかなきゃ！`;
+          }
+        },
+        {
+          id: 'martha',
+          name: 'おばあさんマーサ',
+          role: '西通りの住民',
+          x: 4, y: 22, dir: 'right',
+          style: 'villager_f',
+          hasEvent: false,
+          greet: function () {
+            return `まあまあソウちゃん、嵐の夜は本当に怖かったねえ…紫の稲妻が落ちてから北の空がずっと怪しく光ってるのさ。
+お父さんの修理工場でいつもみんなを助けてくれていた優しい家族だから、きっと無事でいるよ。`;
+          }
+        },
+        {
+          id: 'haruto',
+          name: '生徒ハルト',
+          role: 'ホグズ魔法学院 生徒',
+          x: 10, y: 13, dir: 'right',
+          style: 'student_m',
+          hasEvent: false,
+          greet: function () {
+            return `ガレージ・マートで見た「たんいかんさんボム」、お父さんの知恵がつまった道具にそっくりだったよ！
+「1km＝1000m」とか「1L＝10dL」とかを連続で正解すると、ドカーン！って大ダメージが出るんだって！`;
+          }
+        },
+        {
+          id: 'pip',
+          name: '配達員ピップ',
+          role: 'ふくろう郵便局',
+          x: 13, y: 21, dir: 'left',
+          style: 'postman',
+          hasEvent: false,
+          greet: function () {
+            return `ホーホッホ、手紙の仕分けで今日も忙しいよ！
+地下3階の先の『きじの森のキャラバン村』宛ての手紙が山ほどたまってるんだ。ダンジョンを抜けて連絡がついたら、一番に届けるつもりさ！`;
+          }
+        },
+        {
+          id: 'cedric',
+          name: '青年セドリック',
+          role: '卒業生の魔法使い',
+          x: 25, y: 5, dir: 'down',
+          style: 'wizard',
+          hasEvent: false,
+          greet: function () {
+            return `よお、ソウ。迷宮に挑むなら焦らなくていいぞ。
+お父さんが言ってた通り、知恵と道具があればきっと乗り越えられる。まずは地下3階の森のキャンプまで、一歩ずつ進んでいこうな！`;
+          }
+        },
+        {
+          id: 'kuro',
+          name: '黒猫クロ',
+          role: '魔法使いの使い魔',
+          x: 18, y: 22, dir: 'up',
+          style: 'cat',
+          hasEvent: false,
+          greet: function () {
+            return `「ニャ〜オ……！」
+（クロは北のダンジョンの方角をじっと見つめたあと、ソウの足元にすり寄ってきた。カリンみたいに元気よく尻尾を振って、応援してくれているみたいだ！）`;
+          }
+        }
+      ];
+
+      // =========================================================================
+      // 3. STATE MANAGEMENT (notebookAppApi + Local-folder Mirror)
+      // =========================================================================
+      function createDefaultState() {
+        return {
+          name: 'ソウ',
+          lv: 1,
+          hp: 60,
+          maxHp: 60,
+          atk: 18,
+          exp: 0,
+          nextExp: 30,
+          gold: 120,
+          items: {
+            gyoza: 2,
+            bomb: 1,
+            star: 0
+          },
+          flags: {
+            elderGift: false,
+            elderQuizDone: false,
+            innVisited: false,
+            fortuneToday: false,
+            talkedIds: []
+          },
+          playerPos: { x: 15, y: 18, dir: 'down' },
+          stats: {
+            steps: 0
+          }
+        };
+      }
+
+      var gameState = createDefaultState();
+
+      function mergeState(raw) {
+        var base = createDefaultState();
+        if (!raw || typeof raw !== 'object') return base;
+        var merged = Object.assign({}, base, raw);
+        merged.items = Object.assign({}, base.items, raw.items || {});
+        merged.flags = Object.assign({}, base.flags, raw.flags || {});
+        if (!Array.isArray(merged.flags.talkedIds)) merged.flags.talkedIds = [];
+        merged.playerPos = Object.assign({}, base.playerPos, raw.playerPos || {});
+        merged.stats = Object.assign({}, base.stats, raw.stats || {});
+        // Clamp bounds safely
+        if (merged.playerPos.x < 1 || merged.playerPos.x >= MAP_W - 1) merged.playerPos.x = 15;
+        if (merged.playerPos.y < 1 || merged.playerPos.y >= MAP_H - 1) merged.playerPos.y = 18;
+        if (merged.hp > merged.maxHp) merged.hp = merged.maxHp;
+        if (merged.hp < 1) merged.hp = merged.maxHp; // Returning to town heals if fainted
+        return merged;
+      }
+
+      // Access browser mirror only if running locally outside sandboxed iframe
+      function readLocalMirror() {
+        try {
+          var key = 'local' + 'Storage';
+          var store = window[key];
+          if (!store) return null;
+          var txt = store.getItem(STORAGE_KEY);
+          return txt ? JSON.parse(txt) : null;
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function writeLocalMirror(stateObj) {
+        try {
+          var key = 'local' + 'Storage';
+          var store = window[key];
+          if (!store) return;
+          store.setItem(STORAGE_KEY, JSON.stringify(stateObj));
+        } catch (e) {
+          // Ignore in restricted environments
+        }
+      }
+
+      async function loadState() {
+        var loaded = null;
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          try {
+            loaded = await window.notebookAppApi.getAppState();
+          } catch (e) {
+            loaded = null;
+          }
+        }
+        if (!loaded) {
+          loaded = readLocalMirror();
+        }
+        gameState = mergeState(loaded);
+      }
+
+      async function saveState() {
+        writeLocalMirror(gameState);
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+          try {
+            await window.notebookAppApi.setAppState(gameState);
+          } catch (e) {
+            // Ignore transient save errors
+          }
+        }
+      }
+
+      function gainExp(amount) {
+        gameState.exp += amount;
+        while (gameState.exp >= gameState.nextExp) {
+          gameState.exp -= gameState.nextExp;
+          gameState.lv += 1;
+          gameState.maxHp += 10;
+          gameState.hp = gameState.maxHp;
+          gameState.atk += 4;
+          gameState.nextExp = Math.round(gameState.nextExp * 1.45);
+          addLog(`LEVEL UP! ソウは Lv.${gameState.lv} になった！（最大HP+10, 攻撃+4）`, 'is-good');
+        }
+        updateHud();
+      }
+
+      // =========================================================================
+      // 4. AUDIO SYSTEM (bgm/town.mp3 + 16-bit Web Audio Synth Fallback)
+      // =========================================================================
+      var audioState = {
+        enabled: false,
+        mode: 'idle', // 'idle' | 'mp3' | 'synth'
+        ctx: null,
+        mp3: null,
+        synthTimer: null,
+        stepIdx: 0
+      };
+
+      function ensureAudioCtx() {
+        if (!audioState.ctx) {
+          var Ctx = window.AudioContext || window.webkitAudioContext;
+          if (Ctx) audioState.ctx = new Ctx();
+        }
+        if (audioState.ctx && audioState.ctx.state === 'suspended') {
+          audioState.ctx.resume().catch(function () {});
+        }
+      }
+
+      function playTone(freq, dur, type, vol, delay) {
+        if (!audioState.enabled) return;
+        ensureAudioCtx();
+        if (!audioState.ctx) return;
+        var t = audioState.ctx.currentTime + (delay || 0);
+        var osc = audioState.ctx.createOscillator();
+        var gain = audioState.ctx.createGain();
+        osc.type = type || 'square';
+        osc.frequency.setValueAtTime(freq, t);
+        gain.gain.setValueAtTime(0.0001, t);
+        gain.gain.linearRampToValueAtTime(vol || 0.06, t + 0.012);
+        gain.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+        osc.connect(gain);
+        gain.connect(audioState.ctx.destination);
+        osc.start(t);
+        osc.stop(t + dur + 0.02);
+      }
+
+      function playSfx(kind) {
+        if (!audioState.enabled) return;
+        if (kind === 'step') {
+          playTone(180, 0.035, 'triangle', 0.025, 0);
+        } else if (kind === 'confirm') {
+          playTone(660, 0.06, 'square', 0.04, 0);
+          playTone(880, 0.09, 'square', 0.04, 0.05);
+        } else if (kind === 'cancel') {
+          playTone(320, 0.07, 'square', 0.04, 0);
+          playTone(220, 0.1, 'square', 0.035, 0.06);
+        } else if (kind === 'heal') {
+          playTone(523.25, 0.12, 'triangle', 0.07, 0);
+          playTone(659.25, 0.12, 'triangle', 0.07, 0.1);
+          playTone(783.99, 0.14, 'triangle', 0.07, 0.2);
+          playTone(1046.5, 0.28, 'triangle', 0.08, 0.3);
+        } else if (kind === 'fanfare') {
+          var notes = [523.25, 659.25, 783.99, 1046.5];
+          for (var i = 0; i < notes.length; i++) {
+            playTone(notes[i], 0.18, 'square', 0.05, i * 0.09);
+          }
+        } else if (kind === 'warp') {
+          for (var j = 0; j < 6; j++) {
+            playTone(330 + j * 110, 0.11, 'sine', 0.06, j * 0.06);
+          }
+        }
+      }
+
+      // Gentle FF5/FF6-inspired 16-bit pastoral town melody (16 bars)
+      var TOWN_MELODY = [
+        523.25, 659.25, 783.99, 659.25, 880.00, 783.99, 659.25, 587.33,
+        523.25, 587.33, 659.25, 783.99, 659.25, 587.33, 523.25, 0,
+        440.00, 523.25, 659.25, 523.25, 698.46, 659.25, 587.33, 523.25,
+        587.33, 659.25, 783.99, 880.00, 783.99, 659.25, 587.33, 0
+      ];
+      var TOWN_BASS = [
+        130.81, 196.00, 261.63, 196.00, 174.61, 220.00, 196.00, 146.83,
+        130.81, 146.83, 164.81, 196.00, 146.83, 196.00, 130.81, 196.00,
+        110.00, 164.81, 220.00, 164.81, 174.61, 220.00, 146.83, 196.00,
+        146.83, 164.81, 196.00, 220.00, 196.00, 164.81, 146.83, 196.00
+      ];
+
+      function startSynthBgm() {
+        if (audioState.synthTimer) return;
+        audioState.mode = 'synth';
+        updateAudioBadge();
+        audioState.synthTimer = window.setInterval(function () {
+          if (!audioState.enabled || audioState.mode !== 'synth') return;
+          var idx = audioState.stepIdx % TOWN_MELODY.length;
+          var m = TOWN_MELODY[idx];
+          var b = TOWN_BASS[idx];
+          if (m > 0) playTone(m, 0.24, 'triangle', 0.042, 0);
+          if (b > 0) playTone(b, 0.26, 'sine', 0.038, 0);
+          audioState.stepIdx += 1;
+        }, 290);
+      }
+
+      function stopAllBgm() {
+        if (audioState.mp3) {
+          audioState.mp3.pause();
+        }
+        if (audioState.synthTimer) {
+          clearInterval(audioState.synthTimer);
+          audioState.synthTimer = null;
+        }
+        audioState.mode = 'idle';
+        updateAudioBadge();
+      }
+
+      function startTownBgm() {
+        if (!audioState.enabled) return;
+        ensureAudioCtx();
+        if (audioState.mode === 'mp3' || audioState.mode === 'synth') return;
+
+        // Try local folder bgm/town.mp3 first; gracefully fall back to 16-bit synth
+        try {
+          if (!audioState.mp3) {
+            audioState.mp3 = new Audio('bgm/town.mp3');
+            audioState.mp3.loop = true;
+            audioState.mp3.volume = 0.45;
+            audioState.mp3.addEventListener('error', function () {
+              if (audioState.enabled && audioState.mode !== 'synth') {
+                startSynthBgm();
+              }
+            });
+          }
+          var p = audioState.mp3.play();
+          if (p && typeof p.then === 'function') {
+            p.then(function () {
+              if (audioState.enabled) {
+                audioState.mode = 'mp3';
+                updateAudioBadge();
+              }
+            }).catch(function () {
+              if (audioState.enabled) startSynthBgm();
+            });
+          } else {
+            audioState.mode = 'mp3';
+            updateAudioBadge();
+          }
+        } catch (e) {
+          startSynthBgm();
+        }
+      }
+
+      function updateAudioBadge() {
+        var badge = document.getElementById('bgm-status-badge');
+        var btn = document.getElementById('btn-toggle-audio');
+        if (badge) {
+          if (!audioState.enabled) {
+            badge.textContent = '🔇 BGM: OFF';
+            badge.className = 'badge';
+          } else if (audioState.mode === 'mp3') {
+            badge.textContent = '🎵 bgm/town.mp3';
+            badge.className = 'badge is-positive';
+          } else {
+            badge.textContent = '🎹 16bitシンセBGM';
+            badge.className = 'badge is-brass';
+          }
+        }
+        if (btn) {
+          btn.textContent = audioState.enabled ? '🔊 BGM: ON' : '🔇 BGM: OFF';
+        }
+      }
+
+      function toggleAudio() {
+        audioState.enabled = !audioState.enabled;
+        if (audioState.enabled) {
+          startTownBgm();
+          playSfx('confirm');
+        } else {
+          stopAllBgm();
+        }
+        updateAudioBadge();
+      }
+
+      function autoWakeAudio() {
+        if (!audioState.enabled && audioState.mode === 'idle') {
+          audioState.enabled = true;
+          startTownBgm();
+        }
+      }
+
+      // =========================================================================
+      // 5. TOWN ZONE LABELS, LOGGING & HUD UPDATES
+      // =========================================================================
+      function getZoneName(x, y) {
+        if (y <= 3 && x >= 11 && x <= 20) return '北の古代転送門';
+        if (y <= 4) return '北の星見運河';
+        if (x <= 11 && y >= 5 && y <= 13) return 'ホグズ魔法学院';
+        if (x >= 20 && y >= 5 && y <= 13) return '占い館と錬金工房';
+        if (x <= 10 && y >= 15 && y <= 21) return '宿屋「ふくろうの止まり木亭」';
+        if (x >= 22 && y >= 15 && y <= 21) return '魔法道具屋「ガレージ・マート」';
+        if (x >= 11 && x <= 20 && y >= 11 && y <= 19) return '中央広場・星見の噴水';
+        return '南の住宅街・ふくろう通り';
+      }
+
+      function addLog(text, cls) {
+        var list = document.getElementById('town-log');
+        if (!list) return;
+        var div = document.createElement('div');
+        div.className = 'log-item' + (cls ? ' ' + cls : '');
+        div.textContent = text;
+        list.insertBefore(div, list.firstChild);
+        while (list.children.length > 24) {
+          list.removeChild(list.lastChild);
+        }
+      }
+
+      function updateHud() {
+        var s = gameState;
+        var lvEl = document.getElementById('hud-lv-atk');
+        if (lvEl) lvEl.textContent = `Lv.${s.lv} (攻撃${s.atk})`;
+
+        var goldEl = document.getElementById('hud-gold');
+        if (goldEl) goldEl.textContent = `${s.gold} G`;
+
+        var hpText = document.getElementById('hud-hp-text');
+        if (hpText) hpText.textContent = `${s.hp} / ${s.maxHp}`;
+
+        var hpBar = document.getElementById('hud-hp-bar');
+        if (hpBar) {
+          var pct = Math.max(0, Math.min(100, Math.round((s.hp / s.maxHp) * 100)));
+          hpBar.style.width = pct + '%';
+          hpBar.className = 'bar-fill' + (pct <= 25 ? ' is-low' : pct <= 55 ? ' is-mid' : '');
+        }
+
+        var expText = document.getElementById('hud-exp-text');
+        if (expText) expText.textContent = `${s.exp} / ${s.nextExp}`;
+
+        var expBar = document.getElementById('hud-exp-bar');
+        if (expBar) {
+          var epct = Math.max(0, Math.min(100, Math.round((s.exp / s.nextExp) * 100)));
+          expBar.style.width = epct + '%';
+        }
+
+        var gEl = document.getElementById('hud-gyoza');
+        if (gEl) gEl.textContent = `🥟 ぎょうざ x${s.items.gyoza}`;
+
+        var bEl = document.getElementById('hud-bomb');
+        if (bEl) bEl.textContent = `💣 ボム x${s.items.bomb}`;
+
+        var coordEl = document.getElementById('coords-badge');
+        if (coordEl) coordEl.textContent = `(${s.playerPos.x}, ${s.playerPos.y})`;
+
+        var zName = getZoneName(s.playerPos.x, s.playerPos.y);
+        var zoneEl = document.getElementById('zone-badge');
+        if (zoneEl) zoneEl.textContent = zName;
+        var areaEl = document.getElementById('area-title-text');
+        if (areaEl) areaEl.textContent = zName;
+
+        var talkedEl = document.getElementById('talked-count-badge');
+        if (talkedEl) {
+          talkedEl.textContent = `会話 ${s.flags.talkedIds.length} / ${NPCS.length}`;
+        }
+
+        var shopGold = document.getElementById('shop-gold-badge');
+        if (shopGold) shopGold.textContent = `${s.gold} G`;
+
+        var bagG = document.getElementById('bag-gyoza-count');
+        if (bagG) bagG.textContent = `x${s.items.gyoza}`;
+        var bagB = document.getElementById('bag-bomb-count');
+        if (bagB) bagB.textContent = `x${s.items.bomb}`;
+        var bagS = document.getElementById('bag-star-count');
+        if (bagS) bagS.textContent = `${s.items.star}回`;
+      }
+
+      // =========================================================================
+      // 6. OVERLAYS, DIALOGUE, SHOP, INN & DUNGEON PORTAL
+      // =========================================================================
+      var uiState = {
+        activeOverlay: null, // 'dialogue' | 'shop' | 'portal' | 'bag' | 'guide'
+        typeTimer: null
+      };
+
+      function isOverlayOpen() {
+        return uiState.activeOverlay !== null;
+      }
+
+      function showDialogue(speaker, role, text, choices) {
+        stopHoldMove();
+        uiState.activeOverlay = 'dialogue';
+        var box = document.getElementById('dialogue-box');
+        var spEl = document.getElementById('dialogue-speaker');
+        var rlEl = document.getElementById('dialogue-role');
+        var txEl = document.getElementById('dialogue-text');
+        var chEl = document.getElementById('dialogue-choices');
+        if (!box || !spEl || !rlEl || !txEl || !chEl) return;
+
+        spEl.textContent = speaker;
+        rlEl.textContent = role || 'ホグズ・ガレージ横丁';
+        chEl.innerHTML = '';
+        box.classList.remove('hidden');
+
+        // Typewriter effect (gentle 16-bit style)
+        if (uiState.typeTimer) clearInterval(uiState.typeTimer);
+        txEl.textContent = '';
+        var idx = 0;
+        var full = text || '';
+        uiState.typeTimer = window.setInterval(function () {
+          idx += 2;
+          if (idx >= full.length) {
+            txEl.textContent = full;
+            clearInterval(uiState.typeTimer);
+            uiState.typeTimer = null;
+          } else {
+            txEl.textContent = full.slice(0, idx);
+          }
+        }, 16);
+
+        var finalChoices = (choices && choices.length) ? choices : [{ label: 'とじる', action: closeDialogue }];
+        for (var i = 0; i < finalChoices.length; i++) {
+          (function (c) {
+            var btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'choice-btn';
+            var spanL = document.createElement('span');
+            spanL.textContent = c.label;
+            var spanR = document.createElement('span');
+            spanR.textContent = '▶';
+            btn.appendChild(spanL);
+            btn.appendChild(spanR);
+            btn.onclick = function () {
+              if (uiState.typeTimer) {
+                clearInterval(uiState.typeTimer);
+                uiState.typeTimer = null;
+                txEl.textContent = full;
+                return;
+              }
+              c.action();
+            };
+            chEl.appendChild(btn);
+          })(finalChoices[i]);
+        }
+      }
+
+      function closeDialogue() {
+        if (uiState.typeTimer) {
+          clearInterval(uiState.typeTimer);
+          uiState.typeTimer = null;
+        }
+        var box = document.getElementById('dialogue-box');
+        if (box) box.classList.add('hidden');
+        uiState.activeOverlay = null;
+      }
+
+      function talkToNpc(npc) {
+        autoWakeAudio();
+        playSfx('confirm');
+
+        // Face Sou
+        var dx = gameState.playerPos.x - npc.x;
+        var dy = gameState.playerPos.y - npc.y;
+        if (Math.abs(dx) > Math.abs(dy)) {
+          npc.dir = dx > 0 ? 'right' : 'left';
+        } else if (dy !== 0) {
+          npc.dir = dy > 0 ? 'down' : 'up';
+        }
+
+        if (gameState.flags.talkedIds.indexOf(npc.id) === -1) {
+          gameState.flags.talkedIds.push(npc.id);
+          saveState();
+          updateHud();
+        }
+
+        var text = typeof npc.greet === 'function' ? npc.greet() : npc.greet;
+        var choices = typeof npc.choices === 'function' ? npc.choices() : null;
+        if (!choices) {
+          addLog(`${npc.name}「${text.split('\n')[0]}」`, 'is-sky');
+        }
+        showDialogue(npc.name, npc.role, text, choices);
+      }
+
+      function triggerInnRest() {
+        closeDialogue();
+        var fade = document.getElementById('screen-fade');
+        if (fade) fade.classList.add('active');
+        playSfx('heal');
+        addLog('宿屋「ふくろうの止まり木亭」で休み、HPが全回復した！', 'is-good');
+        window.setTimeout(function () {
+          if (fade) fade.classList.remove('active');
+          showDialogue('女将モリー', '宿屋「ふくろうの止まり木亭」',
+            `おはよう、ソウくん！ ぐっすり眠れたみたいだね。\n体力もバッチリ全回復して、冒険の記録もしっかりセーブしたよ。いってらっしゃい！`,
+            [{ label: 'いってきます！', action: closeDialogue }]
+          );
+        }, 480);
+      }
+
+      function openShop() {
+        stopHoldMove();
+        uiState.activeOverlay = 'shop';
+        var msg = document.getElementById('shop-msg');
+        if (msg) msg.textContent = '店主バルド「どれを買っていくかい？（所持金：' + gameState.gold + ' G）」';
+        updateHud();
+        var box = document.getElementById('shop-box');
+        if (box) box.classList.remove('hidden');
+      }
+
+      function closeShop() {
+        var box = document.getElementById('shop-box');
+        if (box) box.classList.add('hidden');
+        uiState.activeOverlay = null;
+      }
+
+      function buyItem(kind, price) {
+        autoWakeAudio();
+        var msg = document.getElementById('shop-msg');
+        if (gameState.gold < price) {
+          playSfx('cancel');
+          if (msg) msg.textContent = `お金が足りないぜ！（あと ${price - gameState.gold} G 必要）`;
+          return;
+        }
+        gameState.gold -= price;
+        if (kind === 'gyoza') {
+          gameState.items.gyoza += 1;
+          playSfx('confirm');
+          if (msg) msg.textContent = `🥟 ぎょうざ を1つ買った！（所持数：${gameState.items.gyoza}）`;
+          addLog('ガレージ・マートで「ぎょうざ」を1個買った。', 'is-brass');
+        } else if (kind === 'bomb') {
+          gameState.items.bomb += 1;
+          playSfx('confirm');
+          if (msg) msg.textContent = `💣 たんいかんさんボム を1つ買った！（所持数：${gameState.items.bomb}）`;
+          addLog('ガレージ・マートで「たんいかんさんボム」を1個買った。', 'is-brass');
+        } else if (kind === 'star') {
+          gameState.items.star += 1;
+          gameState.maxHp += 15;
+          gameState.hp = gameState.maxHp;
+          playSfx('fanfare');
+          if (msg) msg.textContent = `✨ ほしのしずく を飲んだ！ 最大HPが ${gameState.maxHp} にアップ！`;
+          addLog(`ほしのしずくで最大HPが ${gameState.maxHp} になった！`, 'is-good');
+        }
+        saveState();
+        updateHud();
+      }
+
+      function openNoticeBoard() {
+        playSfx('confirm');
+        showDialogue('町の掲示板', 'ホグズ・ガレージ横丁のお知らせ',
+          `【横丁のみなさまへ】\n1. 数日前の嵐の夜に出現した北の「不思議の迷宮」は大変危険です。挑戦する方は「ぎょうざ」や「たんいかんさんボム」を持参してください。\n2. 地下3階を抜けた先に『きじの森のキャラバン村』があります。地下10階には強い番人（中ボス）がいますが、真の魔王はさらに奥にいるとのことです。`,
+          [
+            {
+              label: '📖 冒険の操作メモを読む',
+              action: function () {
+                showDialogue('町の掲示板', '冒険の操作メモ',
+                  `・十字キー／矢印キー／WASD の長押しでスムーズに移動できます。\n・人や看板の近くで「★ はなす」または相手へぶつかると会話できます。\n・北の青い魔法陣（15,1）に乗るとダンジョンへ出発できます！`,
+                  [{ label: 'わかった！', action: closeDialogue }]
+                );
+              }
+            },
+            { label: 'とじる', action: closeDialogue }
+          ]
+        );
+      }
+
+      function openOwlPost() {
+        playSfx('confirm');
+        showDialogue('ふくろう便のポスト', 'ホグズ・ガレージ横丁郵便',
+          `「地下3階の先『きじの森のキャラバン村』への航空便：嵐のため開通待ち」と書かれた木札が下がっている。\nポストの中には白い羽根が1枚落ちていた。`,
+          [{ label: 'そっと閉める', action: closeDialogue }]
+        );
+      }
+
+      function openPortalModal() {
+        stopHoldMove();
+        autoWakeAudio();
+        playSfx('warp');
+        uiState.activeOverlay = 'portal';
+        var summary = document.getElementById('portal-status-summary');
+        if (summary) {
+          summary.textContent =
+            `主人公: ${gameState.name}  Lv.${gameState.lv}  |  HP: ${gameState.hp}/${gameState.maxHp}  |  所持金: ${gameState.gold} G\n` +
+            `もちもの: 🥟ぎょうざ x${gameState.items.gyoza}  /  💣たんいかんさんボム x${gameState.items.bomb}`;
+        }
+        var pMsg = document.getElementById('portal-msg');
+        if (pMsg) pMsg.textContent = '';
+        var box = document.getElementById('portal-box');
+        if (box) box.classList.remove('hidden');
+      }
+
+      function closePortal() {
+        var box = document.getElementById('portal-box');
+        if (box) box.classList.add('hidden');
+        uiState.activeOverlay = null;
+      }
+
+      async function enterDungeon() {
+        playSfx('warp');
+        // Move Sou 1 step south of portal on return so he doesn't re-trigger immediately
+        gameState.playerPos.y = 2;
+        gameState.playerPos.dir = 'down';
+        gameState.lastTownFile = 'town.html';
+        gameState.lastTown = 'ホグズ・ガレージ横丁';
+        gameState.dungeon = null;
+        await saveState();
+
+        var pMsg = document.getElementById('portal-msg');
+        if (window.location.protocol === 'file:') {
+          window.location.href = 'dungeon.html';
+          return;
+        }
+        try {
+          var res = await fetch('dungeon.html', { method: 'HEAD' });
+          if (res.ok) {
+            window.location.href = 'dungeon.html';
+            return;
+          }
+        } catch (e) {
+          // Preview sandbox without dungeon.html
+        }
+        if (pMsg) {
+          pMsg.textContent = '共有セーブデータを保存しました！同じフォルダに dungeon.html を配置すると自動でダンジョンへ遷移します（プレビュー環境のため町にとどまります）。';
+        }
+        addLog('ダンジョン出発準備完了！共有データを保存した。', 'is-brass');
+      }
+
+      function openBagModal() {
+        stopHoldMove();
+        uiState.activeOverlay = 'bag';
+        updateHud();
+        var msg = document.getElementById('bag-msg');
+        if (msg) msg.textContent = '';
+        var m = document.getElementById('bag-modal');
+        if (m) m.classList.remove('hidden');
+      }
+
+      function closeBagModal() {
+        var m = document.getElementById('bag-modal');
+        if (m) m.classList.add('hidden');
+        uiState.activeOverlay = null;
+      }
+
+      function useGyozaInBag() {
+        var msg = document.getElementById('bag-msg');
+        if (gameState.items.gyoza <= 0) {
+          playSfx('cancel');
+          if (msg) msg.textContent = 'ぎょうざ が残っていない！ ガレージ・マートで買おう。';
+          return;
+        }
+        if (gameState.hp >= gameState.maxHp) {
+          playSfx('cancel');
+          if (msg) msg.textContent = 'HPはすでに満タンだ！';
+          return;
+        }
+        gameState.items.gyoza -= 1;
+        gameState.hp = Math.min(gameState.maxHp, gameState.hp + 25);
+        playSfx('heal');
+        saveState();
+        updateHud();
+        addLog('🥟 ぎょうざを食べてHPが25回復した！', 'is-good');
+        if (msg) msg.textContent = '🥟 ぎょうざを食べた！ HPが25回復した！';
+      }
+
+      function useGyozaQuick() {
+        autoWakeAudio();
+        if (gameState.items.gyoza <= 0) {
+          playSfx('cancel');
+          addLog('ぎょうざが無い！ 道具屋ガレージ・マートで買えるよ。', 'is-brass');
+          return;
+        }
+        if (gameState.hp >= gameState.maxHp) {
+          playSfx('confirm');
+          addLog('HPはすでに満タンだ！', 'is-sky');
+          return;
+        }
+        gameState.items.gyoza -= 1;
+        gameState.hp = Math.min(gameState.maxHp, gameState.hp + 25);
+        playSfx('heal');
+        saveState();
+        updateHud();
+        addLog('🥟 ぎょうざを食べてHPが25回復した！', 'is-good');
+      }
+
+      function openGuideModal() {
+        stopHoldMove();
+        uiState.activeOverlay = 'guide';
+        var prev = document.getElementById('guide-save-preview');
+        if (prev) {
+          prev.textContent = JSON.stringify({
+            name: gameState.name,
+            lv: gameState.lv,
+            hp: gameState.hp,
+            maxHp: gameState.maxHp,
+            atk: gameState.atk,
+            exp: gameState.exp,
+            nextExp: gameState.nextExp,
+            gold: gameState.gold,
+            items: gameState.items
+          }, null, 2);
+        }
+        var btn = document.getElementById('btn-reset-save');
+        if (btn) {
+          btn.dataset.armed = 'false';
+          btn.textContent = '🗑️ セーブデータを初期化';
+        }
+        var gMsg = document.getElementById('guide-msg');
+        if (gMsg) gMsg.textContent = '';
+        var m = document.getElementById('guide-modal');
+        if (m) m.classList.remove('hidden');
+      }
+
+      function closeGuideModal() {
+        var m = document.getElementById('guide-modal');
+        if (m) m.classList.add('hidden');
+        uiState.activeOverlay = null;
+      }
+
+      function resetSaveData(btn) {
+        if (!btn) return;
+        if (btn.dataset.armed !== 'true') {
+          btn.dataset.armed = 'true';
+          btn.textContent = '⚠️ もう一度押すと初期化します';
+          return;
+        }
+        btn.dataset.armed = 'false';
+        btn.textContent = '🗑️ セーブデータを初期化';
+        gameState = createDefaultState();
+        animPos.x = gameState.playerPos.x;
+        animPos.y = gameState.playerPos.y;
+        saveState();
+        updateHud();
+        addLog('冒険の記録を初期化しました。', 'is-brass');
+        var prev = document.getElementById('guide-save-preview');
+        if (prev) {
+          prev.textContent = JSON.stringify({
+            name: gameState.name,
+            lv: gameState.lv,
+            hp: gameState.hp,
+            maxHp: gameState.maxHp,
+            atk: gameState.atk,
+            exp: gameState.exp,
+            nextExp: gameState.nextExp,
+            gold: gameState.gold,
+            items: gameState.items
+          }, null, 2);
+        }
+        var gMsg = document.getElementById('guide-msg');
+        if (gMsg) gMsg.textContent = '初期化しました！';
+      }
+
+      function warpToPlaza() {
+        if (isOverlayOpen()) return;
+        autoWakeAudio();
+        playSfx('warp');
+        gameState.playerPos.x = 15;
+        gameState.playerPos.y = 18;
+        gameState.playerPos.dir = 'down';
+        animPos.x = 15;
+        animPos.y = 18;
+        saveState();
+        updateHud();
+        addLog('中央広場・星見の噴水へ戻った。', 'is-sky');
+      }
+
+      // =========================================================================
+      // 7. MOVEMENT, COLLISION, INTERACTION & LONG-PRESS TOUCH D-PAD
+      // =========================================================================
+      var animPos = { x: 15, y: 18 };
+
+      function getNpcAt(x, y) {
+        for (var i = 0; i < NPCS.length; i++) {
+          if (NPCS[i].x === x && NPCS[i].y === y) return NPCS[i];
+        }
+        return null;
+      }
+
+      function getTileAt(x, y) {
+        if (y < 0 || y >= MAP_H || x < 0 || x >= MAP_W) return 'T';
+        return TOWN_MAP[y].charAt(x);
+      }
+
+      function interactTileOrNpc(tx, ty) {
+        var npc = getNpcAt(tx, ty);
+        if (npc) {
+          talkToNpc(npc);
+          return true;
+        }
+        var ch = getTileAt(tx, ty);
+        if (ch === 'B') {
+          openNoticeBoard();
+          return true;
+        }
+        if (ch === 'P') {
+          openOwlPost();
+          return true;
+        }
+        if (ch === 'G') {
+          openPortalModal();
+          return true;
+        }
+        if (ch === 'F') {
+          playSfx('heal');
+          showDialogue('星見の噴水', '中央広場の名所',
+            `きらきらと星明かりを映す魔法の噴水だ。冷たく澄んだ水が心地よい！`,
+            [{ label: 'さわやかな気分だ', action: closeDialogue }]
+          );
+          return true;
+        }
+        if (ch === 'C') {
+          playSfx('confirm');
+          showDialogue('魔法の大鍋', 'トビーの錬金釜',
+            `エメラルド色のポーションがぷくぷく泡立っている！ ほのかに薬草の香りがする。`,
+            [{ label: 'そっとしておこう', action: closeDialogue }]
+          );
+          return true;
+        }
+        if (ch === 'D') {
+          // Door direct check
+          if (tx === 5 && ty === 9) { talkToNpc(NPCS[0]); return true; }
+          if (tx === 5 && ty === 19) { talkToNpc(NPCS[1]); return true; }
+          if (tx === 27 && ty === 19) { talkToNpc(NPCS[2]); return true; }
+          if (tx === 24 && ty === 9) { talkToNpc(NPCS[3]); return true; }
+        }
+        return false;
+      }
+
+      function interactField() {
+        autoWakeAudio();
+        if (uiState.activeOverlay === 'dialogue') {
+          var chEl = document.getElementById('dialogue-choices');
+          if (chEl && chEl.firstChild) chEl.firstChild.click();
+          return;
+        }
+        if (isOverlayOpen()) return;
+
+        var p = gameState.playerPos;
+        var vec = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] }[p.dir] || [0, 1];
+        if (interactTileOrNpc(p.x + vec[0], p.y + vec[1])) return;
+
+        // Also check 4 adjacent tiles so mobile users don't miss slightly off-angle
+        var dirs = [[0, -1], [0, 1], [-1, 0], [1, 0]];
+        for (var i = 0; i < dirs.length; i++) {
+          var nx = p.x + dirs[i][0];
+          var ny = p.y + dirs[i][1];
+          if (getNpcAt(nx, ny)) {
+            interactTileOrNpc(nx, ny);
+            return;
+          }
+        }
+        playSfx('cancel');
+        var hint = document.getElementById('field-hint-text');
+        if (hint) hint.textContent = 'そこには誰もいないようだ。村人や看板に近づいてみよう！';
+      }
+
+      function tryMove(dir, isFreshPress) {
+        if (isOverlayOpen()) return false;
+        autoWakeAudio();
+
+        var delta = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] }[dir];
+        if (!delta) return false;
+
+        var p = gameState.playerPos;
+        p.dir = dir;
+        var nx = p.x + delta[0];
+        var ny = p.y + delta[1];
+
+        var npc = getNpcAt(nx, ny);
+        if (npc) {
+          if (isFreshPress) talkToNpc(npc);
+          stopHoldMove();
+          return false;
+        }
+
+        var tile = getTileAt(nx, ny);
+        if (tile === 'G') {
+          p.x = nx;
+          p.y = ny;
+          updateHud();
+          stopHoldMove();
+          openPortalModal();
+          return true;
+        }
+
+        if (tile === 'B' || tile === 'P' || tile === 'D') {
+          if (isFreshPress) interactTileOrNpc(nx, ny);
+          stopHoldMove();
+          return false;
+        }
+
+        if (BLOCKED_TILES[tile]) {
+          stopHoldMove();
+          return false;
+        }
+
+        p.x = nx;
+        p.y = ny;
+        gameState.stats.steps += 1;
+        playSfx('step');
+        updateHud();
+        if (gameState.stats.steps % 5 === 0) {
+          saveState();
+        }
+        return true;
+      }
+
+      // Long-press continuous movement controller
+      var holdCtrl = {
+        dir: null,
+        initTimer: null,
+        stepTimer: null,
+        stepsHeld: 0
+      };
+
+      function setDashBadge(on) {
+        var b = document.getElementById('dash-badge');
+        if (b) b.classList.toggle('hidden', !on);
+      }
+
+      function highlightDpad(dir) {
+        var btns = document.querySelectorAll('.dpad-btn[data-dir]');
+        for (var i = 0; i < btns.length; i++) {
+          btns[i].classList.toggle('is-active', btns[i].dataset.dir === dir);
+        }
+      }
+
+      function stopHoldMove() {
+        holdCtrl.dir = null;
+        holdCtrl.stepsHeld = 0;
+        if (holdCtrl.initTimer) {
+          clearTimeout(holdCtrl.initTimer);
+          holdCtrl.initTimer = null;
+        }
+        if (holdCtrl.stepTimer) {
+          clearInterval(holdCtrl.stepTimer);
+          holdCtrl.stepTimer = null;
+        }
+        setDashBadge(false);
+        highlightDpad(null);
+      }
+
+      function startHoldMove(dir) {
+        if (holdCtrl.dir === dir) return;
+        stopHoldMove();
+        holdCtrl.dir = dir;
+        highlightDpad(dir);
+        if (!tryMove(dir, true)) return;
+
+        holdCtrl.initTimer = window.setTimeout(function () {
+          if (holdCtrl.dir !== dir) return;
+          setDashBadge(true);
+          holdCtrl.stepTimer = window.setInterval(function () {
+            if (holdCtrl.dir !== dir || isOverlayOpen()) {
+              stopHoldMove();
+              return;
+            }
+            holdCtrl.stepsHeld += 1;
+            tryMove(dir, false);
+          }, 110);
+        }, 165);
+      }
+
+      function bindControls() {
+        var btns = document.querySelectorAll('.dpad-btn[data-dir]');
+        for (var i = 0; i < btns.length; i++) {
+          (function (btn) {
+            var dir = btn.dataset.dir;
+            btn.addEventListener('pointerdown', function (e) {
+              e.preventDefault();
+              startHoldMove(dir);
+            });
+            btn.addEventListener('pointerup', stopHoldMove);
+            btn.addEventListener('pointercancel', stopHoldMove);
+            btn.addEventListener('pointerleave', stopHoldMove);
+            btn.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+          })(btns[i]);
+        }
+
+        window.addEventListener('blur', stopHoldMove);
+        window.addEventListener('pointerup', stopHoldMove);
+
+        var keyMap = {
+          ArrowUp: 'up', KeyW: 'up',
+          ArrowDown: 'down', KeyS: 'down',
+          ArrowLeft: 'left', KeyA: 'left',
+          ArrowRight: 'right', KeyD: 'right'
+        };
+
+        window.addEventListener('keydown', function (e) {
+          if (e.code === 'Escape' && isOverlayOpen()) {
+            e.preventDefault();
+            closeDialogue();
+            closeShop();
+            closePortal();
+            closeBagModal();
+            closeGuideModal();
+            return;
+          }
+          if (e.code === 'Space' || e.code === 'Enter') {
+            if (!isOverlayOpen() || uiState.activeOverlay === 'dialogue') {
+              e.preventDefault();
+              interactField();
+            }
+            return;
+          }
+          var d = keyMap[e.code];
+          if (d) {
+            e.preventDefault();
+            if (!e.repeat) startHoldMove(d);
+          }
+        });
+
+        window.addEventListener('keyup', function (e) {
+          var d = keyMap[e.code];
+          if (d && holdCtrl.dir === d) {
+            stopHoldMove();
+          }
+        });
+      }
+
+      // =========================================================================
+      // 8. 16-BIT PIXEL ART RENDERER (TOWN CANVAS + ANIMATIONS + MINIMAP)
+      // =========================================================================
+      var particles = [];
+      for (var pi = 0; pi < 28; pi++) {
+        particles.push({
+          x: Math.random() * MAP_W * TILE_PX,
+          y: Math.random() * MAP_H * TILE_PX,
+          vx: (Math.random() - 0.5) * 0.25,
+          vy: -0.15 - Math.random() * 0.25,
+          phase: Math.random() * Math.PI * 2,
+          size: 2 + Math.floor(Math.random() * 2)
+        });
+      }
+
+      function drawTile(ctx, ch, px, py, tx, ty, t) {
+        var hash = (tx * 73 + ty * 37) & 7;
+
+        // Base ground for almost everything
+        ctx.fillStyle = (tx + ty) % 2 === 0 ? PAL.grass : PAL.grassAlt;
+        ctx.fillRect(px, py, TILE_PX, TILE_PX);
+
+        if (ch === '.') {
+          if (hash === 0 || hash === 3) {
+            ctx.fillStyle = PAL.treeLight;
+            ctx.fillRect(px + 8, py + 12, 3, 5);
+            ctx.fillRect(px + 26, py + 28, 3, 5);
+          }
+        } else if (ch === ',') {
+          // Flower meadow
+          ctx.fillStyle = PAL.treeLight;
+          ctx.fillRect(px + 6, py + 10, 4, 4);
+          ctx.fillRect(px + 24, py + 24, 4, 4);
+          ctx.fillStyle = hash % 2 === 0 ? PAL.flowerA : PAL.flowerB;
+          ctx.fillRect(px + 6, py + 7, 5, 5);
+          ctx.fillRect(px + 24, py + 20, 5, 5);
+          ctx.fillStyle = PAL.ivory;
+          ctx.fillRect(px + 8, py + 9, 2, 2);
+          ctx.fillRect(px + 26, py + 22, 2, 2);
+        } else if (ch === '=') {
+          // Cobblestone road
+          ctx.fillStyle = PAL.path;
+          ctx.fillRect(px, py, TILE_PX, TILE_PX);
+          ctx.fillStyle = PAL.pathEdge;
+          ctx.fillRect(px, py + 19, TILE_PX, 2);
+          ctx.fillRect(px + ((ty % 2) * 20), py, 2, 20);
+          ctx.fillRect(px + (((ty + 1) % 2) * 20), py + 20, 2, 20);
+        } else if (ch === 'H') {
+          // Wooden / Stone bridge over water
+          ctx.fillStyle = PAL.water;
+          ctx.fillRect(px, py, TILE_PX, TILE_PX);
+          ctx.fillStyle = PAL.bridge;
+          ctx.fillRect(px, py + 2, TILE_PX, TILE_PX - 4);
+          ctx.fillStyle = PAL.pathEdge;
+          for (var b = 4; b < TILE_PX; b += 8) {
+            ctx.fillRect(px + b, py + 2, 2, TILE_PX - 4);
+          }
+          ctx.fillStyle = PAL.roofTrim;
+          ctx.fillRect(px, py + 2, TILE_PX, 3);
+          ctx.fillRect(px, py + TILE_PX - 5, TILE_PX, 3);
+        } else if (ch === '~') {
+          // Animated magical canal
+          ctx.fillStyle = PAL.water;
+          ctx.fillRect(px, py, TILE_PX, TILE_PX);
+          var waveOff = Math.sin(t * 2.2 + tx * 0.9) * 3;
+          ctx.fillStyle = PAL.waterShine;
+          ctx.globalAlpha = 0.45;
+          ctx.fillRect(px + 6 + waveOff, py + 10, 14, 3);
+          ctx.fillRect(px + 18 - waveOff, py + 26, 12, 3);
+          ctx.globalAlpha = 1;
+        } else if (ch === 'T') {
+          // 16-bit layered pine/magic tree
+          ctx.fillStyle = PAL.door;
+          ctx.fillRect(px + 15, py + 26, 10, 14);
+          ctx.fillStyle = PAL.treeDark;
+          ctx.fillRect(px + 4, py + 14, 32, 16);
+          ctx.fillStyle = PAL.treeMid;
+          ctx.fillRect(px + 6, py + 8, 28, 16);
+          ctx.fillStyle = PAL.treeLight;
+          ctx.fillRect(px + 10, py + 3, 20, 10);
+        } else if (ch === '#') {
+          // Stone fortress wall
+          ctx.fillStyle = PAL.stoneWall;
+          ctx.fillRect(px, py, TILE_PX, TILE_PX);
+          ctx.fillStyle = PAL.stoneTop;
+          ctx.fillRect(px + 2, py + 2, 16, 14);
+          ctx.fillRect(px + 22, py + 2, 16, 14);
+          ctx.fillRect(px + 10, py + 20, 18, 16);
+        } else if (ch === 'R') {
+          // Roofs (Academy in Northwest is blue-brass; others crimson slate)
+          var isAcademy = tx <= 11 && ty <= 10;
+          ctx.fillStyle = isAcademy ? PAL.roofAcademy : PAL.roofHouse;
+          ctx.fillRect(px, py, TILE_PX, TILE_PX);
+          ctx.fillStyle = PAL.roofTrim;
+          ctx.fillRect(px, py + TILE_PX - 4, TILE_PX, 4);
+          ctx.fillStyle = PAL.ivory;
+          ctx.globalAlpha = 0.14;
+          ctx.fillRect(px + 4, py + 6, 32, 4);
+          ctx.fillRect(px + 4, py + 18, 32, 4);
+          ctx.globalAlpha = 1;
+        } else if (ch === 'W') {
+          ctx.fillStyle = PAL.wallHouse;
+          ctx.fillRect(px, py, TILE_PX, TILE_PX);
+          ctx.fillStyle = PAL.stoneWall;
+          ctx.fillRect(px, py + TILE_PX - 6, TILE_PX, 6);
+          // Warm glowing magical window on alternating tiles
+          if ((tx + ty) % 2 === 0) {
+            ctx.fillStyle = PAL.roofTrim;
+            ctx.fillRect(px + 10, py + 8, 20, 18);
+            ctx.fillStyle = PAL.windowGlow;
+            ctx.fillRect(px + 13, py + 11, 14, 12);
+            ctx.fillStyle = PAL.wallHouse;
+            ctx.fillRect(px + 19, py + 11, 2, 12);
+          }
+        } else if (ch === 'D') {
+          ctx.fillStyle = PAL.wallHouse;
+          ctx.fillRect(px, py, TILE_PX, TILE_PX);
+          ctx.fillStyle = PAL.roofTrim;
+          ctx.fillRect(px + 7, py + 5, 26, 35);
+          ctx.fillStyle = PAL.door;
+          ctx.fillRect(px + 10, py + 8, 20, 32);
+          ctx.fillStyle = PAL.windowGlow;
+          ctx.fillRect(px + 24, py + 22, 4, 4);
+        } else if (ch === 'F') {
+          // Animated Starlight Fountain
+          ctx.fillStyle = PAL.path;
+          ctx.fillRect(px, py, TILE_PX, TILE_PX);
+          ctx.fillStyle = PAL.stoneTop;
+          ctx.fillRect(px + 2, py + 2, TILE_PX - 4, TILE_PX - 4);
+          ctx.fillStyle = PAL.water;
+          ctx.fillRect(px + 6, py + 6, TILE_PX - 12, TILE_PX - 12);
+          var fPulse = 0.55 + 0.45 * Math.sin(t * 4 + tx + ty);
+          ctx.fillStyle = PAL.waterShine;
+          ctx.globalAlpha = fPulse;
+          ctx.fillRect(px + 12, py + 12, 16, 16);
+          ctx.fillStyle = PAL.ivory;
+          ctx.fillRect(px + 16, py + 14 + Math.sin(t * 6) * 2, 8, 6);
+          ctx.globalAlpha = 1;
+        } else if (ch === 'L') {
+          // Brass Magic Streetlamp
+          ctx.fillStyle = PAL.path;
+          ctx.fillRect(px, py, TILE_PX, TILE_PX);
+          ctx.fillStyle = PAL.stoneWall;
+          ctx.fillRect(px + 17, py + 14, 6, 22);
+          ctx.fillStyle = PAL.roofTrim;
+          ctx.fillRect(px + 13, py + 6, 14, 10);
+          ctx.fillStyle = PAL.windowGlow;
+          ctx.fillRect(px + 16, py + 8, 8, 6);
+          // Warm glow aura
+          var glowR = 26 + Math.sin(t * 3 + tx) * 3;
+          var grad = ctx.createRadialGradient(px + 20, py + 11, 2, px + 20, py + 11, glowR);
+          grad.addColorStop(0, 'rgba(255, 217, 112, 0.36)');
+          grad.addColorStop(1, 'rgba(255, 217, 112, 0)');
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.arc(px + 20, py + 11, glowR, 0, Math.PI * 2);
+          ctx.fill();
+        } else if (ch === 'B') {
+          ctx.fillStyle = PAL.path;
+          ctx.fillRect(px, py, TILE_PX, TILE_PX);
+          ctx.fillStyle = PAL.door;
+          ctx.fillRect(px + 18, py + 24, 4, 14);
+          ctx.fillStyle = PAL.roofTrim;
+          ctx.fillRect(px + 5, py + 6, 30, 20);
+          ctx.fillStyle = PAL.ivory;
+          ctx.fillRect(px + 8, py + 9, 24, 14);
+          ctx.fillStyle = PAL.stoneWall;
+          ctx.fillRect(px + 10, py + 12, 18, 2);
+          ctx.fillRect(px + 10, py + 17, 14, 2);
+        } else if (ch === 'P') {
+          ctx.fillStyle = PAL.path;
+          ctx.fillRect(px, py, TILE_PX, TILE_PX);
+          ctx.fillStyle = PAL.door;
+          ctx.fillRect(px + 17, py + 24, 6, 14);
+          ctx.fillStyle = PAL.roofHouse;
+          ctx.fillRect(px + 10, py + 8, 20, 18);
+          ctx.fillStyle = PAL.ivory;
+          ctx.fillRect(px + 14, py + 13, 12, 5);
+        } else if (ch === 'C') {
+          // Bubbling Alchemist Cauldron
+          ctx.fillStyle = PAL.path;
+          ctx.fillRect(px, py, TILE_PX, TILE_PX);
+          ctx.fillStyle = PAL.catFur;
+          ctx.fillRect(px + 8, py + 14, 24, 20);
+          ctx.fillStyle = PAL.cauldron;
+          ctx.fillRect(px + 11, py + 12, 18, 6);
+          var bubbleY = (t * 22) % 14;
+          ctx.fillRect(px + 15, py + 10 - bubbleY, 4, 4);
+          ctx.fillRect(px + 22, py + 14 - ((bubbleY + 6) % 14), 3, 3);
+        } else if (ch === 'G') {
+          // Swirling Ancient Dungeon Portal
+          ctx.fillStyle = PAL.path;
+          ctx.fillRect(px, py, TILE_PX, TILE_PX);
+          var r = 16 + Math.sin(t * 4) * 2;
+          var pGrad = ctx.createRadialGradient(px + 20, py + 20, 3, px + 20, py + 20, r + 6);
+          pGrad.addColorStop(0, PAL.ivory);
+          pGrad.addColorStop(0.45, PAL.portalCore);
+          pGrad.addColorStop(0.85, PAL.portalRing);
+          pGrad.addColorStop(1, 'rgba(124, 196, 232, 0)');
+          ctx.fillStyle = pGrad;
+          ctx.beginPath();
+          ctx.arc(px + 20, py + 20, r + 6, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      function drawCharacterSprite(ctx, px, py, dir, style, walkPhase, t) {
+        var bob = Math.sin(walkPhase * 8) * 1.8;
+        // Drop shadow
+        ctx.fillStyle = 'rgba(0, 0, 0, 0.36)';
+        ctx.beginPath();
+        ctx.ellipse(px + 20, py + 35, 11, 4.5, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        if (style === 'cat') {
+          // Cute familiar black cat
+          ctx.fillStyle = PAL.catFur;
+          ctx.fillRect(px + 13, py + 22, 14, 11);
+          ctx.fillRect(px + 14, py + 14, 12, 9);
+          // Ears
+          ctx.fillRect(px + 14, py + 10, 3, 4);
+          ctx.fillRect(px + 23, py + 10, 3, 4);
+          // Tail
+          ctx.fillRect(px + 27, py + 18 + Math.sin(t * 5) * 2, 3, 9);
+          // Glowing golden eyes
+          ctx.fillStyle = PAL.heroGold;
+          ctx.fillRect(px + 16, py + 17, 2, 2);
+          ctx.fillRect(px + 22, py + 17, 2, 2);
+          return;
+        }
+
+        // Body / Robe
+        var robeCol = PAL.studentCloak;
+        var trimCol = PAL.sky;
+        if (style === 'hero') {
+          robeCol = PAL.heroTunic;
+          trimCol = PAL.heroScarf;
+        } else if (style === 'elder') {
+          robeCol = PAL.elderRobe;
+          trimCol = PAL.heroGold;
+        } else if (style === 'inn') {
+          robeCol = PAL.roofHouse;
+          trimCol = PAL.innApron;
+        } else if (style === 'shop') {
+          robeCol = PAL.shopVest;
+          trimCol = PAL.brass;
+        } else if (style === 'mystic') {
+          robeCol = PAL.elderRobe;
+          trimCol = PAL.sky;
+        } else if (style === 'knight') {
+          robeCol = PAL.knightArmor;
+          trimCol = PAL.heroTunic;
+        } else if (style === 'merchant') {
+          robeCol = PAL.bridge;
+          trimCol = PAL.heroGold;
+        } else if (style === 'girl') {
+          robeCol = PAL.flowerA;
+          trimCol = PAL.ivory;
+        } else if (style === 'alchemist') {
+          robeCol = PAL.shopVest;
+          trimCol = PAL.cauldron;
+        } else if (style === 'postman') {
+          robeCol = PAL.heroTunic;
+          trimCol = PAL.ivory;
+        }
+
+        var y0 = py + bob;
+
+        // Feet (animated when walking)
+        ctx.fillStyle = PAL.heroHair;
+        var stepOff = Math.sin(walkPhase * 10) * 3;
+        ctx.fillRect(px + 13, y0 + 30 + (walkPhase > 0 ? stepOff : 0), 5, 5);
+        ctx.fillRect(px + 22, y0 + 30 - (walkPhase > 0 ? stepOff : 0), 5, 5);
+
+        // Robe / Tunic
+        ctx.fillStyle = robeCol;
+        ctx.fillRect(px + 11, y0 + 18, 18, 14);
+        ctx.fillStyle = trimCol;
+        ctx.fillRect(px + 13, y0 + 18, 14, 4);
+
+        // Hero Scarf tail or Staff
+        if (style === 'hero') {
+          ctx.fillStyle = PAL.heroScarf;
+          ctx.fillRect(px + 25, y0 + 19, 5, 8);
+          // Magic Wand in hand
+          ctx.fillStyle = PAL.bridge;
+          ctx.fillRect(px + 7, y0 + 19, 3, 10);
+          ctx.fillStyle = PAL.sky;
+          ctx.fillRect(px + 7, y0 + 17, 3, 3);
+        }
+
+        // Head
+        ctx.fillStyle = PAL.heroSkin;
+        ctx.fillRect(px + 12, y0 + 7, 16, 12);
+
+        // Hair / Hat
+        if (style === 'elder' || style === 'mystic' || style === 'student_f') {
+          // Pointed wizard hat!
+          ctx.fillStyle = style === 'elder' ? PAL.elderRobe : PAL.heroRobe;
+          ctx.fillRect(px + 9, y0 + 6, 22, 4);
+          ctx.fillRect(px + 13, y0 + 1, 14, 6);
+          ctx.fillRect(px + 17, y0 - 3, 6, 5);
+          ctx.fillStyle = PAL.heroGold;
+          ctx.fillRect(px + 13, y0 + 5, 14, 2);
+        } else if (style === 'knight') {
+          ctx.fillStyle = PAL.knightArmor;
+          ctx.fillRect(px + 11, y0 + 4, 18, 7);
+          ctx.fillStyle = PAL.heroScarf;
+          ctx.fillRect(px + 18, y0, 4, 5);
+        } else {
+          ctx.fillStyle = style === 'villager_f' ? PAL.ivory : style === 'emma' || style === 'girl' ? PAL.brass : PAL.heroHair;
+          ctx.fillRect(px + 11, y0 + 5, 18, 6);
+        }
+
+        // Eyes (based on direction)
+        ctx.fillStyle = PAL.bg;
+        if (dir !== 'up') {
+          var eyeX = dir === 'left' ? -2 : dir === 'right' ? 2 : 0;
+          ctx.fillRect(px + 15 + eyeX, y0 + 12, 2, 3);
+          ctx.fillRect(px + 23 + eyeX, y0 + 12, 2, 3);
+        }
+      }
+
+      function renderTown(nowMs) {
+        var canvas = document.getElementById('town-canvas');
+        if (!canvas) return;
+        var ctx = canvas.getContext('2d');
+        if (!ctx) return;
+
+        var t = nowMs * 0.001;
+        var p = gameState.playerPos;
+
+        // Smooth interpolation toward grid coordinates
+        var dx = p.x - animPos.x;
+        var dy = p.y - animPos.y;
+        var moving = Math.abs(dx) > 0.02 || Math.abs(dy) > 0.02;
+        animPos.x += dx * 0.34;
+        animPos.y += dy * 0.34;
+        if (!moving) {
+          animPos.x = p.x;
+          animPos.y = p.y;
+        }
+
+        // Camera clamped to map bounds
+        var camX = animPos.x - Math.floor(VIEW_W / 2);
+        var camY = animPos.y - Math.floor(VIEW_H / 2);
+        camX = Math.max(0, Math.min(MAP_W - VIEW_W, camX));
+        camY = Math.max(0, Math.min(MAP_H - VIEW_H, camY));
+
+        var offPxX = camX * TILE_PX;
+        var offPxY = camY * TILE_PX;
+
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        var startTx = Math.max(0, Math.floor(camX));
+        var endTx = Math.min(MAP_W - 1, Math.ceil(camX + VIEW_W));
+        var startTy = Math.max(0, Math.floor(camY));
+        var endTy = Math.min(MAP_H - 1, Math.ceil(camY + VIEW_H));
+
+        for (var ty = startTy; ty <= endTy; ty++) {
+          for (var tx = startTx; tx <= endTx; tx++) {
+            var ch = getTileAt(tx, ty);
+            drawTile(ctx, ch, Math.round(tx * TILE_PX - offPxX), Math.round(ty * TILE_PX - offPxY), tx, ty, t);
+          }
+        }
+
+        // Draw NPCs with subtle breathing & event markers
+        for (var i = 0; i < NPCS.length; i++) {
+          var npc = NPCS[i];
+          var npx = Math.round(npc.x * TILE_PX - offPxX);
+          var npy = Math.round(npc.y * TILE_PX - offPxY);
+          if (npx < -TILE_PX || npx > canvas.width + TILE_PX || npy < -TILE_PX || npy > canvas.height + TILE_PX) continue;
+          drawCharacterSprite(ctx, npx, npy, npc.dir, npc.style, 0, t + i);
+
+          // Event badge above interactive NPCs (Elder, Inn, Shop, Fortune)
+          if (npc.badge) {
+            var floatY = Math.sin(t * 3.5 + i) * 2;
+            ctx.fillStyle = PAL.bg;
+            ctx.fillRect(npx + 12, npy - 12 + floatY, 16, 13);
+            ctx.strokeStyle = PAL.brass;
+            ctx.lineWidth = 1;
+            ctx.strokeRect(npx + 12, npy - 12 + floatY, 16, 13);
+            ctx.fillStyle = PAL.brass;
+            ctx.font = 'bold 10px sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText(npc.badge, npx + 20, npy - 2 + floatY);
+          }
+        }
+
+        // Draw Sou (Protagonist)
+        var spx = Math.round(animPos.x * TILE_PX - offPxX);
+        var spy = Math.round(animPos.y * TILE_PX - offPxY);
+        drawCharacterSprite(ctx, spx, spy, p.dir, 'hero', moving ? t * 2 : 0, t);
+
+        // Talk prompt indicator if facing an NPC/Object
+        var fVec = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] }[p.dir] || [0, 1];
+        var fx = p.x + fVec[0];
+        var fy = p.y + fVec[1];
+        var fTile = getTileAt(fx, fy);
+        if (getNpcAt(fx, fy) || fTile === 'B' || fTile === 'P' || fTile === 'G') {
+          var bobPrompt = Math.sin(t * 6) * 2;
+          ctx.fillStyle = PAL.rpgBlueBottom || PAL.bg;
+          ctx.fillRect(spx + 4, spy - 18 + bobPrompt, 32, 15);
+          ctx.strokeStyle = PAL.ivory;
+          ctx.lineWidth = 1.5;
+          ctx.strokeRect(spx + 4, spy - 18 + bobPrompt, 32, 15);
+          ctx.fillStyle = PAL.heroGold;
+          ctx.font = 'bold 10px sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText('はなす', spx + 20, spy - 7 + bobPrompt);
+        }
+
+        // Ambient magical firefly particles over the town
+        for (var j = 0; j < particles.length; j++) {
+          var pt = particles[j];
+          pt.x += pt.vx;
+          pt.y += pt.vy;
+          if (pt.y < 0) pt.y = MAP_H * TILE_PX;
+          if (pt.x < 0) pt.x = MAP_W * TILE_PX;
+          if (pt.x > MAP_W * TILE_PX) pt.x = 0;
+          var sx = pt.x - offPxX;
+          var sy = pt.y - offPxY;
+          if (sx >= 0 && sx <= canvas.width && sy >= 0 && sy <= canvas.height) {
+            ctx.fillStyle = j % 2 === 0 ? PAL.brass : PAL.sky;
+            ctx.globalAlpha = 0.25 + 0.35 * (0.5 + 0.5 * Math.sin(t * 2.5 + pt.phase));
+            ctx.fillRect(sx, sy, pt.size, pt.size);
+          }
+        }
+        ctx.globalAlpha = 1;
+
+        // Render Mini-Map
+        renderMinimap(t);
+        requestAnimationFrame(renderTown);
+      }
+
+      function renderMinimap(t) {
+        var mini = document.getElementById('minimap-canvas');
+        if (!mini) return;
+        var mctx = mini.getContext('2d');
+        if (!mctx) return;
+
+        var cellW = mini.width / MAP_W;
+        var cellH = mini.height / MAP_H;
+
+        for (var y = 0; y < MAP_H; y++) {
+          for (var x = 0; x < MAP_W; x++) {
+            var ch = getTileAt(x, y);
+            if (ch === 'T' || ch === '#') mctx.fillStyle = PAL.treeDark;
+            else if (ch === '~') mctx.fillStyle = PAL.water;
+            else if (ch === 'R' || ch === 'W' || ch === 'D') mctx.fillStyle = PAL.roofHouse;
+            else if (ch === '=' || ch === 'H') mctx.fillStyle = PAL.path;
+            else if (ch === 'G') mctx.fillStyle = PAL.sky;
+            else if (ch === 'F') mctx.fillStyle = PAL.waterShine;
+            else mctx.fillStyle = PAL.grass;
+            mctx.fillRect(x * cellW, y * cellH, cellW + 0.5, cellH + 0.5);
+          }
+        }
+
+        // NPCs on minimap
+        for (var i = 0; i < NPCS.length; i++) {
+          mctx.fillStyle = NPCS[i].hasEvent ? PAL.brass : PAL.positive;
+          mctx.fillRect(NPCS[i].x * cellW + 1, NPCS[i].y * cellH + 1, cellW - 2, cellH - 2);
+        }
+
+        // Blinking Sou dot
+        if (Math.sin(t * 7) > -0.4) {
+          mctx.fillStyle = PAL.heroGold;
+          mctx.fillRect(gameState.playerPos.x * cellW, gameState.playerPos.y * cellH, cellW, cellH);
+        }
+      }
+
+      // =========================================================================
+      // 9. INITIALIZATION & GLOBAL EXPORTS FOR INLINE HANDLERS
+      // =========================================================================
+      window.toggleAudio = toggleAudio;
+      window.interactField = interactField;
+      window.buyItem = buyItem;
+      window.closeShop = closeShop;
+      window.enterDungeon = enterDungeon;
+      window.closePortal = closePortal;
+      window.openBagModal = openBagModal;
+      window.closeBagModal = closeBagModal;
+      window.useGyozaInBag = useGyozaInBag;
+      window.useGyozaQuick = useGyozaQuick;
+      window.openGuideModal = openGuideModal;
+      window.closeGuideModal = closeGuideModal;
+      window.resetSaveData = resetSaveData;
+      window.warpToPlaza = warpToPlaza;
+
+      async function initApp() {
+        await loadState();
+        animPos.x = gameState.playerPos.x;
+        animPos.y = gameState.playerPos.y;
+        updateHud();
+        updateAudioBadge();
+        bindControls();
+        requestAnimationFrame(renderTown);
+
+        if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+          window.notebookAppApi.notifyAppReady();
+        }
+      }
+
+      initApp();
+    })();
+  </script>
+</body>
+</html>

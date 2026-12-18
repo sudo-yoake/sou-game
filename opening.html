@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ソウと消えた家族・知識の迷宮 — オープニング</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0a101d;
+      --panel-top: #14275c;
+      --panel-bottom: #09112b;
+      --border-outer: #d7deed;
+      --border-inner: #52689c;
+      --text: #f2ece1;
+      --muted: #9ba8bf;
+      --gold: #dfaa5b;
+      --gold-bright: #ffd97d;
+      --sky: #7cc4e8;
+      --danger: #ff5c6c;
+      --shadow: rgba(4, 8, 18, 0.85);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100vh;
+      min-height: 100dvh;
+      background-color: var(--bg);
+      background-image: radial-gradient(circle at 80% 12%, rgba(223, 170, 91, 0.12), transparent 46%);
+      color: var(--text);
+      font-family: 'Noto Sans JP', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', system-ui, sans-serif;
+      overflow-x: hidden;
+      user-select: none;
+    }
+
+    .app-wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 12px 14px 18px;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* 上部バー */
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 12px;
+      background: linear-gradient(180deg, var(--panel-top) 0%, var(--panel-bottom) 100%);
+      border: 2px solid var(--border-outer);
+      box-shadow: inset 0 0 0 1px var(--border-inner), 0 6px 18px var(--shadow);
+      border-radius: 8px;
+    }
+
+    .title-label {
+      font-weight: 800;
+      font-size: clamp(0.95rem, 0.85rem + 0.5vw, 1.15rem);
+      color: var(--gold);
+      letter-spacing: 0.03em;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .ctrl-btn {
+      min-height: 40px;
+      padding: 6px 12px;
+      border-radius: 6px;
+      border: 1.5px solid var(--border-outer);
+      background: rgba(10, 16, 29, 0.72);
+      color: var(--text);
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: background-color 0.15s, border-color 0.15s, transform 0.1s;
+    }
+
+    .ctrl-btn:hover {
+      background: rgba(223, 170, 91, 0.2);
+      border-color: var(--gold);
+    }
+
+    .ctrl-btn:active {
+      transform: translateY(1px);
+    }
+
+    .ctrl-btn.is-active {
+      border-color: var(--gold);
+      color: var(--gold-bright);
+    }
+
+    .ctrl-btn.is-skip {
+      border-color: var(--sky);
+      color: var(--sky);
+    }
+
+    /* ステージ枠（マップ／ムービー共通） */
+    .stage-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      max-height: 58dvh;
+      background: #060a14;
+      border: 3px solid var(--border-outer);
+      box-shadow: inset 0 0 0 2px var(--border-inner), 0 12px 30px var(--shadow);
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    canvas#stage-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+    }
+
+    video#opening-video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      background: #000;
+      display: none;
+      z-index: 4;
+    }
+
+    .stage-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      z-index: 6;
+      background: rgba(10, 16, 29, 0.82);
+      border: 1px solid var(--border-inner);
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--sky);
+      pointer-events: none;
+    }
+
+    /* 暗転・フラッシュオーバーレイ */
+    .flash-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 12;
+      pointer-events: none;
+      opacity: 0;
+      background: #fff;
+      transition: opacity 0.12s ease-out;
+    }
+
+    .fade-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 14;
+      pointer-events: none;
+      opacity: 0;
+      background: #04070f;
+      transition: opacity 0.65s ease-in-out;
+    }
+
+    /* 最初の1タップ開始オーバーレイ */
+    .start-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 20;
+      background: linear-gradient(180deg, rgba(10, 16, 29, 0.78) 0%, rgba(6, 10, 20, 0.94) 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+      gap: 16px;
+    }
+
+    .start-logo {
+      margin: 0;
+      font-size: clamp(1.25rem, 1rem + 1.5vw, 2rem);
+      font-weight: 900;
+      color: var(--gold-bright);
+      text-shadow: 0 3px 0 #050811;
+      line-height: 1.35;
+    }
+
+    .start-sub {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .start-btn {
+      min-height: 56px;
+      padding: 12px 28px;
+      border-radius: 8px;
+      border: 2px solid var(--border-outer);
+      background: linear-gradient(180deg, #dfaa5b 0%, #b57e2d 100%);
+      color: #0a101d;
+      font-size: 1.05rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.6);
+      transition: transform 0.12s, filter 0.12s;
+    }
+
+    .start-btn:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
+    .start-btn:active {
+      transform: translateY(1px);
+    }
+
+    /* 下部 FF風メッセージウィンドウ */
+    .message-window {
+      flex: 1;
+      min-height: 146px;
+      background: linear-gradient(180deg, var(--panel-top) 0%, var(--panel-bottom) 100%);
+      border: 3px solid var(--border-outer);
+      box-shadow: inset 0 0 0 2px var(--border-inner), 0 10px 26px var(--shadow);
+      border-radius: 10px;
+      padding: 14px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .msg-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(215, 222, 237, 0.25);
+      padding-bottom: 4px;
+    }
+
+    .speaker-name {
+      font-weight: 800;
+      font-size: 0.98rem;
+      color: var(--gold-bright);
+    }
+
+    .msg-progress {
+      font-size: 0.75rem;
+      color: var(--sky);
+      font-family: monospace;
+    }
+
+    .msg-body {
+      margin: 0;
+      font-size: clamp(0.96rem, 0.9rem + 0.3vw, 1.12rem);
+      line-height: 1.7;
+      color: var(--text);
+      min-height: 3.4em;
+      white-space: pre-wrap;
+    }
+
+    .msg-footer {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    .next-btn {
+      min-height: 46px;
+      padding: 8px 22px;
+      border-radius: 6px;
+      border: 2px solid var(--border-outer);
+      background: rgba(223, 170, 91, 0.22);
+      color: var(--gold-bright);
+      font-size: 0.95rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      animation: pulseNext 1.2s ease-in-out infinite;
+    }
+
+    .next-btn:hover:not(:disabled) {
+      background: var(--gold);
+      color: #0a101d;
+    }
+
+    .next-btn:disabled {
+      opacity: 0.4;
+      animation: none;
+      cursor: not-allowed;
+    }
+
+    @keyframes pulseNext {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(2px); }
+    }
+
+    @media (max-width: 600px) {
+      .app-wrap { padding: 8px 10px 14px; gap: 8px; }
+      .message-window { padding: 12px 14px; min-height: 140px; }
+      .next-btn { width: 100%; justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-wrap">
+    <!-- 上部バー -->
+    <header class="top-bar">
+      <div class="title-label">📖 ソウと消えた家族・知識の迷宮</div>
+      <div class="top-actions">
+        <button type="button" id="btn-audio" class="ctrl-btn is-active" onclick="toggleAudio()">
+          🔊 音: ON
+        </button>
+        <button type="button" class="ctrl-btn is-skip" onclick="skipToTown()">
+          スキップして町へ ≫
+        </button>
+      </div>
+    </header>
+
+    <!-- 上部：マップ / ムービー表示エリア -->
+    <div class="stage-frame" id="stage-frame">
+      <canvas id="stage-canvas" width="480" height="270"></canvas>
+      <video id="opening-video" src="movies/opening.mp4" playsinline></video>
+      <div id="stage-badge" class="stage-badge">小さな修理工場と秘密基地</div>
+      <div id="flash-overlay" class="flash-overlay"></div>
+      <div id="fade-overlay" class="fade-overlay"></div>
+
+      <!-- 1タップ開始オーバーレイ（iPad/スマホの音声・動画再生許可対策） -->
+      <div id="start-overlay" class="start-overlay">
+        <h1 class="start-logo">ソウと消えた家族<br>知識の迷宮</h1>
+        <p class="start-sub">〜 プロローグ：嵐の夜の別れと、知恵の地図 〜</p>
+        <button type="button" class="start-btn" onclick="beginOpening()">
+          ▶ 物語をはじめる（音あり）
+        </button>
+      </div>
+    </div>
+
+    <!-- 下部：クラシックFF風メッセージウィンドウ -->
+    <section class="message-window" aria-live="polite">
+      <div class="msg-head">
+        <span id="speaker-name" class="speaker-name">プロローグ</span>
+        <span id="msg-progress" class="msg-progress">OPENING</span>
+      </div>
+      <p id="msg-body" class="msg-body">上の「▶ 物語をはじめる（音あり）」を押すと、物語がスタートします。</p>
+      <div class="msg-footer">
+        <button type="button" id="btn-next" class="next-btn" onclick="onNextPressed()" disabled>
+          ▼ つぎへ（決定）
+        </button>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. 状態・シナリオ定義
+    // =========================================================================
+    let phase = 'TITLE'; // TITLE | PART1 | THUNDER_WAIT | MOVIE | MOVIE_FALLBACK | PART3 | WALK_TO_DOOR | DONE
+    let lineIndex = 0;
+    let audioEnabled = true;
+    let animTick = 0;
+    let rafId = null;
+
+    // キャラクター座標（Canvas 480x270 基準）
+    const actors = {
+      sou:   { x: 182, y: 174, dir: 'up',    visible: true },
+      mom:   { x: 146, y: 150, dir: 'down',  visible: true },
+      dad:   { x: 224, y: 150, dir: 'down',  visible: true },
+      karin: { x: 196, y: 194, dir: 'up',    visible: true }
+    };
+
+    let mapLight = false;
+    let doorOpen = false;
+    let doorGlow = 0;
+    let fallbackMovieTick = 0;
+    const FALLBACK_MOVIE_DURATION = 340; // 約5.6秒（60fps想定）
+
+    const PART1_LINES = [
+      {
+        speaker: '母（明るく元気）',
+        text: 'さあさあ、焼きたてのぎょうざよ！ たっぷり食べて元気を出しなさい！',
+        tag: 'PART 1 — 1/4'
+      },
+      {
+        speaker: 'カリン（わがままで元気）',
+        text: 'ねえお兄ちゃん！ カリンのぶんのぎょうざ取らないでよ！ あとで秘密基地で遊ぼー！',
+        tag: 'PART 1 — 2/4'
+      },
+      {
+        speaker: '父（優しく穏やか）',
+        text: 'はは、あわてなくていいんだよ。知恵と道具があれば、どんな困ったことも直せるからね。そうだソウ、この『知恵の地図』を大事に持っておきなさい。',
+        tag: 'PART 1 — 3/4',
+        onShow: () => { mapLight = true; }
+      },
+      {
+        speaker: 'ソウ',
+        text: 'な、なんだこの嵐は！？',
+        tag: 'PART 1 — 4/4',
+        onShow: () => { triggerStormEffect(); }
+      }
+    ];
+
+    const PART3_LINES = [
+      {
+        speaker: 'ソウ',
+        text: 'お父さん…お母さん…カリン…！ どこへ消えたんだ！？',
+        tag: 'PART 3 — 1/2'
+      },
+      {
+        speaker: 'ソウ',
+        text: 'お父さんが残してくれた『知恵の地図』が光ってる…！ みんなを必ず見つけ出して、絶対に助けに行くぞ！',
+        tag: 'PART 3 — 2/2',
+        onShow: () => { mapLight = true; doorOpen = true; }
+      }
+    ];
+
+    // =========================================================================
+    // 2. Web Audio API（16bit風BGM & 雷鳴SE）
+    // =========================================================================
+    const AudioSys = {
+      ctx: null,
+      bgmTimer: null,
+      step: 0,
+      mode: 'none', // none | calm | storm | resolve
+
+      ensureCtx() {
+        if (!this.ctx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) this.ctx = new AC();
+        }
+        if (this.ctx && this.ctx.state === 'suspended') {
+          this.ctx.resume().catch(() => {});
+        }
+        return this.ctx;
+      },
+
+      playTone(freq, type, dur, vol, startAt) {
+        if (!audioEnabled) return;
+        const ctx = this.ensureCtx();
+        if (!ctx || !freq) return;
+        const t = startAt || ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type || 'triangle';
+        osc.frequency.setValueAtTime(freq, t);
+        gain.gain.setValueAtTime(0.0001, t);
+        gain.gain.linearRampToValueAtTime(vol || 0.05, t + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(t);
+        osc.stop(t + dur + 0.02);
+      },
+
+      stopBgm() {
+        if (this.bgmTimer) {
+          clearInterval(this.bgmTimer);
+          this.bgmTimer = null;
+        }
+        this.mode = 'none';
+      },
+
+      startBgm(mode) {
+        this.stopBgm();
+        this.mode = mode;
+        this.step = 0;
+        if (!audioEnabled) return;
+        this.ensureCtx();
+
+        // 前半：穏やかな日常曲 / 後半：決意のテーマ
+        const calmLead = [523.25, 0, 659.25, 587.33, 523.25, 0, 392.00, 440.00, 493.88, 0, 523.25, 659.25, 783.99, 0, 659.25, 0];
+        const calmBass = [130.81, 196.00, 130.81, 196.00, 174.61, 220.00, 146.83, 196.00];
+
+        const resolveLead = [329.63, 392.00, 493.88, 523.25, 587.33, 0, 523.25, 493.88, 440.00, 493.88, 523.25, 659.25, 783.99, 0, 659.25, 0];
+        const resolveBass = [164.81, 164.81, 130.81, 130.81, 146.83, 146.83, 196.00, 196.00];
+
+        const stormLead = [220.00, 0, 233.08, 0, 196.00, 0, 207.65, 0];
+        const stormBass = [110.00, 103.83, 98.00, 92.50];
+
+        const lead = mode === 'calm' ? calmLead : mode === 'resolve' ? resolveLead : stormLead;
+        const bass = mode === 'calm' ? calmBass : mode === 'resolve' ? resolveBass : stormBass;
+        const stepMs = mode === 'calm' ? 280 : mode === 'resolve' ? 210 : 180;
+
+        this.bgmTimer = setInterval(() => {
+          if (!audioEnabled || this.mode !== mode) return;
+          const l = lead[this.step % lead.length];
+          const b = bass[this.step % bass.length];
+          if (l > 0) this.playTone(l, mode === 'resolve' ? 'square' : 'triangle', 0.2, 0.032);
+          if (b > 0) this.playTone(b, mode === 'storm' ? 'sawtooth' : 'sine', 0.22, 0.038);
+          this.step++;
+        }, stepMs);
+      },
+
+      sfxCursor() {
+        this.playTone(740, 'square', 0.06, 0.035);
+      },
+
+      sfxThunder() {
+        if (!audioEnabled) return;
+        const ctx = this.ensureCtx();
+        if (!ctx) return;
+        // ノイズによる雷鳴SE
+        const bufferSize = ctx.sampleRate * 1.1;
+        const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) {
+          data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / bufferSize, 1.4);
+        }
+        const noise = ctx.createBufferSource();
+        noise.buffer = buffer;
+
+        const filter = ctx.createBiquadFilter();
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(620, ctx.currentTime);
+        filter.frequency.exponentialRampToValueAtTime(90, ctx.currentTime + 1.0);
+
+        const gain = ctx.createGain();
+        gain.gain.setValueAtTime(0.32, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 1.05);
+
+        noise.connect(filter);
+        filter.connect(gain);
+        gain.connect(ctx.destination);
+        noise.start();
+      },
+
+      sfxPortal() {
+        [330, 440, 554.37, 659.25, 880].forEach((f, i) => {
+          setTimeout(() => this.playTone(f, 'sine', 0.24, 0.05), i * 70);
+        });
+      }
+    };
+
+    function toggleAudio() {
+      audioEnabled = !audioEnabled;
+      const btn = document.getElementById('btn-audio');
+      if (btn) {
+        btn.textContent = audioEnabled ? '🔊 音: ON' : '🔇 音: OFF';
+        btn.classList.toggle('is-active', audioEnabled);
+      }
+      const vid = document.getElementById('opening-video');
+      if (vid) vid.muted = !audioEnabled;
+
+      if (audioEnabled) {
+        if (phase === 'PART1') AudioSys.startBgm('calm');
+        else if (phase === 'MOVIE_FALLBACK') AudioSys.startBgm('storm');
+        else if (phase === 'PART3' || phase === 'WALK_TO_DOOR') AudioSys.startBgm('resolve');
+      } else {
+        AudioSys.stopBgm();
+      }
+    }
+
+    // =========================================================================
+    // 3. UIヘルパー
+    // =========================================================================
+    function setMessage(speaker, text, tag, nextEnabled) {
+      document.getElementById('speaker-name').textContent = speaker;
+      document.getElementById('msg-body').textContent = text;
+      document.getElementById('msg-progress').textContent = tag || '';
+      document.getElementById('btn-next').disabled = !nextEnabled;
+    }
+
+    function flashScreen(color, ms) {
+      const el = document.getElementById('flash-overlay');
+      el.style.background = color || '#ffffff';
+      el.style.opacity = '0.9';
+      setTimeout(() => { el.style.opacity = '0'; }, ms || 140);
+    }
+
+    function setFade(opacity) {
+      document.getElementById('fade-overlay').style.opacity = String(opacity);
+    }
+
+    function skipToTown() {
+      AudioSys.stopBgm();
+      window.location.href = 'town.html';
+    }
+
+    // =========================================================================
+    // 4. 進行ロジック
+    // =========================================================================
+    function beginOpening() {
+      document.getElementById('start-overlay').style.display = 'none';
+      AudioSys.ensureCtx();
+      startPart1();
+    }
+
+    function startPart1() {
+      phase = 'PART1';
+      lineIndex = 0;
+      mapLight = false;
+      doorOpen = false;
+      document.getElementById('stage-badge').textContent = '小さな修理工場と裏庭の秘密基地';
+      AudioSys.startBgm('calm');
+      showPart1Line();
+    }
+
+    function showPart1Line() {
+      const item = PART1_LINES[lineIndex];
+      if (!item) {
+        startMoviePart();
+        return;
+      }
+      if (typeof item.onShow === 'function') item.onShow();
+      setMessage(item.speaker, item.text, item.tag, true);
+    }
+
+    function triggerStormEffect() {
+      AudioSys.stopBgm();
+      AudioSys.sfxThunder();
+      flashScreen('#d7b8ff', 180);
+      setTimeout(() => flashScreen('#ffffff', 120), 260);
+      document.getElementById('stage-badge').textContent = '突然の嵐と稲妻！';
+    }
+
+    function startMoviePart() {
+      phase = 'MOVIE';
+      setMessage('？？？', '（嵐の空から、不気味な影が舞い降りる…）', 'MOVIE PART', true);
+      document.getElementById('stage-badge').textContent = 'ショートムービー：魔王の襲来';
+
+      const vid = document.getElementById('opening-video');
+      let fallbackStarted = false;
+
+      const goFallback = () => {
+        if (fallbackStarted || phase !== 'MOVIE') return;
+        fallbackStarted = true;
+        vid.style.display = 'none';
+        vid.pause();
+        startCanvasFallbackMovie();
+      };
+
+      vid.onended = () => {
+        vid.style.display = 'none';
+        startPart3();
+      };
+      vid.onerror = goFallback;
+
+      vid.muted = !audioEnabled;
+      vid.currentTime = 0;
+      vid.style.display = 'block';
+      const p = vid.play();
+      if (p && typeof p.then === 'function') {
+        p.catch(() => { goFallback(); });
+      }
+      // 読み込みできないローカル環境向けの安全タイムアウト
+      setTimeout(() => {
+        if (phase === 'MOVIE' && vid.readyState === 0) {
+          goFallback();
+        }
+      }, 900);
+    }
+
+    function startCanvasFallbackMovie() {
+      phase = 'MOVIE_FALLBACK';
+      fallbackMovieTick = 0;
+      AudioSys.startBgm('storm');
+      AudioSys.sfxThunder();
+      flashScreen('#c89cff', 200);
+      setMessage(
+        '忘却の魔王 ヴォル・ノワール',
+        '「愚かな人間どもよ…知恵と記憶は、この余が飲み込んでやろう！」',
+        'MOVIE — 魔王の襲来（スキップ可）',
+        true
+      );
+    }
+
+    function startPart3() {
+      phase = 'PART3';
+      lineIndex = 0;
+      actors.mom.visible = false;
+      actors.dad.visible = false;
+      actors.karin.visible = false;
+      actors.sou.x = 192;
+      actors.sou.y = 178;
+      actors.sou.dir = 'down';
+      mapLight = false;
+      doorOpen = true;
+      document.getElementById('stage-badge').textContent = '嵐の去った修理工場 — 魔法の扉出現';
+      AudioSys.startBgm('resolve');
+      AudioSys.sfxPortal();
+      setFade(0);
+      showPart3Line();
+    }
+
+    function showPart3Line() {
+      const item = PART3_LINES[lineIndex];
+      if (!item) {
+        startWalkToDoor();
+        return;
+      }
+      if (typeof item.onShow === 'function') item.onShow();
+      setMessage(item.speaker, item.text, item.tag, true);
+    }
+
+    function startWalkToDoor() {
+      phase = 'WALK_TO_DOOR';
+      setMessage('ソウ', '（光る魔法の扉へ足を踏み入れた！）', 'TRANSITION', false);
+    }
+
+    function onNextPressed() {
+      AudioSys.ensureCtx();
+      AudioSys.sfxCursor();
+
+      if (phase === 'PART1') {
+        lineIndex++;
+        showPart1Line();
+      } else if (phase === 'MOVIE' || phase === 'MOVIE_FALLBACK') {
+        const vid = document.getElementById('opening-video');
+        if (vid) {
+          vid.pause();
+          vid.style.display = 'none';
+        }
+        startPart3();
+      } else if (phase === 'PART3') {
+        lineIndex++;
+        showPart3Line();
+      }
+    }
+
+    // キーボード操作（Enter / Space でセリフ送り）
+    window.addEventListener('keydown', (ev) => {
+      if (ev.key === 'Enter' || ev.key === ' ') {
+        if (phase === 'TITLE') {
+          ev.preventDefault();
+          beginOpening();
+        } else if (!document.getElementById('btn-next').disabled) {
+          ev.preventDefault();
+          onNextPressed();
+        }
+      }
+    });
+
+    // =========================================================================
+    // 5. 16bit ドット絵 Canvas 描画（修理工場・キャラバン・魔王襲来演出）
+    // =========================================================================
+    const canvas = document.getElementById('stage-canvas');
+    const ctx = canvas.getContext('2d');
+
+    function drawPixelChar(x, y, hairCol, bodyCol, accentCol, dir, bob) {
+      const py = Math.round(y + bob);
+      const px = Math.round(x);
+      // 影
+      ctx.fillStyle = 'rgba(0,0,0,0.4)';
+      ctx.beginPath();
+      ctx.ellipse(px + 8, y + 18, 7, 3, 0, 0, Math.PI * 2);
+      ctx.fill();
+      // 体
+      ctx.fillStyle = bodyCol;
+      ctx.fillRect(px + 3, py + 9, 10, 8);
+      // スカーフ・帯
+      ctx.fillStyle = accentCol;
+      ctx.fillRect(px + 2, py + 8, 12, 3);
+      // 顔
+      ctx.fillStyle = '#f5cfa6';
+      ctx.fillRect(px + 3, py + 2, 10, 7);
+      // 髪
+      ctx.fillStyle = hairCol;
+      ctx.fillRect(px + 2, py, 12, 4);
+      // 目
+      if (dir !== 'up') {
+        ctx.fillStyle = '#0a101d';
+        ctx.fillRect(px + 5, py + 5, 2, 2);
+        ctx.fillRect(px + 9, py + 5, 2, 2);
+      }
+    }
+
+    function drawWorkshopMap(t, isAfterStorm) {
+      const w = canvas.width;
+      const h = canvas.height;
+
+      // 空・夕暮れ（嵐後は静かな夜空）
+      ctx.fillStyle = isAfterStorm ? '#080f22' : '#1b2d52';
+      ctx.fillRect(0, 0, w, 90);
+      if (isAfterStorm) {
+        ctx.fillStyle = '#f2ece1';
+        for (let i = 0; i < 18; i++) {
+          ctx.fillRect((i * 57) % w, (i * 23) % 70, 2, 2);
+        }
+      }
+
+      // 裏庭の地面（芝生と石畳）
+      ctx.fillStyle = isAfterStorm ? '#132820' : '#1f4431';
+      ctx.fillRect(0, 90, w, h - 90);
+      ctx.fillStyle = isAfterStorm ? '#2a2e3b' : '#4a4339';
+      ctx.fillRect(100, 130, 240, 100);
+
+      // 小さな修理工場（左）
+      ctx.fillStyle = '#3b4863';
+      ctx.fillRect(28, 72, 120, 86);
+      ctx.fillStyle = '#7c3b36';
+      ctx.fillRect(22, 54, 132, 24);
+      ctx.fillStyle = '#dfaa5b';
+      ctx.fillRect(22, 76, 132, 4);
+      // 暖かい窓
+      ctx.fillStyle = isAfterStorm ? '#303b52' : '#ffd970';
+      ctx.fillRect(46, 98, 28, 22);
+      ctx.fillRect(102, 98, 28, 22);
+      // 入口シャッター
+      ctx.fillStyle = '#536080';
+      ctx.fillRect(76, 118, 24, 40);
+
+      // 裏庭のキャラバン（秘密基地・右）
+      ctx.fillStyle = '#d7deed';
+      ctx.fillRect(298, 88, 126, 56);
+      ctx.fillStyle = '#4499e8';
+      ctx.fillRect(298, 118, 126, 14);
+      ctx.fillStyle = '#1b2844';
+      ctx.fillRect(320, 140, 18, 14);
+      ctx.fillRect(388, 140, 18, 14);
+      ctx.fillStyle = isAfterStorm ? '#26344f' : '#ffd97d';
+      ctx.fillRect(324, 98, 30, 16);
+      ctx.fillRect(374, 98, 24, 16);
+
+      // 秘密基地のテーブル（ぎょうざ）
+      if (!isAfterStorm) {
+        ctx.fillStyle = '#7a5837';
+        ctx.fillRect(172, 146, 44, 18);
+        ctx.fillStyle = '#f4d38a';
+        ctx.fillRect(182, 149, 10, 6);
+        ctx.fillRect(196, 150, 10, 6);
+      }
+
+      // 魔法の扉（後半に出現）
+      if (doorOpen) {
+        doorGlow = 0.7 + 0.3 * Math.sin(t * 0.12);
+        const dx = 352;
+        const dy = 158;
+        const grad = ctx.createRadialGradient(dx + 16, dy + 22, 4, dx + 16, dy + 22, 44 * doorGlow);
+        grad.addColorStop(0, 'rgba(124, 196, 232, 0.95)');
+        grad.addColorStop(0.55, 'rgba(223, 170, 91, 0.45)');
+        grad.addColorStop(1, 'rgba(10, 16, 29, 0)');
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(dx + 16, dy + 22, 44, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = '#dfaa5b';
+        ctx.fillRect(dx, dy, 32, 44);
+        ctx.fillStyle = '#7cc4e8';
+        ctx.fillRect(dx + 4, dy + 4, 24, 36);
+        ctx.fillStyle = '#f2ece1';
+        ctx.fillRect(dx + 10, dy + 10, 12, 24);
+      }
+
+      // 知恵の地図の光演出
+      if (mapLight) {
+        ctx.fillStyle = 'rgba(255, 217, 125, 0.35)';
+        ctx.beginPath();
+        ctx.arc(actors.sou.x + 8, actors.sou.y + 8, 20 + Math.sin(t * 0.15) * 4, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // キャラ自動動作（前半のみ少し動く）
+      const bob = Math.sin(t * 0.14) > 0 ? -1 : 0;
+      if (phase === 'PART1') {
+        actors.karin.x = 196 + Math.sin(t * 0.06) * 8;
+        actors.dad.x = 224 + Math.cos(t * 0.03) * 4;
+      }
+
+      if (actors.mom.visible)   drawPixelChar(actors.mom.x,   actors.mom.y,   '#6e3d28', '#e07a5f', '#f5dcb0', actors.mom.dir, bob);
+      if (actors.dad.visible)   drawPixelChar(actors.dad.x,   actors.dad.y,   '#3b2f26', '#52689c', '#dfaa5b', actors.dad.dir, 0);
+      if (actors.sou.visible)   drawPixelChar(actors.sou.x,   actors.sou.y,   '#2d1e18', '#4499e8', '#e85a4f', actors.sou.dir, bob);
+      if (actors.karin.visible) drawPixelChar(actors.karin.x, actors.karin.y, '#5a2f1e', '#f29ec8', '#ffd97d', actors.karin.dir, -bob);
+    }
+
+    function drawFallbackMovie(tick) {
+      const w = canvas.width;
+      const h = canvas.height;
+      const p = tick / FALLBACK_MOVIE_DURATION;
+
+      // 嵐と紫の稲妻の空
+      ctx.fillStyle = '#0c0618';
+      ctx.fillRect(0, 0, w, h);
+
+      // 雨
+      ctx.strokeStyle = 'rgba(156, 232, 255, 0.35)';
+      ctx.lineWidth = 1.5;
+      for (let i = 0; i < 42; i++) {
+        const rx = ((i * 29 + tick * 6) % (w + 40)) - 20;
+        const ry = ((i * 19 + tick * 12) % h);
+        ctx.beginPath();
+        ctx.moveTo(rx, ry);
+        ctx.lineTo(rx - 8, ry + 18);
+        ctx.stroke();
+      }
+
+      // 紫の稲妻
+      if (tick % 48 < 6) {
+        ctx.strokeStyle = '#e5b8ff';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(240, 0);
+        ctx.lineTo(222, 62);
+        ctx.lineTo(256, 98);
+        ctx.lineTo(234, 175);
+        ctx.stroke();
+      }
+
+      // 光の渦（家族3人が吸い込まれる）
+      const vortexX = 240;
+      const vortexY = 186;
+      const vr = 24 + Math.sin(tick * 0.2) * 8 + p * 50;
+      const vGrad = ctx.createRadialGradient(vortexX, vortexY, 4, vortexX, vortexY, vr);
+      vGrad.addColorStop(0, 'rgba(255, 255, 255, 0.9)');
+      vGrad.addColorStop(0.45, 'rgba(164, 92, 255, 0.75)');
+      vGrad.addColorStop(1, 'rgba(12, 6, 24, 0)');
+      ctx.fillStyle = vGrad;
+      ctx.beginPath();
+      ctx.arc(vortexX, vortexY, vr, 0, Math.PI * 2);
+      ctx.fill();
+
+      // 忘却の魔王 ヴォル・ノワール（黒いマント＋白い仮面）
+      const bossY = Math.min(82, -60 + tick * 2.1) + Math.sin(tick * 0.1) * 4;
+      const bx = 240;
+      // マント
+      ctx.fillStyle = '#120b24';
+      ctx.beginPath();
+      ctx.moveTo(bx, bossY);
+      ctx.lineTo(bx - 54, bossY + 96);
+      ctx.lineTo(bx + 54, bossY + 96);
+      ctx.closePath();
+      ctx.fill();
+      ctx.strokeStyle = '#a26dff';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+      // 仮面
+      ctx.fillStyle = '#e6ecf8';
+      ctx.fillRect(bx - 16, bossY + 8, 32, 34);
+      ctx.fillStyle = '#ff5c6c';
+      ctx.fillRect(bx - 10, bossY + 20, 7, 5);
+      ctx.fillRect(bx + 3, bossY + 20, 7, 5);
+
+      // 渦に吸い込まれて小さくなる家族3人
+      if (p < 0.85) {
+        const pull = Math.min(1, p / 0.85);
+        const angle = tick * 0.15;
+        const rad = (1 - pull) * 86;
+        drawPixelChar(vortexX + Math.cos(angle) * rad - 8, vortexY + Math.sin(angle) * (rad * 0.45), '#6e3d28', '#e07a5f', '#f5dcb0', 'down', 0);
+        drawPixelChar(vortexX + Math.cos(angle + 2.1) * rad - 8, vortexY + Math.sin(angle + 2.1) * (rad * 0.45), '#3b2f26', '#52689c', '#dfaa5b', 'down', 0);
+        drawPixelChar(vortexX + Math.cos(angle + 4.2) * rad - 8, vortexY + Math.sin(angle + 4.2) * (rad * 0.45), '#5a2f1e', '#f29ec8', '#ffd97d', 'down', 0);
+      }
+
+      // 再生終了で後半へ自動遷移
+      fallbackMovieTick++;
+      if (fallbackMovieTick >= FALLBACK_MOVIE_DURATION) {
+        startPart3();
+      }
+    }
+
+    function renderLoop() {
+      animTick++;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      if (phase === 'TITLE' || phase === 'PART1') {
+        drawWorkshopMap(animTick, false);
+      } else if (phase === 'MOVIE_FALLBACK') {
+        drawFallbackMovie(fallbackMovieTick);
+      } else if (phase === 'PART3' || phase === 'WALK_TO_DOOR' || phase === 'DONE') {
+        drawWorkshopMap(animTick, true);
+
+        if (phase === 'WALK_TO_DOOR') {
+          const targetX = 360;
+          const targetY = 176;
+          if (Math.abs(actors.sou.x - targetX) > 2) {
+            actors.sou.dir = 'right';
+            actors.sou.x += 2.6;
+          } else if (Math.abs(actors.sou.y - targetY) > 2) {
+            actors.sou.dir = 'up';
+            actors.sou.y -= 1.5;
+          } else {
+            phase = 'DONE';
+            setFade(1);
+            AudioSys.stopBgm();
+            setTimeout(() => {
+              window.location.href = 'town.html';
+            }, 720);
+          }
+        }
+      }
+
+      rafId = requestAnimationFrame(renderLoop);
+    }
+
+    renderLoop();
+  </script>
+</body>
+</html>

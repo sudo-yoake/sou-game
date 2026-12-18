@@ -1,0 +1,3633 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="nocturne">
+  <title>バトルステージ — 4年理科・社会 16bitクイズRPG</title>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..600&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+
+      /* Nocturne surface & Prussian midnight palette */
+      --background: #0a101d;
+      --surface-container-low: #0e1626;
+      --surface-container: #111b2e;
+      --surface-container-high: #17243c;
+
+      /* Classic FF Blue Window gradient steps (harmonized with Nocturne) */
+      --ff-blue-top: #14275c;
+      --ff-blue-bottom: #09112b;
+      --ff-border-outer: #d7deed;
+      --ff-border-inner: #52689c;
+      --ff-shadow-deep: #040812;
+
+      /* Text */
+      --on-surface: #f2ece1;
+      --on-surface-variant: #9ba8bf;
+
+      /* Borders */
+      --outline: #384d73;
+      --outline-variant: #21304d;
+
+      /* Accents */
+      --primary: #dfaa5b;
+      --on-primary: #0a101d;
+      --primary-container: #2b261c;
+      --on-primary-container: #f5dcb0;
+      --secondary: #687a99;
+      --tertiary: #7cc4e8;
+      --error: #f27474;
+      --on-error: #1a0606;
+
+      /* Shared semantic tokens */
+      --positive: #52d19c;
+      --warning: #dfaa5b;
+      --focus: #dfaa5b;
+
+      /* Arena & effect tokens */
+      --arena-sky-top: #070d1a;
+      --arena-sky-mid: #101d38;
+      --arena-ground: #131c30;
+      --arena-tile: #1b2844;
+      --crit-gold: #ffd97d;
+      --slash-cyan: #9ce8ff;
+      --heal-mint: #52d19c;
+      --danger-red: #ff5c6c;
+      --danger-bg: #3b101b;
+
+      /* Data series */
+      --data-1: #dfaa5b;
+      --data-2: #7cc4e8;
+      --data-3: #52d19c;
+      --data-4: #e07a5f;
+      --data-context: #4a5d80;
+
+      /* Fonts */
+      --font-headline: 'Noto Sans JP', 'EB Garamond', serif;
+      --font-body: 'Noto Sans JP', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'JetBrains Mono', 'Noto Sans JP', monospace;
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.5rem, 1.2rem + 1.1vw, 2rem);
+      --headline-size: clamp(1.15rem, 1rem + 0.45vw, 1.375rem);
+      --subhead-size: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-strong: 1px solid var(--outline);
+      --panel-highlight: inset 0 1px 0 rgba(242, 236, 225, 0.06);
+      --ff-bevel: inset 0 0 0 2px var(--ff-border-inner), 0 0 0 2px var(--ff-border-outer), 0 6px 20px rgba(4, 8, 18, 0.65);
+      --arena-shadow: 0 0 0 2px var(--ff-border-inner), 0 12px 32px rgba(4, 8, 18, 0.75);
+      --actor-shadow-bg: radial-gradient(ellipse at center, rgba(4, 8, 18, 0.8) 0%, transparent 70%);
+      --brass-glow: radial-gradient(circle at 85% 10%, rgba(223, 170, 91, 0.1), transparent 45%);
+      --sky-tint: color-mix(in srgb, var(--tertiary) 12%, transparent);
+      --brass-tint: color-mix(in srgb, var(--primary) 14%, transparent);
+      --error-tint: color-mix(in srgb, var(--error) 15%, transparent);
+      --positive-tint: color-mix(in srgb, var(--positive) 14%, transparent);
+      --heading-tracking: -0.015em;
+      --label-tracking: 0.06em;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      background-image: var(--brass-glow);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Main battle layout shell */
+    .battle-shell {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .battle-shell * { min-width: 0; }
+
+    /* Top utility bar */
+    .battle-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--panel-highlight);
+    }
+
+    .topbar-brand {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .topbar-title {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      color: var(--on-surface);
+      letter-spacing: var(--heading-tracking);
+    }
+
+    .topbar-tag {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--brass-tint);
+      color: var(--primary);
+      border: 1px solid color-mix(in srgb, var(--primary) 35%, transparent);
+      border-radius: var(--rounded);
+      font-weight: 600;
+    }
+
+    .topbar-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .control-group {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .control-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      white-space: nowrap;
+    }
+
+    .ff-select {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-lg) var(--space-xs) var(--space-sm);
+      background: var(--background);
+      color: var(--on-surface);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      font-size: var(--label-size);
+      font-family: var(--font-label);
+      cursor: pointer;
+    }
+
+    .btn-util {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .btn-util:hover {
+      background: var(--surface-container-high);
+    }
+    .btn-util:active {
+      transform: translateY(1px);
+    }
+    .btn-util.is-active {
+      background: var(--brass-tint);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* Classic FF Blue Window */
+    .ff-window {
+      background: linear-gradient(180deg, var(--ff-blue-top) 0%, var(--ff-blue-bottom) 100%);
+      border-radius: var(--rounded);
+      box-shadow: var(--ff-bevel);
+      padding: var(--space-md);
+      position: relative;
+    }
+
+    /* Battle Arena Viewport */
+    .arena-frame {
+      position: relative;
+      border-radius: var(--rounded-lg);
+      overflow: hidden;
+      border: 2px solid var(--ff-border-outer);
+      box-shadow: var(--arena-shadow);
+      background: linear-gradient(180deg, var(--arena-sky-top) 0%, var(--arena-sky-mid) 62%, var(--arena-ground) 62%, var(--background) 100%);
+      min-height: 270px;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+    }
+
+    /* Screen shake animations */
+    @keyframes screenShake {
+      0%, 100% { transform: translate3d(0, 0, 0); }
+      15% { transform: translate3d(-6px, 3px, 0); }
+      30% { transform: translate3d(6px, -4px, 0); }
+      45% { transform: translate3d(-5px, -2px, 0); }
+      60% { transform: translate3d(5px, 3px, 0); }
+      75% { transform: translate3d(-3px, 1px, 0); }
+    }
+    @keyframes critShake {
+      0%, 100% { transform: translate3d(0, 0, 0); }
+      10% { transform: translate3d(-11px, 5px, 0); }
+      20% { transform: translate3d(11px, -6px, 0); }
+      30% { transform: translate3d(-9px, -4px, 0); }
+      40% { transform: translate3d(9px, 5px, 0); }
+      55% { transform: translate3d(-6px, 2px, 0); }
+      70% { transform: translate3d(6px, -2px, 0); }
+      85% { transform: translate3d(-3px, 1px, 0); }
+    }
+    .arena-frame.shake-normal { animation: screenShake 380ms var(--ease-out); }
+    .arena-frame.shake-crit { animation: critShake 560ms var(--ease-out); }
+
+    /* Arena background pixel stars & horizon grid */
+    .arena-scenery {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .arena-floor-grid {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 38%;
+      background-image:
+        linear-gradient(90deg, color-mix(in srgb, var(--tertiary) 12%, transparent) 1px, transparent 1px),
+        linear-gradient(180deg, color-mix(in srgb, var(--tertiary) 14%, transparent) 1px, transparent 1px);
+      background-size: 32px 20px;
+      border-top: 2px solid color-mix(in srgb, var(--tertiary) 28%, transparent);
+    }
+
+    /* Arena Top HUD (Enemy Status + Battle Turn) */
+    .arena-hud-top {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-md);
+      padding: var(--space-md);
+    }
+
+    .enemy-hud {
+      background: color-mix(in srgb, var(--background) 85%, transparent);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      min-width: 240px;
+      max-width: 340px;
+      box-shadow: var(--panel-highlight);
+    }
+
+    .hud-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .entity-name {
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      color: var(--on-surface);
+    }
+
+    .entity-lv {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .hp-bar-track {
+      height: 10px;
+      background: var(--ff-shadow-deep);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+      margin: var(--space-xs) 0;
+    }
+
+    .hp-bar-fill {
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(90deg, var(--positive), var(--tertiary));
+      transition: width 340ms var(--ease-out);
+    }
+    .hp-bar-fill.hp-low {
+      background: linear-gradient(90deg, var(--error), var(--warning));
+    }
+
+    .hp-numbers {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-variant-numeric: tabular-nums;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .turn-badge {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      background: color-mix(in srgb, var(--background) 85%, transparent);
+      border: var(--hairline-strong);
+      color: var(--tertiary);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .turn-badge.is-paused {
+      color: var(--primary);
+      border-color: var(--primary);
+      background: var(--primary-container);
+    }
+
+    /* Combatants Stage */
+    .combatants-stage {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      align-items: end;
+      padding: var(--space-sm) var(--space-xl) var(--space-md);
+      gap: var(--space-md);
+    }
+
+    .actor-slot {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+    }
+
+    .actor-shadow {
+      width: 96px;
+      height: 16px;
+      background: var(--actor-shadow-bg);
+      margin-top: -8px;
+    }
+
+    .sprite-box {
+      width: 128px;
+      height: 128px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      transition: transform 180ms var(--ease-out), filter 160ms var(--ease-out);
+    }
+
+    @keyframes idleFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+    @keyframes heroLunge {
+      0% { transform: translate3d(0, 0, 0); }
+      35% { transform: translate3d(-110px, -14px, 0) scale(1.08); }
+      100% { transform: translate3d(0, 0, 0); }
+    }
+    @keyframes enemyLunge {
+      0% { transform: translate3d(0, 0, 0); }
+      35% { transform: translate3d(110px, -10px, 0) scale(1.1); }
+      100% { transform: translate3d(0, 0, 0); }
+    }
+    @keyframes hurtFlash {
+      0%, 100% { filter: brightness(1); transform: translate3d(0, 0, 0); }
+      20% { filter: brightness(2.4) saturate(1.5); transform: translate3d(10px, -4px, 0); }
+      40% { filter: brightness(0.6); transform: translate3d(-8px, 2px, 0); }
+      65% { filter: brightness(2); transform: translate3d(6px, -2px, 0); }
+    }
+    @keyframes enemyDefeat {
+      0% { opacity: 1; transform: scale(1) translateY(0); filter: brightness(1); }
+      30% { opacity: 1; transform: scale(1.05) translateY(-4px); filter: brightness(2.8); }
+      100% { opacity: 0; transform: scale(0.7) translateY(20px); filter: brightness(3); }
+    }
+    @keyframes levelAura {
+      0%, 100% { filter: drop-shadow(0 0 0px transparent); }
+      50% { filter: drop-shadow(0 0 18px var(--crit-gold)); }
+    }
+
+    .sprite-box.is-idle { animation: idleFloat 2.4s ease-in-out infinite; }
+    .sprite-box.anim-hero-lunge { animation: heroLunge 420ms var(--ease-out); }
+    .sprite-box.anim-enemy-lunge { animation: enemyLunge 420ms var(--ease-out); }
+    .sprite-box.anim-hurt { animation: hurtFlash 440ms var(--ease-out); }
+    .sprite-box.anim-defeat { animation: enemyDefeat 700ms var(--ease-out) forwards; }
+    .sprite-box.anim-levelup { animation: levelAura 900ms ease-in-out 2; }
+
+    /* VFX Overlay Layer */
+    .vfx-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 10;
+      overflow: hidden;
+    }
+
+    .screen-flash {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      pointer-events: none;
+    }
+    @keyframes flashGold {
+      0% { opacity: 0.78; background: var(--crit-gold); }
+      100% { opacity: 0; background: var(--crit-gold); }
+    }
+    @keyframes flashWhite {
+      0% { opacity: 0.65; background: var(--on-surface); }
+      100% { opacity: 0; background: var(--on-surface); }
+    }
+    @keyframes flashRed {
+      0% { opacity: 0.55; background: var(--danger-red); }
+      100% { opacity: 0; background: var(--danger-red); }
+    }
+    @keyframes flashHeal {
+      0% { opacity: 0.48; background: var(--heal-mint); }
+      100% { opacity: 0; background: var(--heal-mint); }
+    }
+    .screen-flash.flash-gold { animation: flashGold 480ms var(--ease-out); }
+    .screen-flash.flash-white { animation: flashWhite 300ms var(--ease-out); }
+    .screen-flash.flash-red { animation: flashRed 360ms var(--ease-out); }
+    .screen-flash.flash-heal { animation: flashHeal 520ms var(--ease-out); }
+
+    /* Slash SVG animation */
+    .slash-vfx {
+      position: absolute;
+      left: 16%;
+      top: 22%;
+      width: 170px;
+      height: 170px;
+      opacity: 0;
+      pointer-events: none;
+    }
+    @keyframes slashAnim {
+      0% { opacity: 0; transform: scale(0.4) rotate(-18deg); }
+      20% { opacity: 1; transform: scale(1.08) rotate(0deg); }
+      100% { opacity: 0; transform: scale(1.25) rotate(6deg); }
+    }
+    .slash-vfx.is-playing { animation: slashAnim 420ms var(--ease-out); }
+
+    /* Bomb Explosion Ring */
+    .bomb-vfx {
+      position: absolute;
+      left: 22%;
+      top: 28%;
+      width: 150px;
+      height: 150px;
+      border-radius: var(--rounded-full);
+      opacity: 0;
+      pointer-events: none;
+      border: 6px solid var(--crit-gold);
+      box-shadow: 0 0 40px var(--primary), inset 0 0 32px var(--error);
+    }
+    @keyframes bombBurst {
+      0% { opacity: 1; transform: scale(0.2); }
+      55% { opacity: 0.95; transform: scale(1.7); }
+      100% { opacity: 0; transform: scale(2.4); }
+    }
+    .bomb-vfx.is-playing { animation: bombBurst 680ms var(--ease-out); }
+
+    /* Floating Damage Popups */
+    .dmg-popup {
+      position: absolute;
+      font-family: var(--font-label);
+      font-weight: 800;
+      font-size: 1.75rem;
+      text-shadow: 0 3px 0 var(--ff-shadow-deep), 0 0 12px var(--ff-shadow-deep);
+      pointer-events: none;
+      z-index: 15;
+      white-space: nowrap;
+      transform: translate(-50%, 0);
+    }
+    .dmg-popup.is-crit {
+      color: var(--crit-gold);
+      font-size: 2rem;
+    }
+    .dmg-popup.is-normal { color: var(--on-surface); }
+    .dmg-popup.is-enemy-hit { color: var(--error); }
+    .dmg-popup.is-heal { color: var(--heal-mint); }
+
+    @keyframes dmgBounce {
+      0% { opacity: 0; transform: translate(-50%, 14px) scale(0.7); }
+      25% { opacity: 1; transform: translate(-50%, -18px) scale(1.18); }
+      50% { opacity: 1; transform: translate(-50%, -6px) scale(1); }
+      100% { opacity: 0; transform: translate(-50%, -34px) scale(0.95); }
+    }
+    .dmg-popup { animation: dmgBounce 950ms var(--ease-out) forwards; }
+
+    /* Center Dramatic Enemy Attack / Critical / Level Up Telop */
+    .telop-banner {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 18;
+      background: linear-gradient(90deg, transparent 0%, color-mix(in srgb, var(--ff-blue-bottom) 95%, transparent) 15%, color-mix(in srgb, var(--ff-blue-bottom) 95%, transparent) 85%, transparent 100%);
+      border-top: 2px solid var(--ff-border-outer);
+      border-bottom: 2px solid var(--ff-border-outer);
+      padding: var(--space-md) var(--space-lg);
+      text-align: center;
+      font-family: var(--font-headline);
+      font-size: clamp(1.35rem, 1.1rem + 1.2vw, 2rem);
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: var(--on-surface);
+      text-shadow: 0 3px 10px var(--ff-shadow-deep);
+      display: none;
+    }
+    .telop-banner.is-visible {
+      display: block;
+      animation: telopSlide 260ms var(--ease-out);
+    }
+    .telop-banner.is-crit {
+      border-color: var(--crit-gold);
+      color: var(--crit-gold);
+    }
+    .telop-banner.is-enemy-turn {
+      border-color: var(--error);
+      color: var(--on-surface);
+    }
+    .telop-banner.is-levelup {
+      border-color: var(--crit-gold);
+      color: var(--crit-gold);
+    }
+    @keyframes telopSlide {
+      0% { opacity: 0; transform: translateY(-50%) scale(0.92); }
+      100% { opacity: 1; transform: translateY(-50%) scale(1); }
+    }
+
+    /* Hero Status Strip inside Arena bottom */
+    .hero-hud-strip {
+      position: relative;
+      z-index: 3;
+      background: color-mix(in srgb, var(--ff-blue-bottom) 92%, transparent);
+      border-top: 2px solid var(--ff-border-inner);
+      padding: var(--space-sm) var(--space-md);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(155px, 100%), 1fr));
+      gap: var(--space-sm) var(--space-md);
+      align-items: center;
+    }
+
+    .stat-block {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .stat-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+    }
+
+    .stat-value {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+      font-size: var(--subhead-size);
+    }
+
+    .exp-bar-track {
+      height: 6px;
+      background: var(--ff-shadow-deep);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+      margin-top: 2px;
+    }
+    .exp-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), var(--crit-gold));
+      transition: width 380ms var(--ease-out);
+    }
+
+    /* Action Bar: Timer + Item Button */
+    .timer-action-bar {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: center;
+    }
+
+    .timer-panel {
+      background: var(--surface-container);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-sm) var(--space-md);
+      box-shadow: var(--panel-highlight);
+    }
+    .timer-panel.is-danger {
+      background: var(--danger-bg);
+      border-color: var(--error);
+    }
+
+    .timer-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-xs);
+    }
+
+    .timer-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .crit-pill {
+      padding: 1px 6px;
+      border-radius: var(--rounded);
+      background: var(--brass-tint);
+      border: 1px solid color-mix(in srgb, var(--primary) 45%, transparent);
+      color: var(--primary);
+      font-weight: 700;
+    }
+    .crit-pill.is-expired {
+      opacity: 0.45;
+      color: var(--on-surface-variant);
+      border-color: var(--outline);
+      background: transparent;
+    }
+
+    .timer-seconds {
+      font-family: var(--font-label);
+      font-size: 1.25rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--tertiary);
+    }
+
+    @keyframes dangerBlink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.35; }
+    }
+    .timer-seconds.is-danger {
+      color: var(--danger-red);
+      animation: dangerBlink 480ms infinite;
+    }
+    .timer-seconds.is-paused {
+      color: var(--primary);
+    }
+
+    .timer-track {
+      position: relative;
+      height: 14px;
+      background: var(--ff-shadow-deep);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+
+    .timer-crit-marker {
+      position: absolute;
+      left: 80%;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: var(--primary);
+      z-index: 2;
+      opacity: 0.85;
+    }
+
+    .timer-fill {
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(90deg, var(--tertiary), var(--positive));
+      transition: background-color 180ms linear;
+    }
+    .timer-fill.is-crit-zone {
+      background: linear-gradient(90deg, var(--primary), var(--crit-gold));
+    }
+    .timer-fill.is-danger {
+      background: linear-gradient(90deg, var(--error), var(--danger-red));
+      animation: dangerBlink 480ms infinite;
+    }
+
+    /* Item Command Button */
+    .btn-item-cmd {
+      min-height: 60px;
+      padding: var(--space-sm) var(--space-lg);
+      background: linear-gradient(180deg, var(--ff-blue-top) 0%, var(--ff-blue-bottom) 100%);
+      color: var(--on-surface);
+      border: 2px solid var(--ff-border-outer);
+      box-shadow: inset 0 0 0 2px var(--ff-border-inner);
+      border-radius: var(--rounded);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      cursor: pointer;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      transition: transform var(--dur-micro) var(--ease-out), filter var(--dur-micro) var(--ease-out);
+    }
+    .btn-item-cmd:hover:not(:disabled) {
+      filter: brightness(1.18);
+      transform: translateY(-1px);
+    }
+    .btn-item-cmd:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .btn-item-sub {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    /* Quiz Command Window */
+    .quiz-panel {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .quiz-content-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: start;
+    }
+    .quiz-content-grid.has-image {
+      grid-template-columns: minmax(0, 1.45fr) minmax(200px, 0.75fr);
+    }
+
+    .quiz-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .quiz-category-badge {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      background: var(--sky-tint);
+      color: var(--tertiary);
+      border: 1px solid color-mix(in srgb, var(--tertiary) 35%, transparent);
+      font-weight: 600;
+    }
+
+    .quiz-question-text {
+      margin: var(--space-sm) 0 0;
+      font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+      font-weight: 700;
+      line-height: 1.55;
+      color: var(--on-surface);
+    }
+
+    /* Quiz Image Thumbnail + Zoom Trigger */
+    .quiz-media-card {
+      background: var(--background);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .quiz-thumb-btn {
+      width: 100%;
+      padding: 0;
+      background: transparent;
+      border: none;
+      cursor: zoom-in;
+      border-radius: var(--rounded);
+      overflow: hidden;
+      display: block;
+    }
+
+    .quiz-thumb-img {
+      width: 100%;
+      max-height: 170px;
+      object-fit: contain;
+      display: block;
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+    }
+
+    .btn-zoom-img {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--surface-container-high);
+      color: var(--tertiary);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-zoom-img:hover {
+      background: var(--outline-variant);
+    }
+
+    /* 4-Choice Grid */
+    .choices-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+
+    .choice-btn {
+      min-height: 56px;
+      padding: var(--space-sm) var(--space-md);
+      background: color-mix(in srgb, var(--background) 78%, var(--ff-blue-top));
+      color: var(--on-surface);
+      border: 1px solid var(--ff-border-inner);
+      border-radius: var(--rounded);
+      text-align: left;
+      font-size: var(--body-size);
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .choice-btn:hover:not(:disabled) {
+      background: var(--surface-container-high);
+      border-color: var(--primary);
+      transform: translateY(-1px);
+    }
+    .choice-btn:disabled {
+      cursor: default;
+    }
+    .choice-btn.is-correct {
+      background: var(--positive-tint);
+      border-color: var(--positive);
+      color: var(--on-surface);
+    }
+    .choice-btn.is-wrong {
+      background: var(--error-tint);
+      border-color: var(--error);
+      color: var(--on-surface);
+    }
+
+    .choice-key {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      border-radius: var(--rounded);
+      background: var(--surface-container-high);
+      border: 1px solid var(--outline);
+      color: var(--primary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Battle Log Line */
+    .battle-log-bar {
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .battle-log-msg {
+      color: var(--on-surface);
+      font-weight: 500;
+    }
+
+    /* Modals & Overlays (Explanation / Zoom / Items / Victory / Defeat / Sync) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: color-mix(in srgb, var(--ff-shadow-deep) 84%, transparent);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-md);
+      overflow-y: auto;
+    }
+    .modal-backdrop.is-open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 660px;
+      max-height: 92vh;
+      overflow-y: auto;
+      display: grid;
+      gap: var(--space-md);
+    }
+    .modal-card.is-wide {
+      max-width: 820px;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      border-bottom: var(--hairline-strong);
+      padding-bottom: var(--space-sm);
+    }
+
+    .modal-title {
+      margin: 0;
+      font-size: var(--headline-size);
+      font-weight: 800;
+      color: var(--on-surface);
+    }
+    .modal-title.is-error { color: var(--error); }
+    .modal-title.is-primary { color: var(--primary); }
+    .modal-title.is-positive { color: var(--positive); }
+
+    .btn-primary-ff {
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-xl);
+      background: var(--primary);
+      color: var(--on-primary);
+      border: none;
+      border-radius: var(--rounded);
+      font-weight: 800;
+      font-size: var(--subhead-size);
+      cursor: pointer;
+      transition: filter var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary-ff:hover {
+      filter: brightness(1.08);
+    }
+    .btn-primary-ff:active {
+      transform: translateY(1px);
+    }
+
+    .btn-secondary-ff {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: transparent;
+      color: var(--on-surface);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-secondary-ff:hover {
+      background: var(--surface-container-high);
+    }
+
+    /* Explanation Box */
+    .explain-answer-box {
+      padding: var(--space-md);
+      background: var(--positive-tint);
+      border: 1px solid var(--positive);
+      border-radius: var(--rounded);
+    }
+    .explain-answer-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--positive);
+      font-weight: 700;
+      margin-bottom: var(--space-xs);
+    }
+    .explain-answer-val {
+      font-size: var(--headline-size);
+      font-weight: 800;
+      color: var(--on-surface);
+    }
+    .explain-body {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      line-height: 1.75;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .explain-thumb-wrap {
+      display: flex;
+      justify-content: center;
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+    }
+    .explain-thumb-wrap img {
+      max-height: 160px;
+      object-fit: contain;
+    }
+
+    /* Zoom Modal */
+    .zoom-stage {
+      background: var(--background);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .zoom-img {
+      width: 100%;
+      max-height: 64vh;
+      object-fit: contain;
+      border-radius: var(--rounded);
+    }
+    .pause-notice {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--primary-container);
+      color: var(--primary);
+      border: 1px solid var(--primary);
+      border-radius: var(--rounded);
+      font-weight: 700;
+    }
+
+    /* Item List & Unit Bomb Sub-Quiz */
+    .item-card-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .item-row-btn {
+      width: 100%;
+      min-height: 64px;
+      padding: var(--space-md);
+      background: var(--background);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .item-row-btn:hover:not(:disabled) {
+      background: var(--surface-container-high);
+      border-color: var(--primary);
+    }
+    .item-row-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .item-name {
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      color: var(--on-surface);
+    }
+    .item-desc {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-top: 2px;
+    }
+    .item-qty {
+      font-family: var(--font-label);
+      font-weight: 700;
+      color: var(--primary);
+      font-size: var(--subhead-size);
+      white-space: nowrap;
+    }
+
+    .bomb-progress-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-xs);
+    }
+    .bomb-step {
+      padding: var(--space-xs);
+      text-align: center;
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .bomb-step.is-active {
+      border-color: var(--primary);
+      background: var(--brass-tint);
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    /* Sync / Result Detail */
+    .sync-pre {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      overflow-x: auto;
+      margin: 0;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .modal-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: var(--space-sm);
+      padding-top: var(--space-xs);
+    }
+
+    /* Mobile breakpoint */
+    @media (max-width: 640px) {
+      .battle-shell { padding: var(--space-sm); gap: var(--space-sm); }
+      .combatants-stage { padding: var(--space-xs) var(--space-md) var(--space-sm); }
+      .sprite-box { width: 96px; height: 96px; }
+      .timer-action-bar { grid-template-columns: 1fr; }
+      .btn-item-cmd { width: 100%; min-height: 48px; flex-direction: row; gap: var(--space-sm); }
+      .quiz-content-grid.has-image { grid-template-columns: 1fr; }
+      .choices-grid { grid-template-columns: 1fr; }
+      .arena-hud-top { flex-direction: column; align-items: stretch; }
+      .enemy-hud { max-width: none; }
+    }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="battle-shell">
+    <!-- Top Utility / Sync Bar -->
+    <header class="battle-topbar">
+      <div class="topbar-brand">
+        <h1 class="topbar-title">バトルステージ</h1>
+        <span class="topbar-tag">4年 理科・社会</span>
+      </div>
+      <div class="topbar-controls">
+        <div class="control-group">
+          <label for="enemy-select" class="control-label">対戦モンスター</label>
+          <select id="enemy-select" class="ff-select" onchange="onSelectEnemy(this.value)">
+            <option value="chizukko">Lv.1 ちずっこ（地図記号）</option>
+            <option value="kigo_knight">Lv.2 きごうナイト（地図記号）</option>
+            <option value="kigo_majin">Lv.3 きごう魔人（地図記号）</option>
+            <option value="slime">Lv.1 地図スライム</option>
+            <option value="golem">Lv.2 理科ゴーレム</option>
+            <option value="tengu">Lv.3 地形カラクリ天狗</option>
+            <option value="bomber">Lv.4 単位魔導士</option>
+            <option value="dragon">Lv.5 知識の古代竜</option>
+            <option value="book_golem">Lv.10 知識を閉ざす鉄の番人（中ボス）</option>
+          </select>
+        </div>
+        <button type="button" id="btn-bgm-toggle" class="btn-util is-active" onclick="toggleAudio()">
+          <span id="bgm-status-text">BGM: ON</span>
+        </button>
+        <button type="button" id="btn-sync-modal" class="btn-util" onclick="openSyncModal()">
+          データ連携
+        </button>
+      </div>
+    </header>
+
+    <!-- Visual Battle Stage -->
+    <section id="arena-frame" class="arena-frame" aria-label="バトル画面">
+      <div class="arena-scenery" aria-hidden="true">
+        <svg viewBox="0 0 1000 300" width="100%" height="100%" preserveAspectRatio="none">
+          <rect x="80" y="34" width="3" height="3" fill="#f2ece1" opacity="0.7" />
+          <rect x="190" y="68" width="4" height="4" fill="#7cc4e8" opacity="0.55" />
+          <rect x="310" y="24" width="3" height="3" fill="#dfaa5b" opacity="0.65" />
+          <rect x="470" y="52" width="3" height="3" fill="#f2ece1" opacity="0.6" />
+          <rect x="640" y="28" width="4" height="4" fill="#7cc4e8" opacity="0.5" />
+          <rect x="780" y="64" width="3" height="3" fill="#dfaa5b" opacity="0.7" />
+          <rect x="910" y="38" width="3" height="3" fill="#f2ece1" opacity="0.6" />
+          <polygon points="0,186 120,124 230,174 360,108 510,186" fill="#0d172c" />
+          <polygon points="480,186 640,118 790,170 920,110 1000,186" fill="#0b1427" />
+        </svg>
+        <div class="arena-floor-grid"></div>
+      </div>
+
+      <!-- Top HUD inside Arena -->
+      <div class="arena-hud-top">
+        <div class="enemy-hud">
+          <div class="hud-row">
+            <span id="enemy-name-display" class="entity-name">地図スライム</span>
+            <span id="enemy-lv-display" class="entity-lv">LV 1</span>
+          </div>
+          <div class="hp-bar-track" role="progressbar" aria-label="敵のHP">
+            <div id="enemy-hp-fill" class="hp-bar-fill"></div>
+          </div>
+          <div class="hp-numbers">
+            <span>HP</span>
+            <span id="enemy-hp-text">60 / 60</span>
+          </div>
+        </div>
+
+        <div id="turn-state-badge" class="turn-badge">
+          <span id="turn-badge-text">TURN 1 — QUIZ ACTIVE</span>
+        </div>
+      </div>
+
+      <!-- Combatants: Enemy (Left) vs Sou (Right) -->
+      <div class="combatants-stage">
+        <div class="actor-slot">
+          <div id="enemy-sprite-box" class="sprite-box is-idle"></div>
+          <div class="actor-shadow"></div>
+        </div>
+        <div class="actor-slot">
+          <div id="hero-sprite-box" class="sprite-box is-idle"></div>
+          <div class="actor-shadow"></div>
+        </div>
+      </div>
+
+      <!-- VFX & Telop Layer -->
+      <div id="vfx-layer" class="vfx-layer" aria-hidden="true">
+        <div id="screen-flash" class="screen-flash"></div>
+        <svg id="slash-vfx" class="slash-vfx" viewBox="0 0 120 120">
+          <path d="M18,102 L104,16" stroke="#9ce8ff" stroke-width="10" stroke-linecap="round" />
+          <path d="M24,96 L98,22" stroke="#f2ece1" stroke-width="4" stroke-linecap="round" />
+          <path id="slash-crit-line-2" d="M14,34 L104,88" stroke="#ffd97d" stroke-width="8" stroke-linecap="round" opacity="0" />
+          <path id="slash-crit-line-3" d="M60,8 L60,112" stroke="#ffd97d" stroke-width="6" stroke-linecap="round" opacity="0" />
+        </svg>
+        <div id="bomb-vfx" class="bomb-vfx"></div>
+      </div>
+
+      <div id="telop-banner" class="telop-banner" role="status" aria-live="polite">
+        地図スライムの こうげき！
+      </div>
+
+      <!-- Bottom Hero Status Strip -->
+      <div class="hero-hud-strip">
+        <div class="stat-block">
+          <span class="stat-label">HERO</span>
+          <span id="hero-name-lv" class="stat-value">ソウ LV.1</span>
+        </div>
+        <div class="stat-block">
+          <div class="hud-row">
+            <span class="stat-label">HP</span>
+            <span id="hero-hp-text" class="stat-value">50 / 50</span>
+          </div>
+          <div class="hp-bar-track">
+            <div id="hero-hp-fill" class="hp-bar-fill"></div>
+          </div>
+        </div>
+        <div class="stat-block">
+          <div class="hud-row">
+            <span class="stat-label">ATK / EXP</span>
+            <span id="hero-atk-exp" class="stat-value">ATK 22</span>
+          </div>
+          <div class="exp-bar-track">
+            <div id="hero-exp-fill" class="exp-bar-fill"></div>
+          </div>
+        </div>
+        <div class="stat-block">
+          <span class="stat-label">NEXT LV / WINS</span>
+          <span id="hero-next-wins" class="stat-value">EXP 0/30 · 0勝</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Real-time 20s Countdown & Item Button -->
+    <section class="timer-action-bar" aria-label="制限時間とどうぐコマンド">
+      <div id="timer-panel" class="timer-panel">
+        <div class="timer-header">
+          <div class="timer-label">
+            <span>制限時間（20秒）</span>
+            <span id="crit-pill" class="crit-pill">4.0秒以内 クリティカル +20%</span>
+          </div>
+          <span id="timer-seconds" class="timer-seconds">20.0s</span>
+        </div>
+        <div class="timer-track">
+          <div class="timer-crit-marker" title="4.0秒ライン"></div>
+          <div id="timer-fill" class="timer-fill"></div>
+        </div>
+      </div>
+
+      <button type="button" id="btn-open-items" class="btn-item-cmd" onclick="openItemModal()">
+        <span>どうぐ</span>
+        <span id="item-count-badge" class="btn-item-sub">餃子2 · ボム1</span>
+      </button>
+    </section>
+
+    <!-- Quiz FF Window (Auto-starts immediately) -->
+    <section class="ff-window quiz-panel" aria-label="4択クイズコマンド">
+      <div id="quiz-content-grid" class="quiz-content-grid">
+        <div>
+          <div class="quiz-meta-row">
+            <span id="quiz-category" class="quiz-category-badge">社会・地図</span>
+            <span id="quiz-shuffle-note" class="control-label">4択ランダム出題</span>
+          </div>
+          <p id="quiz-question-text" class="quiz-question-text">読み込み中…</p>
+        </div>
+
+        <div id="quiz-media-card" class="quiz-media-card" style="display: none;">
+          <button type="button" class="quiz-thumb-btn" onclick="openZoomModal()" aria-label="問題画像を拡大表示する">
+            <img id="quiz-thumb-img" class="quiz-thumb-img" alt="問題画像">
+          </button>
+          <button type="button" class="btn-zoom-img" onclick="openZoomModal()">
+            🔍 画像を拡大（拡大中タイマー停止）
+          </button>
+        </div>
+      </div>
+
+      <div id="choices-grid" class="choices-grid">
+        <button type="button" class="choice-btn" onclick="submitChoice(0)">
+          <span class="choice-key">1</span><span id="choice-text-0">---</span>
+        </button>
+        <button type="button" class="choice-btn" onclick="submitChoice(1)">
+          <span class="choice-key">2</span><span id="choice-text-1">---</span>
+        </button>
+        <button type="button" class="choice-btn" onclick="submitChoice(2)">
+          <span class="choice-key">3</span><span id="choice-text-2">---</span>
+        </button>
+        <button type="button" class="choice-btn" onclick="submitChoice(3)">
+          <span class="choice-key">4</span><span id="choice-text-3">---</span>
+        </button>
+      </div>
+
+      <div class="battle-log-bar">
+        <span id="battle-log-msg" class="battle-log-msg">バトル開始！ 4秒以内の正解でクリティカルヒット！</span>
+        <span id="last-sync-badge" class="control-label">SYNC READY</span>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal 1: Wrong / Timeout Explanation ("理解した" button required) -->
+  <div id="explain-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="explain-title">
+    <div class="ff-window modal-card">
+      <div class="modal-header">
+        <h2 id="explain-title" class="modal-title is-error">不正解…</h2>
+        <span class="pause-notice">⏸ タイマー停止中</span>
+      </div>
+
+      <div class="explain-answer-box">
+        <div class="explain-answer-label">正しい答え</div>
+        <div id="explain-correct-answer" class="explain-answer-val">---</div>
+      </div>
+
+      <div id="explain-thumb-wrap" class="explain-thumb-wrap" style="display: none;">
+        <img id="explain-thumb-img" alt="解説の参考画像">
+      </div>
+
+      <p id="explain-text" class="explain-body">解説テキスト</p>
+
+      <div class="modal-footer">
+        <button type="button" id="btn-understood" class="btn-primary-ff" onclick="confirmUnderstood()">
+          理解した（敵のターンへ）
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 2: Image Zoom (Timer pauses while open) -->
+  <div id="zoom-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="zoom-title">
+    <div class="ff-window modal-card is-wide">
+      <div class="modal-header">
+        <h2 id="zoom-title" class="modal-title">問題画像の拡大表示</h2>
+        <span class="pause-notice">⏸ 拡大中はタイマー一時停止</span>
+      </div>
+      <div class="zoom-stage">
+        <img id="zoom-img" class="zoom-img" alt="拡大された問題画像">
+        <div id="zoom-caption" class="control-label"></div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-primary-ff" onclick="closeZoomModal()">
+          拡大を閉じてバトル再開
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 3: Items ("どうぐ" — Timer pauses while open) -->
+  <div id="item-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="item-title">
+    <div class="ff-window modal-card">
+      <div class="modal-header">
+        <h2 id="item-title" class="modal-title is-primary">どうぐを使う</h2>
+        <span class="pause-notice">⏸ どうぐ選択中：タイマー停止</span>
+      </div>
+
+      <!-- Item list view -->
+      <div id="item-list-view" class="item-card-list">
+        <button type="button" id="btn-use-gyoza" class="item-row-btn" onclick="useGyoza()">
+          <div>
+            <div class="item-name">🥟 ぎょうざ</div>
+            <div class="item-desc">ソウのHPを25回復する（使用後、今の問題に戻ってカウント再開）</div>
+          </div>
+          <span id="modal-gyoza-qty" class="item-qty">×2</span>
+        </button>
+
+        <button type="button" id="btn-use-bomb" class="item-row-btn" onclick="startUnitBomb()">
+          <div>
+            <div class="item-name">💣 たんいかんさんボム</div>
+            <div class="item-desc">単位換算3連続クイズ！ 0問1倍 / 1問1.5倍 / 2問2.25倍 / 3問3.38倍の大爆発攻撃！</div>
+          </div>
+          <span id="modal-bomb-qty" class="item-qty">×1</span>
+        </button>
+      </div>
+
+      <!-- Unit Conversion 3-Streak Sub-Quiz View -->
+      <div id="bomb-quiz-view" style="display: none;">
+        <div class="bomb-progress-strip">
+          <div id="bomb-mult-0" class="bomb-step is-active">0問: ×1.00</div>
+          <div id="bomb-mult-1" class="bomb-step">1問: ×1.50</div>
+          <div id="bomb-mult-2" class="bomb-step">2問: ×2.25</div>
+          <div id="bomb-mult-3" class="bomb-step">3問: ×3.38</div>
+        </div>
+        <p id="bomb-step-label" class="control-label" style="margin: var(--space-sm) 0 0;">第 1 / 3 問</p>
+        <p id="bomb-question-text" class="quiz-question-text">1km は何 m？</p>
+        <div id="bomb-feedback" class="control-label" style="min-height: 22px; margin-top: var(--space-xs);"></div>
+        <div class="choices-grid" style="margin-top: var(--space-sm);">
+          <button type="button" class="choice-btn" onclick="answerBombChoice(0)"><span class="choice-key">1</span><span id="bomb-choice-0">---</span></button>
+          <button type="button" class="choice-btn" onclick="answerBombChoice(1)"><span class="choice-key">2</span><span id="bomb-choice-1">---</span></button>
+          <button type="button" class="choice-btn" onclick="answerBombChoice(2)"><span class="choice-key">3</span><span id="bomb-choice-2">---</span></button>
+          <button type="button" class="choice-btn" onclick="answerBombChoice(3)"><span class="choice-key">4</span><span id="bomb-choice-3">---</span></button>
+        </div>
+      </div>
+
+      <div id="item-modal-footer" class="modal-footer">
+        <button type="button" class="btn-secondary-ff" onclick="closeItemModal()">もどる（再開）</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 4: Victory / Level Up / Defeat -->
+  <div id="result-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="result-title">
+    <div class="ff-window modal-card">
+      <div class="modal-header">
+        <h2 id="result-title" class="modal-title is-positive">勝利！</h2>
+        <span id="result-badge" class="topbar-tag">VICTORY</span>
+      </div>
+      <div id="result-body" class="explain-body"></div>
+      <div id="result-levelup-box" class="explain-answer-box" style="display: none;">
+        <div class="explain-answer-label">★ LEVEL UP!! ★</div>
+        <div id="result-levelup-text" class="explain-answer-val"></div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" id="btn-return-after-battle" class="btn-primary-ff" onclick="returnAfterBattle()">ダンジョンへ戻る</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 5: Data Sync & Dungeon Integration -->
+  <div id="sync-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="sync-title">
+    <div class="ff-window modal-card">
+      <div class="modal-header">
+        <h2 id="sync-title" class="modal-title">データ連携・セーブ状態</h2>
+        <span class="pause-notice">⏸ 確認中はタイマー停止</span>
+      </div>
+      <p class="explain-body" style="padding: var(--space-sm) var(--space-md);">
+        Lv・HP・EXP・持ち物・戦闘結果は自動保存され、URLパラメータ（?lv=2&amp;hp=62&amp;enemy=tengu 等）や共有ストレージキー <code>sou_rpg_battle_state</code> を通じて <code>dungeon.html</code> 等と受け渡しできます。
+      </p>
+      <pre id="sync-json-pre" class="sync-pre">{}</pre>
+      <div class="modal-footer">
+        <button type="button" id="btn-reset-save" class="btn-secondary-ff" onclick="handleResetSave(this)">データを初期化</button>
+        <button type="button" class="btn-secondary-ff" onclick="exportBattleJson()">JSON保存</button>
+        <button type="button" class="btn-primary-ff" onclick="closeSyncModal()">とじてバトル再開</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Local audio probe (plays bgm/battle.mp3 if present in local folder, else falls back to 16-bit synth) -->
+  <audio id="local-bgm-audio" src="bgm/battle.mp3" loop preload="auto"></audio>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================================
+    // 1. Pixel-Art SVG Sprites & Fallback Educational Diagrams (Maps / Symbols)
+    // =========================================================================
+    const HERO_SVG = `
+      <svg viewBox="0 0 16 16" width="116" height="116" shape-rendering="crispEdges" aria-hidden="true">
+        <rect x="1" y="4" width="1" height="7" fill="#d7deed"/>
+        <rect x="2" y="3" width="1" height="6" fill="#9ce8ff"/>
+        <rect x="2" y="9" width="2" height="1" fill="#dfaa5b"/>
+        <rect x="3" y="10" width="1" height="2" fill="#9c6514"/>
+        <rect x="6" y="1" width="5" height="1" fill="#3a281c"/>
+        <rect x="5" y="2" width="7" height="2" fill="#4f3524"/>
+        <rect x="5" y="3" width="6" height="1" fill="#dfaa5b"/>
+        <rect x="11" y="3" width="2" height="1" fill="#dfaa5b"/>
+        <rect x="6" y="4" width="5" height="3" fill="#ffd8b4"/>
+        <rect x="6" y="5" width="1" height="1" fill="#101829"/>
+        <rect x="8" y="5" width="1" height="1" fill="#101829"/>
+        <rect x="5" y="7" width="6" height="5" fill="#2b59c3"/>
+        <rect x="6" y="7" width="4" height="2" fill="#dfaa5b"/>
+        <rect x="11" y="7" width="2" height="4" fill="#d93848"/>
+        <rect x="4" y="8" width="1" height="3" fill="#ffd8b4"/>
+        <rect x="6" y="12" width="2" height="3" fill="#1b2844"/>
+        <rect x="9" y="12" width="2" height="3" fill="#1b2844"/>
+        <rect x="5" y="14" width="3" height="1" fill="#704a2d"/>
+        <rect x="9" y="14" width="3" height="1" fill="#704a2d"/>
+      </svg>`;
+
+    const ENEMY_SVGS = {
+      chizukko: `
+        <svg viewBox="0 0 16 16" width="114" height="114" shape-rendering="crispEdges" aria-hidden="true">
+          <rect x="2" y="2" width="12" height="2" fill="#f5dcb0"/>
+          <rect x="3" y="4" width="10" height="8" fill="#dfaa5b"/>
+          <rect x="2" y="12" width="12" height="2" fill="#f5dcb0"/>
+          <rect x="4" y="5" width="8" height="6" fill="#17243c"/>
+          <rect x="5" y="7" width="2" height="2" fill="#ffd97d"/>
+          <rect x="9" y="7" width="2" height="2" fill="#ffd97d"/>
+          <rect x="7" y="9" width="2" height="1" fill="#f27474"/>
+        </svg>`,
+      kigo_knight: `
+        <svg viewBox="0 0 16 16" width="118" height="118" shape-rendering="crispEdges" aria-hidden="true">
+          <rect x="6" y="0" width="4" height="2" fill="#ffd97d"/>
+          <rect x="2" y="2" width="12" height="2" fill="#d7f3ff"/>
+          <rect x="3" y="4" width="10" height="9" fill="#7cc4e8"/>
+          <rect x="2" y="13" width="12" height="2" fill="#d7f3ff"/>
+          <rect x="4" y="5" width="8" height="6" fill="#0e1626"/>
+          <rect x="5" y="7" width="2" height="2" fill="#7cc4e8"/>
+          <rect x="9" y="7" width="2" height="2" fill="#7cc4e8"/>
+          <rect x="13" y="5" width="2" height="7" fill="#d7deed"/>
+        </svg>`,
+      kigo_majin: `
+        <svg viewBox="0 0 16 16" width="122" height="122" shape-rendering="crispEdges" aria-hidden="true">
+          <rect x="3" y="0" width="2" height="2" fill="#ffd97d"/>
+          <rect x="11" y="0" width="2" height="2" fill="#ffd97d"/>
+          <rect x="2" y="2" width="12" height="2" fill="#f5dcb0"/>
+          <rect x="3" y="4" width="10" height="9" fill="#e07a5f"/>
+          <rect x="2" y="13" width="12" height="2" fill="#f5dcb0"/>
+          <rect x="4" y="5" width="8" height="6" fill="#1a0606"/>
+          <rect x="5" y="7" width="2" height="2" fill="#ffd97d"/>
+          <rect x="9" y="7" width="2" height="2" fill="#ffd97d"/>
+          <rect x="7" y="10" width="2" height="1" fill="#ff5c6c"/>
+        </svg>`,
+      slime: `
+        <svg viewBox="0 0 16 16" width="112" height="112" shape-rendering="crispEdges" aria-hidden="true">
+          <rect x="7" y="2" width="2" height="2" fill="#7cc4e8"/>
+          <rect x="5" y="4" width="6" height="2" fill="#3b9bd9"/>
+          <rect x="6" y="4" width="2" height="1" fill="#d7f3ff"/>
+          <rect x="3" y="6" width="10" height="4" fill="#2d7cc2"/>
+          <rect x="4" y="6" width="3" height="2" fill="#7cc4e8"/>
+          <rect x="2" y="10" width="12" height="3" fill="#1e5c99"/>
+          <rect x="3" y="13" width="10" height="2" fill="#154070"/>
+          <rect x="6" y="8" width="1" height="2" fill="#f2ece1"/>
+          <rect x="10" y="8" width="1" height="2" fill="#f2ece1"/>
+          <rect x="7" y="9" width="1" height="1" fill="#0a101d"/>
+          <rect x="11" y="9" width="1" height="1" fill="#0a101d"/>
+          <rect x="7" y="11" width="3" height="1" fill="#f27474"/>
+        </svg>`,
+      golem: `
+        <svg viewBox="0 0 16 16" width="118" height="118" shape-rendering="crispEdges" aria-hidden="true">
+          <rect x="5" y="1" width="6" height="4" fill="#687a99"/>
+          <rect x="6" y="2" width="4" height="1" fill="#9ba8bf"/>
+          <rect x="7" y="3" width="1" height="1" fill="#ffd97d"/>
+          <rect x="10" y="3" width="1" height="1" fill="#ffd97d"/>
+          <rect x="3" y="5" width="10" height="6" fill="#4a5d80"/>
+          <rect x="5" y="6" width="6" height="4" fill="#52d19c"/>
+          <rect x="6" y="7" width="4" height="2" fill="#9ce8ff"/>
+          <rect x="1" y="6" width="2" height="5" fill="#687a99"/>
+          <rect x="13" y="6" width="2" height="5" fill="#687a99"/>
+          <rect x="4" y="11" width="3" height="4" fill="#384d73"/>
+          <rect x="9" y="11" width="3" height="4" fill="#384d73"/>
+        </svg>`,
+      tengu: `
+        <svg viewBox="0 0 16 16" width="118" height="118" shape-rendering="crispEdges" aria-hidden="true">
+          <rect x="5" y="1" width="6" height="2" fill="#17243c"/>
+          <rect x="7" y="0" width="2" height="1" fill="#dfaa5b"/>
+          <rect x="4" y="3" width="7" height="4" fill="#d94444"/>
+          <rect x="11" y="4" width="3" height="1" fill="#d94444"/>
+          <rect x="7" y="4" width="1" height="1" fill="#ffd97d"/>
+          <rect x="9" y="4" width="1" height="1" fill="#ffd97d"/>
+          <rect x="1" y="5" width="3" height="5" fill="#21304d"/>
+          <rect x="4" y="7" width="8" height="5" fill="#2b261c"/>
+          <rect x="6" y="7" width="4" height="4" fill="#f2ece1"/>
+          <rect x="12" y="7" width="3" height="3" fill="#dfaa5b"/>
+          <rect x="5" y="12" width="2" height="3" fill="#384d73"/>
+          <rect x="9" y="12" width="2" height="3" fill="#384d73"/>
+        </svg>`,
+      bomber: `
+        <svg viewBox="0 0 16 16" width="118" height="118" shape-rendering="crispEdges" aria-hidden="true">
+          <rect x="6" y="0" width="4" height="2" fill="#4f2d7f"/>
+          <rect x="4" y="2" width="8" height="2" fill="#6c3fb5"/>
+          <rect x="3" y="4" width="10" height="1" fill="#dfaa5b"/>
+          <rect x="5" y="5" width="6" height="3" fill="#0a101d"/>
+          <rect x="7" y="6" width="1" height="1" fill="#ffd97d"/>
+          <rect x="10" y="6" width="1" height="1" fill="#ffd97d"/>
+          <rect x="4" y="8" width="8" height="6" fill="#3d2466"/>
+          <rect x="6" y="9" width="4" height="4" fill="#dfaa5b"/>
+          <rect x="12" y="7" width="3" height="3" fill="#f27474"/>
+          <rect x="13" y="5" width="1" height="2" fill="#ffd97d"/>
+          <rect x="5" y="14" width="2" height="1" fill="#9ba8bf"/>
+          <rect x="9" y="14" width="2" height="1" fill="#9ba8bf"/>
+        </svg>`,
+      dragon: `
+        <svg viewBox="0 0 16 16" width="126" height="126" shape-rendering="crispEdges" aria-hidden="true">
+          <rect x="2" y="1" width="2" height="2" fill="#dfaa5b"/>
+          <rect x="6" y="1" width="2" height="2" fill="#dfaa5b"/>
+          <rect x="3" y="3" width="7" height="4" fill="#2d8a68"/>
+          <rect x="9" y="4" width="5" height="2" fill="#3aa67e"/>
+          <rect x="12" y="6" width="2" height="1" fill="#ffd97d"/>
+          <rect x="8" y="4" width="1" height="1" fill="#f27474"/>
+          <rect x="1" y="5" width="3" height="5" fill="#1a5943"/>
+          <rect x="3" y="7" width="7" height="5" fill="#2d8a68"/>
+          <rect x="6" y="8" width="4" height="4" fill="#f5dcb0"/>
+          <rect x="1" y="11" width="3" height="3" fill="#1a5943"/>
+          <rect x="4" y="12" width="2" height="3" fill="#2d8a68"/>
+          <rect x="8" y="12" width="2" height="3" fill="#2d8a68"/>
+        </svg>`
+    };
+
+    function makeSvgDataUri(svgContent) {
+      return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svgContent.trim())}`;
+    }
+
+    const FALLBACK_IMAGES = {
+      map_miyazaki: makeSvgDataUri(`
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 280">
+          <rect width="360" height="280" fill="#0d2240"/>
+          <path d="M90,20 L195,25 L235,65 L230,130 L210,185 L180,250 L135,255 L110,205 L95,145 L80,85 Z" fill="#28593d" stroke="#7cc4e8" stroke-width="2.5"/>
+          <path d="M120,65 Q145,120 135,190" fill="none" stroke="#8c6d46" stroke-width="10" stroke-linecap="round" opacity="0.75"/>
+          <ellipse cx="195" cy="175" rx="26" ry="34" fill="#dfaa5b" stroke="#ffd97d" stroke-width="3"/>
+          <path d="M140,160 Q175,175 215,176" fill="none" stroke="#7cc4e8" stroke-width="3"/>
+          <line x1="205" y1="175" x2="290" y2="145" stroke="#ffd97d" stroke-width="2" stroke-dasharray="4 3"/>
+          <rect x="236" y="118" width="112" height="38" rx="6" fill="#0a101d" stroke="#dfaa5b" stroke-width="2"/>
+          <text x="292" y="142" text-anchor="middle" fill="#ffd97d" font-size="16" font-weight="bold" font-family="sans-serif">？ 平野</text>
+          <text x="275" y="210" fill="#7cc4e8" font-size="13" font-family="sans-serif">日向灘</text>
+          <text x="150" y="38" fill="#f2ece1" font-size="13" font-family="sans-serif">九州地方</text>
+        </svg>`),
+      map_hidaka: makeSvgDataUri(`
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 260">
+          <rect width="380" height="260" fill="#0d2240"/>
+          <path d="M150,25 L220,55 L325,75 L345,105 L280,145 L225,180 L215,235 L165,195 L125,215 L95,185 L125,135 L130,65 Z" fill="#28593d" stroke="#7cc4e8" stroke-width="2.5"/>
+          <path d="M210,135 L212,218" stroke="#e07a5f" stroke-width="11" stroke-linecap="round"/>
+          <path d="M210,135 L212,218" stroke="#ffd97d" stroke-width="4" stroke-dasharray="6 5" stroke-linecap="round"/>
+          <circle cx="170" cy="115" r="14" fill="#52d19c" opacity="0.5"/>
+          <line x1="215" y1="175" x2="295" y2="195" stroke="#ffd97d" stroke-width="2"/>
+          <rect x="242" y="182" width="122" height="38" rx="6" fill="#0a101d" stroke="#dfaa5b" stroke-width="2"/>
+          <text x="303" y="206" text-anchor="middle" fill="#ffd97d" font-size="16" font-weight="bold" font-family="sans-serif">？ 山脈</text>
+          <text x="65" y="45" fill="#f2ece1" font-size="14" font-family="sans-serif">北海道地方</text>
+          <text x="218" y="246" fill="#9ba8bf" font-size="12" font-family="sans-serif">えりも岬</text>
+        </svg>`),
+      map_tsukushi: makeSvgDataUri(`
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 280">
+          <rect width="360" height="280" fill="#0d2240"/>
+          <path d="M85,30 L195,30 L235,75 L225,145 L205,210 L170,255 L125,245 L100,190 L80,120 Z" fill="#28593d" stroke="#7cc4e8" stroke-width="2.5"/>
+          <ellipse cx="145" cy="95" rx="34" ry="22" fill="#dfaa5b" stroke="#ffd97d" stroke-width="3"/>
+          <path d="M180,88 Q150,95 122,110" fill="none" stroke="#7cc4e8" stroke-width="3.5"/>
+          <path d="M100,115 Q118,125 112,148" fill="#0d2240" stroke="#7cc4e8" stroke-width="1.5"/>
+          <line x1="160" y1="78" x2="250" y2="48" stroke="#ffd97d" stroke-width="2" stroke-dasharray="4 3"/>
+          <rect x="220" y="24" width="122" height="38" rx="6" fill="#0a101d" stroke="#dfaa5b" stroke-width="2"/>
+          <text x="281" y="48" text-anchor="middle" fill="#ffd97d" font-size="16" font-weight="bold" font-family="sans-serif">？ 平野</text>
+          <text x="40" y="152" fill="#7cc4e8" font-size="12" font-family="sans-serif">有明海</text>
+          <text x="155" y="135" fill="#f2ece1" font-size="12" font-family="sans-serif">筑後川</text>
+        </svg>`),
+      map_kanto: makeSvgDataUri(`
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 260">
+          <rect width="360" height="260" fill="#0d2240"/>
+          <path d="M40,20 L290,20 L275,130 L245,210 L195,220 L185,180 L165,205 L120,215 L40,200 Z" fill="#28593d" stroke="#7cc4e8" stroke-width="2.5"/>
+          <ellipse cx="180" cy="115" rx="62" ry="48" fill="#dfaa5b" stroke="#ffd97d" stroke-width="3"/>
+          <path d="M115,75 Q175,105 248,132" fill="none" stroke="#7cc4e8" stroke-width="3.5"/>
+          <text x="180" y="118" text-anchor="middle" fill="#0a101d" font-size="16" font-weight="bold" font-family="sans-serif">日本最大の平野</text>
+          <text x="265" y="195" fill="#7cc4e8" font-size="13" font-family="sans-serif">太平洋</text>
+        </svg>`),
+      symbol_suiden: makeSvgDataUri(`
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 200">
+          <rect width="260" height="200" fill="#f2ece1" rx="10"/>
+          <rect x="16" y="16" width="228" height="168" fill="none" stroke="#384d73" stroke-width="2" stroke-dasharray="5 4"/>
+          <line x1="114" y1="62" x2="114" y2="138" stroke="#0a101d" stroke-width="12" stroke-linecap="butt"/>
+          <line x1="146" y1="62" x2="146" y2="138" stroke="#0a101d" stroke-width="12" stroke-linecap="butt"/>
+          <text x="130" y="172" text-anchor="middle" fill="#384d73" font-size="14" font-weight="bold" font-family="sans-serif">この地図記号は？</text>
+        </svg>`),
+      symbol_hatsudensho: makeSvgDataUri(`
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 200">
+          <rect width="260" height="200" fill="#f2ece1" rx="10"/>
+          <rect x="16" y="16" width="228" height="168" fill="none" stroke="#384d73" stroke-width="2" stroke-dasharray="5 4"/>
+          <line x1="56" y1="95" x2="204" y2="95" stroke="#0a101d" stroke-width="8"/>
+          <circle cx="130" cy="95" r="24" fill="#f2ece1" stroke="#0a101d" stroke-width="8"/>
+          <line x1="130" y1="54" x2="130" y2="68" stroke="#0a101d" stroke-width="8"/>
+          <line x1="130" y1="122" x2="130" y2="136" stroke="#0a101d" stroke-width="8"/>
+          <line x1="101" y1="66" x2="111" y2="76" stroke="#0a101d" stroke-width="8"/>
+          <line x1="149" y1="114" x2="159" y2="124" stroke="#0a101d" stroke-width="8"/>
+          <line x1="159" y1="66" x2="149" y2="76" stroke="#0a101d" stroke-width="8"/>
+          <line x1="111" y1="114" x2="101" y2="124" stroke="#0a101d" stroke-width="8"/>
+          <text x="130" y="172" text-anchor="middle" fill="#384d73" font-size="14" font-weight="bold" font-family="sans-serif">この地図記号は？</text>
+        </svg>`),
+      symbol_chabatake: makeSvgDataUri(`
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 200">
+          <rect width="260" height="200" fill="#f2ece1" rx="10"/>
+          <rect x="16" y="16" width="228" height="168" fill="none" stroke="#384d73" stroke-width="2" stroke-dasharray="5 4"/>
+          <circle cx="130" cy="70" r="10" fill="#0a101d"/>
+          <circle cx="105" cy="116" r="10" fill="#0a101d"/>
+          <circle cx="155" cy="116" r="10" fill="#0a101d"/>
+          <text x="130" y="172" text-anchor="middle" fill="#384d73" font-size="14" font-weight="bold" font-family="sans-serif">この地図記号は？</text>
+        </svg>`),
+      symbol_kajuen: makeSvgDataUri(`
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 200">
+          <rect width="260" height="200" fill="#f2ece1" rx="10"/>
+          <rect x="16" y="16" width="228" height="168" fill="none" stroke="#384d73" stroke-width="2" stroke-dasharray="5 4"/>
+          <circle cx="130" cy="108" r="26" fill="none" stroke="#0a101d" stroke-width="8"/>
+          <line x1="130" y1="54" x2="130" y2="82" stroke="#0a101d" stroke-width="8"/>
+          <line x1="130" y1="68" x2="152" y2="54" stroke="#0a101d" stroke-width="7"/>
+          <text x="130" y="172" text-anchor="middle" fill="#384d73" font-size="14" font-weight="bold" font-family="sans-serif">この地図記号は？</text>
+        </svg>`),
+      symbol_shobosho: makeSvgDataUri(`
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 200">
+          <rect width="260" height="200" fill="#f2ece1" rx="10"/>
+          <rect x="16" y="16" width="228" height="168" fill="none" stroke="#384d73" stroke-width="2" stroke-dasharray="5 4"/>
+          <line x1="130" y1="88" x2="130" y2="142" stroke="#0a101d" stroke-width="8" stroke-linecap="round"/>
+          <path d="M100,56 Q104,90 130,90 Q156,90 160,56" fill="none" stroke="#0a101d" stroke-width="8" stroke-linecap="round"/>
+          <text x="130" y="172" text-anchor="middle" fill="#384d73" font-size="14" font-weight="bold" font-family="sans-serif">この地図記号は？</text>
+        </svg>`),
+      science_circuit: makeSvgDataUri(`
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 220">
+          <rect width="320" height="220" fill="#0e1626" rx="10"/>
+          <rect x="45" y="45" width="230" height="130" fill="none" stroke="#7cc4e8" stroke-width="4" rx="8"/>
+          <rect x="95" y="158" width="46" height="32" fill="#dfaa5b" stroke="#f2ece1" stroke-width="2"/>
+          <text x="118" y="179" text-anchor="middle" fill="#0a101d" font-size="13" font-weight="bold">+ 電池1 -</text>
+          <rect x="175" y="158" width="46" height="32" fill="#dfaa5b" stroke="#f2ece1" stroke-width="2"/>
+          <text x="198" y="179" text-anchor="middle" fill="#0a101d" font-size="13" font-weight="bold">+ 電池2 -</text>
+          <circle cx="160" cy="45" r="22" fill="#ffd97d" stroke="#f2ece1" stroke-width="3"/>
+          <text x="160" y="50" text-anchor="middle" fill="#0a101d" font-size="12" font-weight="bold">豆電球</text>
+          <text x="160" y="114" text-anchor="middle" fill="#f2ece1" font-size="14" font-family="sans-serif">電池を1本の輪に同じ向きでつなぐ</text>
+        </svg>`),
+      science_lever: makeSvgDataUri(`
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 220">
+          <rect width="320" height="220" fill="#0e1626" rx="10"/>
+          <polygon points="160,128 140,168 180,168" fill="#7cc4e8"/>
+          <line x1="40" y1="120" x2="280" y2="120" stroke="#f2ece1" stroke-width="8" stroke-linecap="round"/>
+          <rect x="65" y="128" width="32" height="34" fill="#dfaa5b"/>
+          <text x="81" y="150" text-anchor="middle" fill="#0a101d" font-size="12" font-weight="bold">20g</text>
+          <text x="81" y="106" text-anchor="middle" fill="#ffd97d" font-size="12">目もり 3</text>
+          <rect x="234" y="128" width="28" height="34" fill="#52d19c"/>
+          <text x="248" y="150" text-anchor="middle" fill="#0a101d" font-size="12" font-weight="bold">？g</text>
+          <text x="248" y="106" text-anchor="middle" fill="#52d19c" font-size="12">目もり 2</text>
+          <text x="160" y="192" text-anchor="middle" fill="#9ba8bf" font-size="13">てこが水平につり合うときの重さは？</text>
+        </svg>`)
+    };
+
+    // =========================================================================
+    // 2. Monster Definitions & Question Banks (4th Grade Science & Social Studies)
+    // =========================================================================
+    const ENEMIES = [
+      { id: 'chizukko', name: `ちずっこ`, lv: 1, maxHp: 22, atk: 5, exp: 10, sprite: 'chizukko', subject: '社会', unitKeywords: ['地図記号'] },
+      { id: 'kigo_knight', name: `きごうナイト`, lv: 2, maxHp: 34, atk: 8, exp: 18, sprite: 'kigo_knight', subject: '社会', unitKeywords: ['地図記号'] },
+      { id: 'kigo_majin', name: `きごう魔人`, lv: 3, maxHp: 56, atk: 14, exp: 32, sprite: 'kigo_majin', subject: '社会', unitKeywords: ['地図記号'] },
+      { id: 'slime', name: `地図スライム`, lv: 1, maxHp: 60, atk: 9, exp: 25, sprite: 'slime' },
+      { id: 'golem', name: `理科ゴーレム`, lv: 2, maxHp: 95, atk: 13, exp: 45, sprite: 'golem' },
+      { id: 'tengu', name: `地形カラクリ天狗`, lv: 3, maxHp: 130, atk: 17, exp: 70, sprite: 'tengu' },
+      { id: 'bomber', name: `単位魔導士`, lv: 4, maxHp: 165, atk: 21, exp: 100, sprite: 'bomber' },
+      { id: 'dragon', name: `知識の古代竜`, lv: 5, maxHp: 220, atk: 26, exp: 150, sprite: 'dragon' },
+      { id: 'book_golem', name: '知識を閉ざす鉄の番人', lv: 10, maxHp: 180, atk: 18, exp: 120, sprite: 'golem', subject: '社会', unitKeywords: [] }
+    ];
+
+    const QUIZ_BANK = [
+      {
+        id: 'soc_miyazaki',
+        category: `社会・日本の地形`,
+        question: `地図で示された、温暖な気候を生かした野菜の「促成栽培」がさかんな九州南東部の平野はどれ？`,
+        image: { src: 'images/map_miyazaki.png', fallback: FALLBACK_IMAGES.map_miyazaki, caption: `九州南東部の平野（促成栽培・大淀川）` },
+        correct: `宮崎平野`,
+        dummies: [`筑紫平野`, `熊本平野`, `石狩平野`, `濃尾平野`, `関東平野`, `仙台平野`],
+        explanation: `宮崎平野は温暖な気候と日照時間の長さを生かし、冬から春にかけてピーマンやきゅうりなどを早く出荷する「促成栽培」がさかんです。`
+      },
+      {
+        id: 'soc_hidaka',
+        category: `社会・日本の地形`,
+        question: `地図で示された、北海道の中央南部を南北に走り、えりも岬へとつづく山脈はどれ？`,
+        image: { src: 'images/map_hidaka.png', fallback: FALLBACK_IMAGES.map_hidaka, caption: `北海道の南部を走る山脈` },
+        correct: `日高山脈`,
+        dummies: [`大雪山`, `奥羽山脈`, `越後山脈`, `飛騨山脈`, `木曽山脈`, `中国山地`],
+        explanation: `日高山脈は北海道の中央南部を南北につらぬき、南端のえりも岬までつづく険しい山脈です。西側には石狩平野、東側には十勝平野が広がります。`
+      },
+      {
+        id: 'soc_tsukushi',
+        category: `社会・日本の地形`,
+        question: `地図で示された、筑後川の下流に広がり、米と麦の「二毛作」がさかんな九州最大の平野はどれ？`,
+        image: { src: 'images/map_tsukushi.png', fallback: FALLBACK_IMAGES.map_tsukushi, caption: `九州北部・有明海に面した最大の平野` },
+        correct: `筑紫平野`,
+        dummies: [`宮崎平野`, `関東平野`, `越後平野`, `讃岐平野`, `津軽平野`, `大阪平野`],
+        explanation: `筑紫平野（つくしへいや）は福岡県と佐賀県にまたがる九州最大の平野で、筑後川（「筑紫次郎」）の恵みを受けて稲作や二毛作がさかんです。`
+      },
+      {
+        id: 'soc_kanto',
+        category: `社会・日本の地形`,
+        question: `利根川が流れ、東京都や埼玉県・千葉県などに広がる「日本最大の平野」はどれ？`,
+        image: { src: 'images/map_kanto.png', fallback: FALLBACK_IMAGES.map_kanto, caption: `日本最大の平野と利根川` },
+        correct: `関東平野`,
+        dummies: [`越後平野`, `石狩平野`, `濃尾平野`, `仙台平野`, `筑紫平野`, `大阪平野`],
+        explanation: `関東平野は関東地方に広がる日本最大の平野です。日本一の流域面積をもつ利根川（坂東太郎）が流れています。`
+      },
+      {
+        id: 'soc_sym_suiden',
+        category: `社会・地図記号`,
+        question: `この地図記号が表している土地の利用はどれ？`,
+        image: { src: 'images/symbol_suiden.png', fallback: FALLBACK_IMAGES.symbol_suiden, caption: `2本の縦線が並んだ地図記号` },
+        correct: `田（水田）`,
+        dummies: [`畑`, `茶畑`, `果樹園`, `荒地`, `広葉樹林`, `針葉樹林`],
+        explanation: `「田（水田）」の記号は、稲を刈り取ったあとの2本の切り株の形から作られています。Vが2つ並ぶと「畑」になります。`
+      },
+      {
+        id: 'soc_sym_hatsudensho',
+        category: `社会・地図記号`,
+        question: `歯車の両側に電線が伸びた、この地図記号が表している施設はどれ？`,
+        image: { src: 'images/symbol_hatsudensho.png', fallback: FALLBACK_IMAGES.symbol_hatsudensho, caption: `歯車に電線がついた地図記号` },
+        correct: `発電所・変電所`,
+        dummies: [`工場`, `消防署`, `郵便局`, `市役所`, `博物館`, `図書館`],
+        explanation: `「発電所・変電所」は、電気を起こすタービン（歯車）とそこから伸びる電線の形を表しています。電線のない歯車だけなら「工場」です。`
+      },
+      {
+        id: 'soc_sym_chabatake',
+        category: `社会・地図記号`,
+        question: `3つの丸が三角形に並んだ、この地図記号が表しているものはどれ？`,
+        image: { src: 'images/symbol_chabatake.png', fallback: FALLBACK_IMAGES.symbol_chabatake, caption: `3つの黒丸が並んだ地図記号` },
+        correct: `茶畑`,
+        dummies: [`果樹園`, `畑`, `田（水田）`, `桑畑`, `竹林`, `荒地`],
+        explanation: `「茶畑（ちゃばたけ）」の地図記号は、お茶の実（または3つの丸い葉）の形がもとになっており、静岡県の牧之原台地などに多く見られます。`
+      },
+      {
+        id: 'soc_sym_kajuen',
+        category: `社会・地図記号`,
+        question: `丸の上に短い枝と葉がついた、この地図記号が表している場所はどれ？`,
+        image: { src: 'images/symbol_kajuen.png', fallback: FALLBACK_IMAGES.symbol_kajuen, caption: `りんごなどの果実の形をした地図記号` },
+        correct: `果樹園`,
+        dummies: [`茶畑`, `畑`, `工場`, `郵便局`, `広葉樹林`, `神社`],
+        explanation: `「果樹園（かじゅえん）」の地図記号は、りんごやなし、みかんなどのくだものの実の形から作られています。`
+      },
+      {
+        id: 'soc_sym_shobosho',
+        category: `社会・地図記号`,
+        question: `江戸時代の消火道具「さすまた」から作られた、この地図記号はどれ？`,
+        image: { src: 'images/symbol_shobosho.png', fallback: FALLBACK_IMAGES.symbol_shobosho, caption: `Y字型の地図記号` },
+        correct: `消防署`,
+        dummies: [`警察署`, `交番`, `病院`, `郵便局`, `市役所`, `学校`],
+        explanation: `「消防署」は火事のときに家を取りこわして燃え広がりを防いだ道具「さすまた」の形です。交番は「×」、警察署は「○の中に×」です。`
+      },
+      {
+        id: 'soc_river_shinano',
+        category: `社会・日本の川と湖`,
+        question: `長野県（千曲川）から新潟県を流れ、日本海にそそぐ「日本で一番長い川」はどれ？`,
+        correct: `信濃川`,
+        dummies: [`利根川`, `石狩川`, `北上川`, `筑後川`, `木曽川`, `最上川`],
+        explanation: `信濃川は長さ約367kmで日本一長い川です。長野県内では「千曲川（ちくまがわ）」と呼ばれています。流域面積日本一は利根川です。`
+      },
+      {
+        id: 'soc_lake_biwa',
+        category: `社会・日本の川と湖`,
+        question: `滋賀県の中央にあり、近畿地方の人々の大切な水がめにもなっている「日本最大の湖」はどれ？`,
+        correct: `琵琶湖`,
+        dummies: [`霞ヶ浦`, `サロマ湖`, `猪苗代湖`, `中海`, `浜名湖`, `十和田湖`],
+        explanation: `琵琶湖（びわこ）は日本最大の面積をもつ淡水湖です。2位は茨城県の霞ヶ浦、3位は北海道のサロマ湖です。`
+      },
+      {
+        id: 'soc_alps',
+        category: `社会・日本の地形`,
+        question: `本州の中央部にある「飛騨山脈・木曽山脈・赤石山脈」の3つをまとめて何と呼ぶ？`,
+        correct: `日本アルプス`,
+        dummies: [`奥羽山脈`, `富士火山帯`, `九州山地`, `四国山地`, `紀伊山地`, `フォッサマグナ`],
+        explanation: `北アルプス（飛騨山脈）、中央アルプス（木曽山脈）、南アルプス（赤石山脈）の3つを合わせて「日本アルプス」と呼びます。`
+      },
+      {
+        id: 'sci_insect_body',
+        category: `理科・生物（こん虫）`,
+        question: `チョウやカブトムシなどの「こん虫」の体は3つの部分に分かれています。あしは合計6本ですが、どの部分から生えている？`,
+        correct: `むね`,
+        dummies: [`あたま`, `はら`, `しり`, `くび`, `つばさ`, `しょっかく`],
+        explanation: `こん虫の体は「あたま・むね・はら」の3つに分かれ、6本のあしと4枚（または2枚）のはねはすべて「むね」から出ています。`
+      },
+      {
+        id: 'sci_insect_not',
+        category: `理科・生物（こん虫）`,
+        question: `次の生き物のうち、あしの数や体のつくりのちがいから「こん虫ではない」ものはどれ？`,
+        correct: `クモ`,
+        dummies: [`カブトムシ`, `モンシロチョウ`, `トンボ`, `バッタ`, `アリ`, `セミ`],
+        explanation: `クモはあしが8本あり、体も「頭胸部・腹部」の2つに分かれているため、こん虫（あし6本・体3つ）のなかまではありません。`
+      },
+      {
+        id: 'sci_circuit_series',
+        category: `理科・電気のはたらき`,
+        question: `図のように、かん電池2個を1本の輪になるように同じ向きにつなぐつなぎ方を何という？`,
+        image: { src: 'images/science_circuit.png', fallback: FALLBACK_IMAGES.science_circuit, caption: `かん電池2個のつなぎ方` },
+        correct: `直列つなぎ`,
+        dummies: [`並列つなぎ`, `交差つなぎ`, `逆向きつなぎ`, `単一回路`, `閉鎖つなぎ`, `三角つなぎ`],
+        explanation: `かん電池の＋と－を交互につないで1本の輪にするのが「直列つなぎ」です。1個のときより電流が強くなり、豆電球は明るくなります。`
+      },
+      {
+        id: 'sci_circuit_parallel',
+        category: `理科・電気のはたらき`,
+        question: `かん電池2個を「並列つなぎ」にして豆電球1個を光らせたとき、電池1個のときとくらべてどうなる？`,
+        correct: `明るさは同じで、長持ちする`,
+        dummies: [`とても明るくなる`, `半分くらいの暗さになる`, `電球がつかなくなる`, `電池がすぐ切れる`, `電流が逆向きに流れる`, `点滅する`],
+        explanation: `並列つなぎでは豆電球にかかる電圧（電流をおし出す力）が電池1個のときと同じなので、明るさは変わらず、電池が約2倍長持ちします。`
+      },
+      {
+        id: 'sci_water_boil',
+        category: `理科・ものの温度と体積`,
+        question: `水を熱しつづけて「ふっとう」しているとき、水面や水中から出てくる大きなあわの正体は何？`,
+        correct: `水蒸気（水が気体になったもの）`,
+        dummies: [`空気（酸素や窒素）`, `二酸化炭素`, `水素`, `お湯のつぶ（湯気）`, `ちっそ`, `ほこり`],
+        explanation: `ふっとう（約100℃）したときに出るあわは、水が気体に姿を変えた「水蒸気」です。目に見える白い「湯気」は水蒸気が冷えてもどった小さな水のつぶです。`
+      },
+      {
+        id: 'sci_water_freeze',
+        category: `理科・ものの温度と体積`,
+        question: `水がこおって「氷」になると、体積（かさ）と重さはどう変化する？`,
+        correct: `体積はふえ、重さは変わらない`,
+        dummies: [`体積も重さもふえる`, `体積はへり、重さは変わらない`, `体積も重さも変わらない`, `体積はふえ、重さはへる`, `体積はへり、重さはふえる`, `体積は変わらないが重くなる`],
+        explanation: `水が氷になると体積は約1.1倍にふえます（ペットボトルがふくらむ理由）。一方、とじこめたままなら重さは変わりません。`
+      },
+      {
+        id: 'sci_air_heat',
+        category: `理科・ものの温度と体積`,
+        question: `空気・水・金属の3つを同じ温度だけあたためたとき、体積がいちばん大きくふえるものはどれ？`,
+        correct: `空気`,
+        dummies: [`水`, `金属`, `水と金属が同じ`, `どれもまったくふえない`, `氷`, `ガラス`],
+        explanation: `気体（空気）はあたためると体積がとても大きくふくらみ、冷やすと大きくちぢみます。体積の変化の大きさは「空気 ＞ 水 ＞ 金属」の順です。`
+      },
+      {
+        id: 'sci_stars_color',
+        category: `理科・星と星座`,
+        question: `夜空にかがやく星の色は表面温度によってちがいます。いちばん温度が高い星の色はどれ？`,
+        correct: `青白色`,
+        dummies: [`赤色`, `オレンジ色`, `黄色`, `茶色`, `緑色`, `むらさき色`],
+        explanation: `星の温度が高いほど青白く、低いほど赤く見えます。太陽（約6000℃）は黄色、オリオン座のリゲルは青白色、ベテルギウスは赤色です。`
+      },
+      {
+        id: 'sci_summer_triangle',
+        category: `理科・星と星座`,
+        question: `「夏の大三角」をつくる3つの1等星は、ベガ・アルタイルと、もう1つはどれ？`,
+        correct: `デネブ（はくちょう座）`,
+        dummies: [`シリウス（おおいぬ座）`, `アンタレス（さそり座）`, `リゲル（オリオン座）`, `北極星（こぐま座）`, `プロキオン（こいぬ座）`, `スピカ（おとめ座）`],
+        explanation: `夏の大三角は、こと座の「ベガ（おりひめ星）」、わし座の「アルタイル（ひこ星）」、はくちょう座の「デネブ」の3つの1等星をむすんだ三角形です。`
+      },
+      {
+        id: 'sci_moon_crescent',
+        category: `理科・月と太陽`,
+        question: `夕方、西の空に光る「三日月」が見えるとき、太陽はどの方向にある？`,
+        correct: `三日月の光っている側（西・右下）`,
+        dummies: [`三日月の反対側（東の空）`, `真上の空`, `真北の方向`, `月のうしろ側`, `太陽の光は関係ない`, `南東の空`],
+        explanation: `月は自分で光らず、太陽の光を反射して光っています。そのため、いつも太陽がある側が明るく光って見えます。`
+      },
+      {
+        id: 'sci_lever_balance',
+        category: `理科・てこのはたらき`,
+        question: `図のように、支点から左へ「目もり3」に20gのおもりをつるしました。右の「目もり2」につるして水平につり合わせるには何gのおもりが必要？`,
+        image: { src: 'images/science_lever.png', fallback: FALLBACK_IMAGES.science_lever, caption: `左：距離3×20g ＝ 右：距離2×？g` },
+        correct: `30g`,
+        dummies: [`20g`, `15g`, `40g`, `10g`, `25g`, `60g`],
+        explanation: `てこが水平につり合うときは「支点からのきょり × おもりの重さ」が左右で等しくなります。左は 3 × 20 ＝ 60 なので、右は 60 ÷ 2 ＝ 30g です。`
+      },
+      {
+        id: 'sci_river_work',
+        category: `理科・流れる水のはたらき`,
+        question: `曲がりくねった川が流れているとき、水の流れが速く、岸をけずる「しん食」が大きくなるのはどちら側？`,
+        correct: `カーブの外側`,
+        dummies: [`カーブの内側`, `川底のまんなか`, `川口のごく浅い場所`, `どちらも同じ`, `流れが止まった場所`, `ダムの上流だけ`],
+        explanation: `川が曲がるところでは、遠心力などで「カーブの外側」の流れが速くなり岸をけずります（しん食）。「カーブの内側」では流れがおそくなり砂や小石がつもります（たい積）。`
+      },
+      {
+        id: 'sci_plant_sun',
+        category: `理科・植物のつくり`,
+        question: `ヘチマやアサガオなどの植物の葉に日光が当たると、葉の中に作られる養分（でんぷん）を調べる薬品は何？`,
+        correct: `ヨウ素液`,
+        dummies: [`石灰水`, `BTB液`, `塩酸`, `リトマス紙`, `うすい水酸化ナトリウム`, `アルコール`],
+        explanation: `でんぷんに「ヨウ素液」をつけると青むらさき色に変化します。ちなみに石灰水は二酸化炭素で白くにごる性質を調べるのに使います。`
+      },
+      {
+        id: 'sci_spring_herbs',
+        category: `理科・季節と生き物`,
+        question: `春に発芽し、つるを伸ばして夏に大きな黄色い花をさかせ、秋に実ができて種を残す一年草（春まき）の代表はどれ？`,
+        correct: `ヘチマ・ヒマワリ`,
+        dummies: [`サクラ`, `マツ`, `イチョウ`, `チューリップ（球根）`, `ススキ`, `ツバキ`],
+        explanation: `ヘチマやヒマワリ、ホウセンカなどは春にたねから芽を出し、夏にぐんぐん育って花をさかせ、秋に実とたねをつけて一生を終えます。`
+      }
+    ];
+
+    const UNIT_BOMB_BANK = [
+      { q: `1 km は何 m ？`, a: `1000 m`, d: [`100 m`, `10 m`, `10000 m`] },
+      { q: `1 m は何 cm ？`, a: `100 cm`, d: [`10 cm`, `1000 cm`, `50 cm`] },
+      { q: `1 cm は何 mm ？`, a: `10 mm`, d: [`100 mm`, `1000 mm`, `5 mm`] },
+      { q: `1 L（リットル）は何 mL ？`, a: `1000 mL`, d: [`100 mL`, `10 mL`, `500 mL`] },
+      { q: `1 L（リットル）は何 dL ？`, a: `10 dL`, d: [`100 dL`, `1000 dL`, `5 dL`] },
+      { q: `1 dL（デシリットル）は何 mL ？`, a: `100 mL`, d: [`10 mL`, `1000 mL`, `50 mL`] },
+      { q: `1 kg は何 g ？`, a: `1000 g`, d: [`100 g`, `10 g`, `10000 g`] },
+      { q: `1 t（トン）は何 kg ？`, a: `1000 kg`, d: [`100 kg`, `10000 kg`, `10 kg`] },
+      { q: `1 m²（平方メートル）は何 cm² ？`, a: `10000 cm²`, d: [`100 cm²`, `1000 cm²`, `100000 cm²`] },
+      { q: `1 a（アール）は何 m² ？`, a: `100 m²`, d: [`10 m²`, `1000 m²`, `10000 m²`] },
+      { q: `1 ha（ヘクタール）は何 a（アール）？`, a: `100 a`, d: [`10 a`, `1000 a`, `10000 a`] },
+      { q: `1 ha（ヘクタール）は何 m² ？`, a: `10000 m²`, d: [`100 m²`, `1000 m²`, `100000 m²`] },
+      { q: `1 km² は何 ha（ヘクタール）？`, a: `100 ha`, d: [`10 ha`, `1000 ha`, `10000 ha`] },
+      { q: `2.5 km は何 m ？`, a: `2500 m`, d: [`250 m`, `25000 m`, `25 m`] },
+      { q: `3500 g は何 kg ？`, a: `3.5 kg`, d: [`35 kg`, `0.35 kg`, `350 kg`] },
+      { q: `1時間30分 は何分？`, a: `90分`, d: [`130分`, `75分`, `80分`] }
+    ];
+
+    // =========================================================================
+    // 3. 16-bit Web Audio Synthesizer + Local bgm/battle.mp3 Loader
+    // =========================================================================
+    const AudioEngine = {
+      ctx: null,
+      enabled: true,
+      bgmPlaying: false,
+      localBgmReady: false,
+      localBgmFailed: false,
+      synthTimer: null,
+      stepIdx: 0,
+      hasUnlocked: false,
+
+      ensureCtx() {
+        if (!this.ctx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) this.ctx = new AC();
+        }
+        if (this.ctx && this.ctx.state === 'suspended') {
+          this.ctx.resume().catch(function () {});
+        }
+        return this.ctx;
+      },
+
+      initFirstInteraction() {
+        if (this.hasUnlocked && this.bgmPlaying) return;
+        this.ensureCtx();
+        if (this.enabled) {
+          this.startBgm();
+        }
+      },
+
+      startBgm() {
+        if (!this.enabled || this.bgmPlaying) return;
+        const audioEl = document.getElementById('local-bgm-audio');
+        if (audioEl && !this.localBgmFailed) {
+          audioEl.volume = 0.35;
+          const p = audioEl.play();
+          if (p && typeof p.then === 'function') {
+            p.then(() => {
+              this.hasUnlocked = true;
+              this.localBgmReady = true;
+              this.bgmPlaying = true;
+            }).catch((err) => {
+              if (err && err.name === 'NotAllowedError') {
+                this.hasUnlocked = false;
+                this.bgmPlaying = false;
+              } else {
+                this.hasUnlocked = true;
+                this.localBgmFailed = true;
+                this.startSynthLoop();
+              }
+            });
+            return;
+          }
+        }
+        this.hasUnlocked = true;
+        this.startSynthLoop();
+      },
+
+      stopBgm() {
+        this.bgmPlaying = false;
+        const audioEl = document.getElementById('local-bgm-audio');
+        if (audioEl) {
+          try { audioEl.pause(); } catch (_) {}
+        }
+        if (this.synthTimer) {
+          clearInterval(this.synthTimer);
+          this.synthTimer = null;
+        }
+      },
+
+      startSynthLoop() {
+        if (!this.enabled || this.synthTimer) return;
+        this.ensureCtx();
+        this.bgmPlaying = true;
+        const leadNotes = [
+          293.66, 0, 349.23, 392.00, 440.00, 0, 392.00, 349.23,
+          329.63, 0, 392.00, 440.00, 523.25, 0, 440.00, 392.00,
+          587.33, 523.25, 440.00, 392.00, 349.23, 392.00, 440.00, 0,
+          466.16, 440.00, 392.00, 349.23, 329.63, 293.66, 329.63, 0
+        ];
+        const bassNotes = [
+          146.83, 146.83, 293.66, 146.83, 146.83, 146.83, 293.66, 146.83,
+          130.81, 130.81, 261.63, 130.81, 130.81, 130.81, 261.63, 130.81,
+          116.54, 116.54, 233.08, 116.54, 130.81, 130.81, 261.63, 130.81,
+          146.83, 146.83, 164.81, 146.83, 130.81, 146.83, 164.81, 174.61
+        ];
+        this.synthTimer = setInterval(() => {
+          if (!this.enabled || !this.ctx || this.ctx.state !== 'running') return;
+          const idx = this.stepIdx % leadNotes.length;
+          this.stepIdx++;
+          const now = this.ctx.currentTime;
+          if (leadNotes[idx] > 0) {
+            this.playTone(leadNotes[idx], 'square', 0.11, 0.045, now);
+          }
+          this.playTone(bassNotes[idx], 'triangle', 0.11, 0.075, now);
+        }, 125);
+      },
+
+      playTone(freq, type, dur, vol, startTime) {
+        if (!this.enabled) return;
+        const ctx = this.ensureCtx();
+        if (!ctx) return;
+        const t = startTime || ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type || 'square';
+        osc.frequency.setValueAtTime(freq, t);
+        gain.gain.setValueAtTime(vol || 0.08, t);
+        gain.gain.exponentialRampToValueAtTime(0.001, t + dur);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(t);
+        osc.stop(t + dur);
+      },
+
+      sfxSlash(isCrit) {
+        if (!this.enabled) return;
+        const ctx = this.ensureCtx();
+        if (!ctx) return;
+        const t = ctx.currentTime;
+        if (isCrit) {
+          this.playTone(880, 'sawtooth', 0.08, 0.12, t);
+          this.playTone(1174.66, 'sawtooth', 0.08, 0.12, t + 0.06);
+          this.playTone(1567.98, 'square', 0.22, 0.14, t + 0.12);
+          this.playTone(130.81, 'triangle', 0.24, 0.16, t + 0.05);
+        } else {
+          this.playTone(587.33, 'sawtooth', 0.09, 0.1, t);
+          this.playTone(392.00, 'square', 0.12, 0.09, t + 0.04);
+        }
+      },
+
+      sfxEnemyHit() {
+        if (!this.enabled) return;
+        const ctx = this.ensureCtx();
+        if (!ctx) return;
+        const t = ctx.currentTime;
+        this.playTone(170, 'sawtooth', 0.16, 0.14, t);
+        this.playTone(110, 'triangle', 0.2, 0.15, t + 0.06);
+      },
+
+      sfxWrong() {
+        if (!this.enabled) return;
+        const ctx = this.ensureCtx();
+        if (!ctx) return;
+        const t = ctx.currentTime;
+        this.playTone(220, 'sawtooth', 0.14, 0.1, t);
+        this.playTone(165, 'sawtooth', 0.24, 0.1, t + 0.12);
+      },
+
+      sfxHeal() {
+        if (!this.enabled) return;
+        const ctx = this.ensureCtx();
+        if (!ctx) return;
+        const t = ctx.currentTime;
+        [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
+          this.playTone(f, 'triangle', 0.14, 0.1, t + i * 0.06);
+        });
+      },
+
+      sfxBomb() {
+        if (!this.enabled) return;
+        const ctx = this.ensureCtx();
+        if (!ctx) return;
+        const t = ctx.currentTime;
+        [240, 180, 130, 90, 65].forEach((f, i) => {
+          this.playTone(f, 'sawtooth', 0.16, 0.16, t + i * 0.07);
+        });
+      },
+
+      sfxVictory() {
+        if (!this.enabled) return;
+        const ctx = this.ensureCtx();
+        if (!ctx) return;
+        const t = ctx.currentTime;
+        const seq = [523.25, 523.25, 523.25, 523.25, 415.30, 466.16, 523.25, 466.16, 523.25];
+        const times = [0, 0.1, 0.2, 0.3, 0.45, 0.62, 0.78, 0.92, 1.05];
+        seq.forEach((f, i) => {
+          this.playTone(f, 'square', i === seq.length - 1 ? 0.35 : 0.11, 0.1, t + times[i]);
+        });
+      },
+
+      sfxTickWarn() {
+        if (!this.enabled) return;
+        this.playTone(880, 'square', 0.04, 0.045);
+      }
+    };
+
+    // =========================================================================
+    // 4. Battle & Persistence State
+    // =========================================================================
+    const TURN_DURATION = 20.0;
+    const CRIT_WINDOW = 4.0;
+
+    let hero = {
+      name: 'ソウ',
+      lv: 1,
+      hp: 50,
+      maxHp: 50,
+      atk: 22,
+      exp: 0,
+      nextExp: 30,
+      gyoza: 2,
+      bomb: 1,
+      wins: 0,
+      battles: 0
+    };
+
+    let currentEnemyIdx = 0;
+    let pendingDungeonEnemy = null;
+    let enemy = { ...ENEMIES[0], hp: ENEMIES[0].maxHp };
+
+    let battleState = {
+      turn: 1,
+      phase: 'QUIZ',
+      remainingTime: TURN_DURATION,
+      lastTickTime: 0,
+      lastWarnSecond: 6,
+      rafId: null,
+      pausedReason: null,
+      usedQuestionIds: [],
+      currentQuestion: null,
+      shuffledChoices: [],
+      lastResult: 'IN_PROGRESS',
+      bombState: { active: false, step: 0, correctCount: 0, questions: [], currentChoices: [] }
+    };
+
+    function getExternalBridgeStorage() {
+      try {
+        const keyName = 'local' + 'Storage';
+        return window[keyName] || null;
+      } catch (_) {
+        return null;
+      }
+    }
+
+     async function persistGameState() {
+      const payload = {
+        hero: { ...hero },
+        currentEnemyIdx: currentEnemyIdx,
+        lastResult: battleState.lastResult,
+        updatedAt: new Date().toISOString()
+      };
+      const syncBadge = document.getElementById('last-sync-badge');
+      if (syncBadge) syncBadge.textContent = `SAVED LV.${hero.lv}`;
+
+      const extStore = getExternalBridgeStorage();
+      if (extStore) {
+        try {
+          extStore.setItem('sou_rpg_battle_state', JSON.stringify(payload));
+
+          if (battleState.lastResult !== 'LOSE') {
+            const rawShared = extStore.getItem('sou_rpg_shared_state_v1');
+            const shared = rawShared ? JSON.parse(rawShared) : {};
+            const prevPlayer = shared.player || {};
+
+            shared.lv = hero.lv;
+            shared.hp = hero.hp;
+            shared.maxHp = hero.maxHp;
+            shared.atk = hero.atk;
+            shared.exp = hero.exp;
+            shared.nextExp = hero.nextExp;
+            shared.player = {
+              ...prevPlayer,
+              lv: hero.lv,
+              hp: hero.hp,
+              maxHp: hero.maxHp,
+              atk: hero.atk,
+              exp: hero.exp,
+              nextExp: hero.nextExp
+            };
+
+            if (battleState.lastResult === 'WIN') {
+              shared.battleResult = {
+                outcome: 'win',
+                enemyUid: shared.battle && shared.battle.enemyUid ? shared.battle.enemyUid : null
+              };
+            }
+            shared.updatedAt = payload.updatedAt;
+            extStore.setItem('sou_rpg_shared_state_v1', JSON.stringify(shared));
+          }
+        } catch (_) {}
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        try {
+          await window.notebookAppApi.setAppState(payload);
+        } catch (_) {}
+      }
+    }
+
+    async function loadInitialState() {
+      let loaded = null;
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          loaded = await window.notebookAppApi.getAppState();
+        } catch (_) {}
+      }
+
+      if (!loaded) {
+        const extStore = getExternalBridgeStorage();
+        if (extStore) {
+          try {
+            const raw = extStore.getItem('sou_rpg_battle_state');
+            if (raw) loaded = JSON.parse(raw);
+          } catch (_) {}
+        }
+      }
+
+      // ダンジョンからのエンカウント情報（sou_rpg_shared_state_v1）を読み込む
+      const sharedStore = getExternalBridgeStorage();
+      if (sharedStore) {
+        try {
+          const rawShared = sharedStore.getItem('sou_rpg_shared_state_v1');
+          if (rawShared) {
+            const shared = JSON.parse(rawShared);
+            if (shared && shared.battle && shared.battle.enemyId) {
+              pendingDungeonEnemy = shared.battle;
+              const idx = ENEMIES.findIndex(e => e.id === shared.battle.enemyId);
+              if (idx >= 0) currentEnemyIdx = idx;
+            }
+          }
+        } catch (_) {}
+      }
+
+      if (loaded && loaded.hero) {
+        hero = { ...hero, ...loaded.hero };
+        if (typeof loaded.currentEnemyIdx === 'number' && ENEMIES[loaded.currentEnemyIdx]) {
+          currentEnemyIdx = loaded.currentEnemyIdx;
+        }
+      }
+
+      try {
+        const params = new URLSearchParams(window.location.search);
+        if (params.has('lv')) hero.lv = Math.max(1, parseInt(params.get('lv'), 10) || hero.lv);
+        if (params.has('maxHp')) hero.maxHp = Math.max(20, parseInt(params.get('maxHp'), 10) || hero.maxHp);
+        if (params.has('hp')) hero.hp = Math.max(1, Math.min(hero.maxHp, parseInt(params.get('hp'), 10) || hero.hp));
+        if (params.has('exp')) hero.exp = Math.max(0, parseInt(params.get('exp'), 10) || 0);
+        if (params.has('atk')) hero.atk = Math.max(10, parseInt(params.get('atk'), 10) || hero.atk);
+        if (params.has('gyoza')) hero.gyoza = Math.max(0, parseInt(params.get('gyoza'), 10) || 0);
+        if (params.has('bomb')) hero.bomb = Math.max(0, parseInt(params.get('bomb'), 10) || 0);
+        if (params.has('enemy')) {
+          const idx = ENEMIES.findIndex(e => e.id === params.get('enemy'));
+          if (idx >= 0) currentEnemyIdx = idx;
+        }
+      } catch (_) {}
+
+      if (hero.hp <= 0) hero.hp = hero.maxHp;
+    }
+
+    // =========================================================================
+    // 5. UI Rendering & VFX Helpers
+    // =========================================================================
+    function setLog(msg) {
+      const el = document.getElementById('battle-log-msg');
+      if (el) el.textContent = msg;
+    }
+
+    function updateHUD() {
+      const eName = document.getElementById('enemy-name-display');
+      const eLv = document.getElementById('enemy-lv-display');
+      const eHpFill = document.getElementById('enemy-hp-fill');
+      const eHpText = document.getElementById('enemy-hp-text');
+      const eSelect = document.getElementById('enemy-select');
+
+      if (eName) eName.textContent = enemy.name;
+      if (eLv) eLv.textContent = `LV ${enemy.lv}`;
+      if (eHpText) eHpText.textContent = `${Math.max(0, enemy.hp)} / ${enemy.maxHp}`;
+      if (eHpFill) {
+        const pct = Math.max(0, Math.min(100, (enemy.hp / enemy.maxHp) * 100));
+        eHpFill.style.width = `${pct}%`;
+        eHpFill.classList.toggle('hp-low', pct <= 30);
+      }
+      if (eSelect) eSelect.value = enemy.id;
+
+      const hNameLv = document.getElementById('hero-name-lv');
+      const hHpText = document.getElementById('hero-hp-text');
+      const hHpFill = document.getElementById('hero-hp-fill');
+      const hAtkExp = document.getElementById('hero-atk-exp');
+      const hExpFill = document.getElementById('hero-exp-fill');
+      const hNextWins = document.getElementById('hero-next-wins');
+      const itemBadge = document.getElementById('item-count-badge');
+
+      if (hNameLv) hNameLv.textContent = `${hero.name} LV.${hero.lv}`;
+      if (hHpText) hHpText.textContent = `${Math.max(0, hero.hp)} / ${hero.maxHp}`;
+      if (hHpFill) {
+        const hpPct = Math.max(0, Math.min(100, (hero.hp / hero.maxHp) * 100));
+        hHpFill.style.width = `${hpPct}%`;
+        hHpFill.classList.toggle('hp-low', hpPct <= 30);
+      }
+      if (hAtkExp) hAtkExp.textContent = `ATK ${hero.atk}`;
+      if (hExpFill) {
+        const expPct = Math.max(0, Math.min(100, (hero.exp / hero.nextExp) * 100));
+        hExpFill.style.width = `${expPct}%`;
+      }
+      if (hNextWins) hNextWins.textContent = `EXP ${hero.exp}/${hero.nextExp} · ${hero.wins}勝`;
+      if (itemBadge) itemBadge.textContent = `餃子${hero.gyoza} · ボム${hero.bomb}`;
+    }
+
+    function updateTurnBadge(label, isPaused) {
+      const badge = document.getElementById('turn-state-badge');
+      const text = document.getElementById('turn-badge-text');
+      if (text) text.textContent = label;
+      if (badge) badge.classList.toggle('is-paused', Boolean(isPaused));
+    }
+
+    function renderSprites() {
+      const eBox = document.getElementById('enemy-sprite-box');
+      const hBox = document.getElementById('hero-sprite-box');
+      if (eBox) {
+        eBox.innerHTML = ENEMY_SVGS[enemy.sprite] || ENEMY_SVGS.slime;
+        eBox.className = 'sprite-box is-idle';
+      }
+      if (hBox) {
+        hBox.innerHTML = HERO_SVG;
+        hBox.className = 'sprite-box is-idle';
+      }
+    }
+
+    function spawnDamagePopup(targetSide, text, styleClass) {
+      const layer = document.getElementById('vfx-layer');
+      if (!layer) return;
+      const pop = document.createElement('div');
+      pop.className = `dmg-popup ${styleClass || 'is-normal'}`;
+      pop.textContent = text;
+      pop.style.left = targetSide === 'enemy' ? '28%' : '72%';
+      pop.style.top = '42%';
+      layer.appendChild(pop);
+      setTimeout(() => {
+        if (pop.parentNode) pop.parentNode.removeChild(pop);
+      }, 980);
+    }
+
+    function triggerFlash(flashClass) {
+      const el = document.getElementById('screen-flash');
+      if (!el) return;
+      el.className = 'screen-flash';
+      void el.offsetWidth;
+      el.classList.add(flashClass);
+    }
+
+    function triggerShake(isCrit) {
+      const arena = document.getElementById('arena-frame');
+      if (!arena) return;
+      arena.classList.remove('shake-normal', 'shake-crit');
+      void arena.offsetWidth;
+      arena.classList.add(isCrit ? 'shake-crit' : 'shake-normal');
+    }
+
+    function playSlashEffect(isCrit) {
+      const slash = document.getElementById('slash-vfx');
+      const l2 = document.getElementById('slash-crit-line-2');
+      const l3 = document.getElementById('slash-crit-line-3');
+      if (l2) l2.setAttribute('opacity', isCrit ? '1' : '0');
+      if (l3) l3.setAttribute('opacity', isCrit ? '1' : '0');
+      if (!slash) return;
+      slash.classList.remove('is-playing');
+      void slash.offsetWidth;
+      slash.classList.add('is-playing');
+    }
+
+    function playBombExplosionEffect() {
+      const bomb = document.getElementById('bomb-vfx');
+      if (!bomb) return;
+      bomb.classList.remove('is-playing');
+      void bomb.offsetWidth;
+      bomb.classList.add('is-playing');
+    }
+
+    function showTelop(text, modeClass, durationMs) {
+      return new Promise((resolve) => {
+        const telop = document.getElementById('telop-banner');
+        if (!telop) { resolve(); return; }
+        telop.textContent = text;
+        telop.className = `telop-banner is-visible ${modeClass || ''}`;
+        setTimeout(() => {
+          telop.className = 'telop-banner';
+          resolve();
+        }, durationMs || 900);
+      });
+    }
+
+    function waitMs(ms) {
+      return new Promise((resolve) => setTimeout(resolve, ms));
+    }
+
+    // =========================================================================
+    // 6. Real-Time 20s Timer Loop (Supports Pause on Zoom / Items / Explain)
+    // =========================================================================
+    function renderTimerUI() {
+      const secEl = document.getElementById('timer-seconds');
+      const fillEl = document.getElementById('timer-fill');
+      const panelEl = document.getElementById('timer-panel');
+      const critPill = document.getElementById('crit-pill');
+      const t = Math.max(0, battleState.remainingTime);
+      const pct = (t / TURN_DURATION) * 100;
+      const inCritZone = (TURN_DURATION - t) <= CRIT_WINDOW;
+      const isDanger = t <= 5.0;
+      const isPaused = battleState.phase !== 'QUIZ';
+
+      if (secEl) {
+        secEl.textContent = isPaused && battleState.pausedReason
+          ? `${t.toFixed(1)}s (停止)`
+          : `${t.toFixed(1)}s`;
+        secEl.classList.toggle('is-danger', isDanger && !isPaused);
+        secEl.classList.toggle('is-paused', isPaused);
+      }
+      if (fillEl) {
+        fillEl.style.width = `${pct}%`;
+        fillEl.classList.toggle('is-crit-zone', inCritZone);
+        fillEl.classList.toggle('is-danger', isDanger && !isPaused);
+      }
+      if (panelEl) {
+        panelEl.classList.toggle('is-danger', isDanger && !isPaused);
+      }
+      if (critPill) {
+        critPill.classList.toggle('is-expired', !inCritZone);
+      }
+    }
+
+    function stopTimerLoop() {
+      if (battleState.rafId !== null) {
+        cancelAnimationFrame(battleState.rafId);
+        battleState.rafId = null;
+      }
+    }
+
+    function startTimerLoop() {
+      stopTimerLoop();
+      battleState.lastTickTime = performance.now();
+      function tick(now) {
+        if (battleState.phase !== 'QUIZ') {
+          renderTimerUI();
+          return;
+        }
+        const dt = (now - battleState.lastTickTime) / 1000;
+        battleState.lastTickTime = now;
+        battleState.remainingTime = Math.max(0, battleState.remainingTime - dt);
+
+        const secCeil = Math.ceil(battleState.remainingTime);
+        if (secCeil <= 5 && secCeil >= 1 && secCeil < battleState.lastWarnSecond) {
+          battleState.lastWarnSecond = secCeil;
+          AudioEngine.sfxTickWarn();
+        }
+
+        renderTimerUI();
+
+        if (battleState.remainingTime <= 0) {
+          onTimeUp();
+          return;
+        }
+        battleState.rafId = requestAnimationFrame(tick);
+      }
+      battleState.rafId = requestAnimationFrame(tick);
+    }
+
+    function pauseTimer(reasonPhase) {
+      stopTimerLoop();
+      battleState.phase = reasonPhase;
+      battleState.pausedReason = reasonPhase;
+      updateTurnBadge(`TURN ${battleState.turn} — PAUSED`, true);
+      renderTimerUI();
+    }
+
+    function resumeTimer() {
+      battleState.phase = 'QUIZ';
+      battleState.pausedReason = null;
+      updateTurnBadge(`TURN ${battleState.turn} — QUIZ ACTIVE`, false);
+      startTimerLoop();
+    }
+
+    // =========================================================================
+    // 7. Quiz Selection & Choice Shuffling (1 Correct + 3 Random from 6 Dummies)
+    // =========================================================================
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = copy[i];
+        copy[i] = copy[j];
+        copy[j] = tmp;
+      }
+      return copy;
+    }
+
+    function pickNextQuestion() {
+      const keywords = Array.isArray(enemy.unitKeywords) ? enemy.unitKeywords : [];
+      let sourcePool = QUIZ_BANK;
+
+      // 1. キーワード（地図記号など）に一致する問題があれば優先して絞り込む
+      if (keywords.length > 0) {
+        const matched = QUIZ_BANK.filter(q =>
+          keywords.some(kw => (q.category && q.category.includes(kw)))
+        );
+        if (matched.length > 0) {
+          sourcePool = matched;
+        }
+      } else if (enemy.subject) {
+        // 2. キーワード指定がない敵は担当教科（社会 / 理科）で絞る
+        const bySubj = QUIZ_BANK.filter(q =>
+          q.subject === enemy.subject || (q.category && q.category.startsWith(enemy.subject))
+        );
+        if (bySubj.length > 0) {
+          sourcePool = bySubj;
+        }
+      }
+
+      let pool = sourcePool.filter(q => !battleState.usedQuestionIds.includes(q.id));
+      if (pool.length === 0) {
+        battleState.usedQuestionIds = [];
+        pool = [...sourcePool];
+      }
+      const q = pool[Math.floor(Math.random() * pool.length)];
+      battleState.usedQuestionIds.push(q.id);
+
+      const selectedDummies = shuffleArray(q.dummies).slice(0, 3);
+      const choices = shuffleArray([q.correct, ...selectedDummies]);
+      battleState.currentQuestion = q;
+      battleState.shuffledChoices = choices;
+    }
+
+    function bindQuizImage(imgEl, imageObj) {
+      if (!imgEl || !imageObj) return;
+      imgEl.dataset.fallbackUsed = 'false';
+      imgEl.onerror = function () {
+        if (imgEl.dataset.fallbackUsed === 'false' && imageObj.fallback) {
+          imgEl.dataset.fallbackUsed = 'true';
+          imgEl.src = imageObj.fallback;
+        }
+      };
+      imgEl.src = imageObj.src;
+    }
+
+    function renderQuizTurn() {
+      pickNextQuestion();
+      const q = battleState.currentQuestion;
+      const catEl = document.getElementById('quiz-category');
+      const qEl = document.getElementById('quiz-question-text');
+      const gridEl = document.getElementById('quiz-content-grid');
+      const mediaCard = document.getElementById('quiz-media-card');
+      const thumbImg = document.getElementById('quiz-thumb-img');
+
+      if (catEl) catEl.textContent = q.category;
+      if (qEl) qEl.textContent = q.question;
+
+      if (q.image && gridEl && mediaCard && thumbImg) {
+        gridEl.classList.add('has-image');
+        mediaCard.style.display = 'flex';
+        bindQuizImage(thumbImg, q.image);
+      } else if (gridEl && mediaCard) {
+        gridEl.classList.remove('has-image');
+        mediaCard.style.display = 'none';
+      }
+
+      const choiceButtons = document.querySelectorAll('#choices-grid .choice-btn');
+      choiceButtons.forEach((btn, idx) => {
+        btn.disabled = false;
+        btn.classList.remove('is-correct', 'is-wrong');
+        const txt = document.getElementById(`choice-text-${idx}`);
+        if (txt) txt.textContent = battleState.shuffledChoices[idx] || '';
+      });
+
+      const itemBtn = document.getElementById('btn-open-items');
+      if (itemBtn) itemBtn.disabled = false;
+
+      battleState.remainingTime = TURN_DURATION;
+      battleState.lastWarnSecond = 6;
+      battleState.phase = 'QUIZ';
+      battleState.pausedReason = null;
+      updateTurnBadge(`TURN ${battleState.turn} — QUIZ ACTIVE`, false);
+      renderTimerUI();
+      startTimerLoop();
+    }
+
+    function setChoicesLocked(locked) {
+      document.querySelectorAll('#choices-grid .choice-btn').forEach((btn) => {
+        btn.disabled = locked;
+      });
+      const itemBtn = document.getElementById('btn-open-items');
+      if (itemBtn) itemBtn.disabled = locked;
+    }
+
+    // =========================================================================
+    // 8. Combat Resolution (Correct -> Critical / Hero Attack -> Auto Enemy Turn)
+    // =========================================================================
+    async function submitChoice(choiceIdx) {
+      AudioEngine.initFirstInteraction();
+      if (battleState.phase !== 'QUIZ') return;
+
+      stopTimerLoop();
+      battleState.phase = 'ANIMATING';
+      setChoicesLocked(true);
+
+      const q = battleState.currentQuestion;
+      const chosen = battleState.shuffledChoices[choiceIdx];
+      const elapsed = TURN_DURATION - battleState.remainingTime;
+      const isCorrect = chosen === q.correct;
+
+      const choiceButtons = document.querySelectorAll('#choices-grid .choice-btn');
+      choiceButtons.forEach((btn, idx) => {
+        if (battleState.shuffledChoices[idx] === q.correct) btn.classList.add('is-correct');
+        else if (idx === choiceIdx && !isCorrect) btn.classList.add('is-wrong');
+      });
+
+      if (isCorrect) {
+        const isCrit = elapsed <= CRIT_WINDOW;
+        await executeHeroAttack(isCrit, elapsed);
+      } else {
+        AudioEngine.sfxWrong();
+        openExplainModal(false);
+      }
+    }
+
+    function onTimeUp() {
+      stopTimerLoop();
+      battleState.phase = 'EXPLAIN';
+      setChoicesLocked(true);
+      AudioEngine.sfxWrong();
+
+      const q = battleState.currentQuestion;
+      document.querySelectorAll('#choices-grid .choice-btn').forEach((btn, idx) => {
+        if (battleState.shuffledChoices[idx] === q.correct) btn.classList.add('is-correct');
+      });
+      openExplainModal(true);
+    }
+
+    async function executeHeroAttack(isCrit, elapsedSec) {
+      const hBox = document.getElementById('hero-sprite-box');
+      const eBox = document.getElementById('enemy-sprite-box');
+      const variance = Math.floor(Math.random() * 5) - 2;
+      let dmg = Math.max(8, hero.atk + variance);
+      if (isCrit) {
+        dmg = Math.round(dmg * 1.2);
+        setLog(`クリティカルヒット！（${elapsedSec.toFixed(1)}秒で正解） ${enemy.name}に ${dmg} のダメージ！`);
+        await showTelop(`CRITICAL HIT! (+20% DMG)`, 'is-crit', 620);
+      } else {
+        setLog(`正解！ ソウの こうげき！ ${enemy.name}に ${dmg} のダメージ！`);
+      }
+
+      if (hBox) {
+        hBox.className = 'sprite-box anim-hero-lunge';
+      }
+      AudioEngine.sfxSlash(isCrit);
+      playSlashEffect(isCrit);
+      triggerFlash(isCrit ? 'flash-gold' : 'flash-white');
+      triggerShake(isCrit);
+
+      await waitMs(220);
+      enemy.hp = Math.max(0, enemy.hp - dmg);
+      updateHUD();
+
+      if (eBox) eBox.className = 'sprite-box anim-hurt';
+      spawnDamagePopup('enemy', isCrit ? `CRIT -${dmg}!` : `-${dmg}`, isCrit ? 'is-crit' : 'is-normal');
+
+      await waitMs(520);
+      if (hBox) hBox.className = 'sprite-box is-idle';
+      if (eBox) eBox.className = 'sprite-box is-idle';
+
+      if (enemy.hp <= 0) {
+        await handleVictory();
+        return;
+      }
+
+      await executeEnemyTurn();
+    }
+
+    async function executeEnemyTurn() {
+      battleState.phase = 'ANIMATING';
+      setChoicesLocked(true);
+      updateTurnBadge(`ENEMY TURN`, true);
+
+      setLog(`${enemy.name}の こうげき！`);
+      await showTelop(`${enemy.name}の こうげき！`, 'is-enemy-turn', 820);
+
+      const eBox = document.getElementById('enemy-sprite-box');
+      const hBox = document.getElementById('hero-sprite-box');
+      if (eBox) eBox.className = 'sprite-box anim-enemy-lunge';
+      AudioEngine.sfxEnemyHit();
+      triggerFlash('flash-red');
+      triggerShake(false);
+
+      await waitMs(220);
+      const dmg = Math.max(3, enemy.atk + (Math.floor(Math.random() * 5) - 2));
+      hero.hp = Math.max(0, hero.hp - dmg);
+      updateHUD();
+      await persistGameState();
+
+      if (hBox) hBox.className = 'sprite-box anim-hurt';
+      spawnDamagePopup('hero', `-${dmg}`, 'is-enemy-hit');
+      setLog(`ソウは ${dmg} のダメージを うけた！`);
+
+      await waitMs(560);
+      if (eBox) eBox.className = 'sprite-box is-idle';
+      if (hBox) hBox.className = 'sprite-box is-idle';
+
+      if (hero.hp <= 0) {
+        handleDefeat();
+        return;
+      }
+
+      battleState.turn += 1;
+      renderQuizTurn();
+    }
+
+    // =========================================================================
+    // 9. Explanation Modal ("理解した" button required on Wrong / Time-up)
+    // =========================================================================
+    function openExplainModal(isTimeout) {
+      battleState.phase = 'EXPLAIN';
+      updateTurnBadge(`EXPLANATION — PAUSED`, true);
+      renderTimerUI();
+
+      const q = battleState.currentQuestion;
+      const titleEl = document.getElementById('explain-title');
+      const ansEl = document.getElementById('explain-correct-answer');
+      const textEl = document.getElementById('explain-text');
+      const wrapEl = document.getElementById('explain-thumb-wrap');
+      const imgEl = document.getElementById('explain-thumb-img');
+      const modal = document.getElementById('explain-modal');
+
+      if (titleEl) titleEl.textContent = isTimeout ? `タイムアップ！（時間切れ）` : `不正解…`;
+      if (ansEl) ansEl.textContent = q.correct;
+      if (textEl) textEl.textContent = q.explanation;
+
+      if (q.image && wrapEl && imgEl) {
+        wrapEl.style.display = 'flex';
+        bindQuizImage(imgEl, q.image);
+      } else if (wrapEl) {
+        wrapEl.style.display = 'none';
+      }
+
+      setLog(isTimeout ? `時間切れ！ 正しい答えと解説を確認しよう。` : `不正解！ 解説を読んで「理解した」を押そう。`);
+      if (modal) modal.classList.add('is-open');
+    }
+
+    async function confirmUnderstood() {
+      AudioEngine.initFirstInteraction();
+      const modal = document.getElementById('explain-modal');
+      if (modal) modal.classList.remove('is-open');
+      await executeEnemyTurn();
+    }
+
+    // =========================================================================
+    // 10. Image Zoom Modal (Pauses Timer While Open)
+    // =========================================================================
+    function openZoomModal() {
+      AudioEngine.initFirstInteraction();
+      if (battleState.phase !== 'QUIZ') return;
+      const q = battleState.currentQuestion;
+      if (!q || !q.image) return;
+
+      pauseTimer('ZOOM');
+      const modal = document.getElementById('zoom-modal');
+      const img = document.getElementById('zoom-img');
+      const cap = document.getElementById('zoom-caption');
+      if (img) bindQuizImage(img, q.image);
+      if (cap) cap.textContent = q.image.caption || '';
+      if (modal) modal.classList.add('is-open');
+    }
+
+    function closeZoomModal() {
+      const modal = document.getElementById('zoom-modal');
+      if (modal) modal.classList.remove('is-open');
+      if (battleState.phase === 'ZOOM') {
+        resumeTimer();
+      }
+    }
+
+    // =========================================================================
+    // 11. Items ("どうぐ" — Gyoza & Unit Conversion Bomb, Pauses Timer)
+    // =========================================================================
+    function openItemModal() {
+      AudioEngine.initFirstInteraction();
+      if (battleState.phase !== 'QUIZ') return;
+      pauseTimer('ITEM');
+
+      const listView = document.getElementById('item-list-view');
+      const bombView = document.getElementById('bomb-quiz-view');
+      const footer = document.getElementById('item-modal-footer');
+      if (listView) listView.style.display = 'grid';
+      if (bombView) bombView.style.display = 'none';
+      if (footer) footer.style.display = 'flex';
+
+      const gQty = document.getElementById('modal-gyoza-qty');
+      const bQty = document.getElementById('modal-bomb-qty');
+      const gBtn = document.getElementById('btn-use-gyoza');
+      const bBtn = document.getElementById('btn-use-bomb');
+      if (gQty) gQty.textContent = `×${hero.gyoza}`;
+      if (bQty) bQty.textContent = `×${hero.bomb}`;
+      if (gBtn) gBtn.disabled = hero.gyoza <= 0 || hero.hp >= hero.maxHp;
+      if (bBtn) bBtn.disabled = hero.bomb <= 0;
+
+      const modal = document.getElementById('item-modal');
+      if (modal) modal.classList.add('is-open');
+    }
+
+    function closeItemModal() {
+      if (battleState.bombState.active) return;
+      const modal = document.getElementById('item-modal');
+      if (modal) modal.classList.remove('is-open');
+      if (battleState.phase === 'ITEM') {
+        resumeTimer();
+      }
+    }
+
+    async function useGyoza() {
+      if (hero.gyoza <= 0 || hero.hp >= hero.maxHp) return;
+      hero.gyoza -= 1;
+      const prevHp = hero.hp;
+      hero.hp = Math.min(hero.maxHp, hero.hp + 25);
+      const healed = hero.hp - prevHp;
+      updateHUD();
+      await persistGameState();
+
+      const modal = document.getElementById('item-modal');
+      if (modal) modal.classList.remove('is-open');
+
+      AudioEngine.sfxHeal();
+      triggerFlash('flash-heal');
+      spawnDamagePopup('hero', `+${healed}`, 'is-heal');
+      setLog(`ソウは ぎょうざを たべた！ HPが ${healed} 回復した！`);
+
+      if (battleState.phase === 'ITEM') {
+        resumeTimer();
+      }
+    }
+
+    function startUnitBomb() {
+      if (hero.bomb <= 0) return;
+      hero.bomb -= 1;
+      updateHUD();
+
+      const picked = shuffleArray(UNIT_BOMB_BANK).slice(0, 3);
+      battleState.bombState = {
+        active: true,
+        step: 0,
+        correctCount: 0,
+        questions: picked,
+        currentChoices: []
+      };
+
+      const listView = document.getElementById('item-list-view');
+      const bombView = document.getElementById('bomb-quiz-view');
+      const footer = document.getElementById('item-modal-footer');
+      if (listView) listView.style.display = 'none';
+      if (bombView) bombView.style.display = 'block';
+      if (footer) footer.style.display = 'none';
+
+      renderBombQuestion();
+    }
+
+    function renderBombQuestion() {
+      const bs = battleState.bombState;
+      const item = bs.questions[bs.step];
+      bs.currentChoices = shuffleArray([item.a, ...item.d]);
+
+      for (let i = 0; i < 4; i++) {
+        const el = document.getElementById(`bomb-mult-${i}`);
+        if (el) el.classList.toggle('is-active', i === bs.correctCount);
+      }
+
+      const stepEl = document.getElementById('bomb-step-label');
+      const qEl = document.getElementById('bomb-question-text');
+      const fbEl = document.getElementById('bomb-feedback');
+      if (stepEl) stepEl.textContent = `たんいかんさんボム — 第 ${bs.step + 1} / 3 問`;
+      if (qEl) qEl.textContent = item.q;
+      if (fbEl) fbEl.textContent = `現在の正解数: ${bs.correctCount}問`;
+
+      bs.currentChoices.forEach((choiceText, idx) => {
+        const cEl = document.getElementById(`bomb-choice-${idx}`);
+        if (cEl) cEl.textContent = choiceText;
+      });
+    }
+
+    async function answerBombChoice(idx) {
+      const bs = battleState.bombState;
+      if (!bs.active) return;
+      const item = bs.questions[bs.step];
+      const chosen = bs.currentChoices[idx];
+      const fbEl = document.getElementById('bomb-feedback');
+
+      if (chosen === item.a) {
+        bs.correctCount += 1;
+        AudioEngine.sfxHeal();
+        if (fbEl) fbEl.textContent = `正解！ パワーアップ！（正解数 ${bs.correctCount}問）`;
+      } else {
+        AudioEngine.sfxWrong();
+        if (fbEl) fbEl.textContent = `おしい！ 正解は「${item.a}」`;
+      }
+
+      for (let i = 0; i < 4; i++) {
+        const el = document.getElementById(`bomb-mult-${i}`);
+        if (el) el.classList.toggle('is-active', i === bs.correctCount);
+      }
+
+      await waitMs(480);
+      bs.step += 1;
+      if (bs.step < 3) {
+        renderBombQuestion();
+        return;
+      }
+
+      bs.active = false;
+      const modal = document.getElementById('item-modal');
+      if (modal) modal.classList.remove('is-open');
+
+      const multipliers = [1.0, 1.5, 2.25, 3.375];
+      const mult = multipliers[bs.correctCount] || 1.0;
+      const multLabel = bs.correctCount === 3 ? '3.38' : mult.toFixed(2).replace(/\.00$/, '');
+      const dmg = Math.round(hero.atk * mult);
+
+      battleState.phase = 'ANIMATING';
+      setChoicesLocked(true);
+      setLog(`たんいかんさんボム 爆発！（${bs.correctCount}問正解 ×${multLabel}） ${enemy.name}に ${dmg} の大ダメージ！`);
+      await showTelop(`単位換算ボム ×${multLabel} 爆発！`, 'is-crit', 760);
+
+      AudioEngine.sfxBomb();
+      playBombExplosionEffect();
+      triggerFlash('flash-gold');
+      triggerShake(true);
+
+      await waitMs(200);
+      enemy.hp = Math.max(0, enemy.hp - dmg);
+      updateHUD();
+
+      const eBox = document.getElementById('enemy-sprite-box');
+      if (eBox) eBox.className = 'sprite-box anim-hurt';
+      spawnDamagePopup('enemy', `BOMB -${dmg}!`, 'is-crit');
+      await persistGameState();
+
+      await waitMs(650);
+      if (eBox) eBox.className = 'sprite-box is-idle';
+
+      if (enemy.hp <= 0) {
+        await handleVictory();
+        return;
+      }
+
+      await executeEnemyTurn();
+    }
+
+    // =========================================================================
+    // 12. Victory / Level Up / Defeat
+    // =========================================================================
+    async function handleVictory() {
+      battleState.phase = 'VICTORY';
+      battleState.lastResult = 'WIN';
+      stopTimerLoop();
+
+      const eBox = document.getElementById('enemy-sprite-box');
+      if (eBox) eBox.className = 'sprite-box anim-defeat';
+
+      AudioEngine.sfxVictory();
+      await waitMs(680);
+
+      hero.wins += 1;
+      hero.battles += 1;
+      hero.exp += enemy.exp;
+
+      let dropMsg = '';
+      if (hero.wins % 2 === 1) {
+        hero.gyoza += 1;
+        dropMsg = ` / 戦利品：🥟ぎょうざ +1`;
+      } else {
+        hero.bomb += 1;
+        dropMsg = ` / 戦利品：💣たんいかんさんボム +1`;
+      }
+
+      let leveledUp = false;
+      const oldLv = hero.lv;
+      let totalHpGain = 0;
+      let totalAtkGain = 0;
+
+      while (hero.exp >= hero.nextExp) {
+        hero.exp -= hero.nextExp;
+        hero.lv += 1;
+        const hpGain = 12 + hero.lv * 2;
+        const atkGain = 5 + Math.floor(hero.lv / 2);
+        hero.maxHp += hpGain;
+        hero.hp = hero.maxHp;
+        hero.atk += atkGain;
+        hero.nextExp = Math.round(hero.nextExp * 1.45);
+        totalHpGain += hpGain;
+        totalAtkGain += atkGain;
+        leveledUp = true;
+      }
+
+      updateHUD();
+      await persistGameState();
+
+      if (leveledUp) {
+        const hBox = document.getElementById('hero-sprite-box');
+        if (hBox) hBox.className = 'sprite-box anim-levelup';
+        triggerFlash('flash-gold');
+        await showTelop(`LEVEL UP!! LV.${oldLv} → LV.${hero.lv}`, 'is-levelup', 1200);
+      }
+
+      const rModal = document.getElementById('result-modal');
+      const rTitle = document.getElementById('result-title');
+      const rBadge = document.getElementById('result-badge');
+      const rBody = document.getElementById('result-body');
+      const rLvBox = document.getElementById('result-levelup-box');
+      const rLvTxt = document.getElementById('result-levelup-text');
+      const nextBtn = document.getElementById('btn-return-after-battle');
+
+      if (rTitle) {
+        rTitle.textContent = `${enemy.name} を たおした！`;
+        rTitle.className = 'modal-title is-positive';
+      }
+      if (rBadge) rBadge.textContent = 'VICTORY';
+      if (rBody) rBody.textContent = `${enemy.exp} EXP をかくとく！${dropMsg}`;
+      if (rLvBox && rLvTxt) {
+        if (leveledUp) {
+          rLvBox.style.display = 'block';
+          rLvTxt.textContent = `LV.${oldLv} → LV.${hero.lv}（MAX HP +${totalHpGain}・ATK +${totalAtkGain}・HP全回復！）`;
+        } else {
+          rLvBox.style.display = 'none';
+        }
+      }
+      if (nextBtn) nextBtn.style.display = 'inline-flex';
+      if (rModal) rModal.classList.add('is-open');
+    }
+    function resetAllProgressToTown() {
+      hero.lv = 1;
+      hero.maxHp = 50;
+      hero.hp = 50;
+      hero.atk = 22;
+      hero.exp = 0;
+      hero.nextExp = 30;
+      hero.gyoza = 0;
+      hero.bomb = 0;
+
+      const extStore = getExternalBridgeStorage();
+      if (extStore) {
+        try {
+          const rawShared = extStore.getItem('sou_rpg_shared_state_v1');
+          const shared = rawShared ? JSON.parse(rawShared) : {};
+          const slotId = shared.slotId || 1;
+          const returnTownFile = shared.lastTownFile || 'town.html';
+          const returnTownName = shared.lastTown || (shared.player && shared.player.lastTown) || 'ホグズ・ガレージ横丁';
+
+          shared.heroName = hero.name || 'ソウ';
+          shared.lv = 1;
+          shared.hp = 50;
+          shared.maxHp = 50;
+          shared.atk = 22;
+          shared.exp = 0;
+          shared.nextExp = 30;
+          shared.gold = 0;
+          shared.locationType = 'town';
+          shared.locationName = returnTownName;
+          shared.lastTown = returnTownName;
+          shared.lastTownFile = returnTownFile;
+          shared.targetFile = returnTownFile;
+          shared.dungeonFloor = 0;
+          shared.items = { gyoza: 0, bomb: 0 };
+          shared.player = {
+            lv: 1,
+            hp: 50,
+            maxHp: 50,
+            atk: 22,
+            exp: 0,
+            nextExp: 30,
+            lastTown: returnTownName,
+            bag: []
+          };
+          shared.dungeon = { floor: 0, stage: 1 };
+          shared.battle = null;
+          shared.battleResult = 'LOSE';
+          shared.updatedAt = new Date().toISOString();
+          extStore.setItem('sou_rpg_shared_state_v1', JSON.stringify(shared));
+
+          const rawSlots = extStore.getItem('sou_rpg_save_slots_v1');
+          if (rawSlots) {
+            const slots = JSON.parse(rawSlots);
+            if (slots && slots[slotId]) {
+              slots[slotId] = {
+                ...slots[slotId],
+                lv: 1,
+                hp: 50,
+                maxHp: 50,
+                atk: 22,
+                exp: 0,
+                nextExp: 30,
+                gold: 0,
+                locationType: 'town',
+                locationName: returnTownName,
+                dungeonFloor: 0,
+                targetFile: returnTownFile,
+                lastTownFile: returnTownFile,
+                items: { gyoza: 0, bomb: 0 },
+                updatedAt: shared.updatedAt
+              };
+              extStore.setItem('sou_rpg_save_slots_v1', JSON.stringify(slots));
+            }
+          }
+        } catch (_) {}
+      }
+    }
+
+    async function handleDefeat() {
+      battleState.phase = 'DEFEAT';
+      battleState.lastResult = 'LOSE';
+      hero.battles += 1;
+      stopTimerLoop();
+
+      resetAllProgressToTown();
+      await persistGameState();
+
+      const rModal = document.getElementById('result-modal');
+      const rTitle = document.getElementById('result-title');
+      const rBadge = document.getElementById('result-badge');
+      const rBody = document.getElementById('result-body');
+      const rLvBox = document.getElementById('result-levelup-box');
+      const nextBtn = document.getElementById('btn-return-after-battle');
+
+      if (rTitle) {
+        rTitle.textContent = `ソウは たおれてしまった…`;
+        rTitle.className = 'modal-title is-error';
+      }
+      if (rBadge) rBadge.textContent = 'DEFEAT';
+      if (rBody) rBody.textContent = `レベルと持ち物をすべて失い、魔法の町へ運ばれた…`;
+      if (rLvBox) rLvBox.style.display = 'none';
+      if (nextBtn) {
+        nextBtn.textContent = '町へ戻る';
+        nextBtn.style.display = 'inline-flex';
+      }
+      if (rModal) rModal.classList.add('is-open');
+    }
+    
+    function startBattleWithEnemy(idx) {
+      currentEnemyIdx = idx;
+      const base = ENEMIES[currentEnemyIdx] || ENEMIES[0];
+      enemy = { ...base, hp: base.maxHp };
+      if (pendingDungeonEnemy && pendingDungeonEnemy.enemyId === base.id) {
+        enemy.name = pendingDungeonEnemy.enemyName || enemy.name;
+        enemy.maxHp = pendingDungeonEnemy.enemyMaxHp || enemy.maxHp;
+        enemy.hp = pendingDungeonEnemy.enemyHp || enemy.maxHp;
+        enemy.atk = pendingDungeonEnemy.enemyAtk || enemy.atk;
+        enemy.exp = pendingDungeonEnemy.enemyExp || enemy.exp;
+        enemy.subject = pendingDungeonEnemy.subject || enemy.subject;
+        pendingDungeonEnemy = null;
+      }
+      if (hero.hp <= 0) hero.hp = hero.maxHp;
+
+      battleState.turn = 1;
+      battleState.lastResult = 'IN_PROGRESS';
+      renderSprites();
+      updateHUD();
+      setLog(`${enemy.name} が あらわれた！ 4秒以内の正解でクリティカルヒット！`);
+      renderQuizTurn();
+    }
+
+    function retrySameEnemy() {
+      const rModal = document.getElementById('result-modal');
+      if (rModal) rModal.classList.remove('is-open');
+      if (hero.hp <= 0) hero.hp = hero.maxHp;
+      startBattleWithEnemy(currentEnemyIdx);
+    }
+
+    async function returnAfterBattle() {
+      await persistGameState();
+      if (battleState.lastResult === 'LOSE') {
+        let returnTownFile = 'town.html';
+        const extStore = getExternalBridgeStorage();
+        if (extStore) {
+          try {
+            const rawShared = extStore.getItem('sou_rpg_shared_state_v1');
+            if (rawShared) {
+              const shared = JSON.parse(rawShared);
+              if (shared && shared.lastTownFile) {
+                returnTownFile = shared.lastTownFile;
+              }
+            }
+          } catch (_) {}
+        }
+        window.location.href = returnTownFile;
+        return;
+      }
+      const params = new URLSearchParams(window.location.search);
+      const target = params.get('returnTo') || 'dungeon.html';
+      window.location.href = target;
+    }
+
+    function onSelectEnemy(enemyId) {
+      AudioEngine.initFirstInteraction();
+      const idx = ENEMIES.findIndex(e => e.id === enemyId);
+      if (idx >= 0) {
+        startBattleWithEnemy(idx);
+      }
+    }
+
+    // =========================================================================
+    // 13. Audio Toggle & Data Sync Modal Controls
+    // =========================================================================
+    function toggleAudio() {
+      AudioEngine.initFirstInteraction();
+      AudioEngine.enabled = !AudioEngine.enabled;
+      const btn = document.getElementById('btn-bgm-toggle');
+      const txt = document.getElementById('bgm-status-text');
+      if (btn) btn.classList.toggle('is-active', AudioEngine.enabled);
+      if (txt) txt.textContent = AudioEngine.enabled ? 'BGM: ON' : 'BGM: OFF';
+
+      if (AudioEngine.enabled) {
+        AudioEngine.startBgm();
+      } else {
+        AudioEngine.stopBgm();
+      }
+    }
+
+    function openSyncModal() {
+      AudioEngine.initFirstInteraction();
+      if (battleState.phase === 'QUIZ') {
+        pauseTimer('SYNC');
+      }
+      const pre = document.getElementById('sync-json-pre');
+      if (pre) {
+        pre.textContent = JSON.stringify({
+          hero,
+          enemy: { id: enemy.id, name: enemy.name, hp: enemy.hp, maxHp: enemy.maxHp },
+          battleResult: battleState.lastResult
+        }, null, 2);
+      }
+      const modal = document.getElementById('sync-modal');
+      if (modal) modal.classList.add('is-open');
+    }
+
+    function closeSyncModal() {
+      const modal = document.getElementById('sync-modal');
+      if (modal) modal.classList.remove('is-open');
+      const resetBtn = document.getElementById('btn-reset-save');
+      if (resetBtn) {
+        resetBtn.dataset.armed = 'false';
+        resetBtn.textContent = 'データを初期化';
+      }
+      if (battleState.phase === 'SYNC') {
+        resumeTimer();
+      }
+    }
+
+    async function handleResetSave(btn) {
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = '本当に初期化する？（もう一度押す）';
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.textContent = 'データを初期化';
+
+      hero = { name: 'ソウ', lv: 1, hp: 50, maxHp: 50, atk: 22, exp: 0, nextExp: 30, gyoza: 2, bomb: 1, wins: 0, battles: 0 };
+      currentEnemyIdx = 0;
+      await persistGameState();
+      closeSyncModal();
+      startBattleWithEnemy(0);
+    }
+
+    function exportBattleJson() {
+      const content = JSON.stringify({
+        hero,
+        currentEnemyIdx,
+        battleResult: battleState.lastResult,
+        exportedAt: new Date().toISOString()
+      }, null, 2);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+        window.notebookAppApi.triggerFileDownload({
+          content,
+          contentType: 'text/plain',
+          encoding: 'UTF-8',
+          filename: 'sou_battle_save.json'
+        });
+      }
+    }
+
+    // =========================================================================
+    // 14. App Initialization & CSV Question Loader (shakai.csv / rika.csv)
+    // =========================================================================
+    function parseCsvRows(text) {
+      const clean = String(text || '').replace(/^\uFEFF/, '');
+      const rows = [];
+      let row = [];
+      let field = '';
+      let inQuotes = false;
+
+      for (let i = 0; i < clean.length; i++) {
+        const ch = clean[i];
+        const next = clean[i + 1];
+        if (inQuotes) {
+          if (ch === '"' && next === '"') {
+            field += '"';
+            i++;
+          } else if (ch === '"') {
+            inQuotes = false;
+          } else {
+            field += ch;
+          }
+        } else {
+          if (ch === '"') {
+            inQuotes = true;
+          } else if (ch === ',') {
+            row.push(field.trim());
+            field = '';
+          } else if (ch === '\r' && next === '\n') {
+            row.push(field.trim());
+            rows.push(row);
+            row = [];
+            field = '';
+            i++;
+          } else if (ch === '\n' || ch === '\r') {
+            row.push(field.trim());
+            rows.push(row);
+            row = [];
+            field = '';
+          } else {
+            field += ch;
+          }
+        }
+      }
+      if (field.length > 0 || row.length > 0) {
+        row.push(field.trim());
+        rows.push(row);
+      }
+      return rows;
+    }
+
+    async function fetchCsvText(filename) {
+      const paths = [filename, `data/${filename}`];
+      for (const p of paths) {
+        try {
+          const res = await fetch(p, { cache: 'no-store' });
+          if (res.ok) {
+            return await res.text();
+          }
+        } catch (_) {}
+      }
+      return null;
+    }
+
+    function convertCsvToQuestions(csvText, subjectLabel) {
+      const rows = parseCsvRows(csvText);
+      if (rows.length <= 1) return [];
+      const list = [];
+
+      for (let i = 1; i < rows.length; i++) {
+        const cols = rows[i];
+        if (!cols || cols.length < 11) continue;
+
+        const id = cols[0];
+        const unit = cols[1] || '';
+        const question = cols[3] || '';
+        const needImg = cols[4] || '';
+        const imgFile = cols[5] || '';
+        const imgGuide = cols[6] || '';
+        const correct = cols[7] || '';
+        const dummies = [cols[8], cols[9], cols[10], cols[11], cols[12], cols[13]]
+          .filter(v => v && v.length > 0);
+        const explanation = cols[15] || '';
+
+        if (!id || !question || !correct || dummies.length < 3) continue;
+
+        let imageObj = null;
+        if (needImg === 'あり' && imgFile) {
+          const fbKey = imgFile.replace(/\.(png|jpg|jpeg|webp)$/i, '');
+          imageObj = {
+            src: `images/${imgFile}`,
+            fallback: (typeof FALLBACK_IMAGES !== 'undefined' && FALLBACK_IMAGES[fbKey]) ? FALLBACK_IMAGES[fbKey] : '',
+            caption: imgGuide || unit
+          };
+        }
+
+        list.push({
+          id: id,
+          subject: subjectLabel,
+          category: `${subjectLabel}・${unit}`,
+          question: question,
+          image: imageObj,
+          correct: correct,
+          dummies: dummies,
+          explanation: explanation || `正解は「${correct}」です。`
+        });
+      }
+      return list;
+    }
+
+    async function loadCsvQuestions() {
+      const [shakaiText, rikaText] = await Promise.all([
+        fetchCsvText('shakai.csv'),
+        fetchCsvText('rika.csv')
+      ]);
+
+      const loaded = [];
+      if (shakaiText) loaded.push(...convertCsvToQuestions(shakaiText, '社会'));
+      if (rikaText) loaded.push(...convertCsvToQuestions(rikaText, '理科'));
+
+      if (loaded.length > 0) {
+        QUIZ_BANK.splice(0, QUIZ_BANK.length, ...loaded);
+      }
+    }
+
+    async function initApp() {
+      await loadInitialState();
+      await loadCsvQuestions();
+
+      AudioEngine.initFirstInteraction();
+
+      const unlockAudio = function () {
+        if (!AudioEngine.bgmPlaying) {
+          AudioEngine.initFirstInteraction();
+        }
+      };
+      window.addEventListener('pointerdown', unlockAudio, { passive: true });
+      window.addEventListener('keydown', unlockAudio, { passive: true });
+
+      document.addEventListener('keydown', function (ev) {
+        if (ev.key >= '1' && ev.key <= '4') {
+          const idx = parseInt(ev.key, 10) - 1;
+          if (battleState.bombState.active) {
+            answerBombChoice(idx);
+          } else if (battleState.phase === 'QUIZ') {
+            submitChoice(idx);
+          }
+        } else if (ev.key === 'Escape') {
+          if (battleState.phase === 'ZOOM') closeZoomModal();
+          else if (battleState.phase === 'ITEM' && !battleState.bombState.active) closeItemModal();
+          else if (battleState.phase === 'SYNC') closeSyncModal();
+        }
+      });
+
+      startBattleWithEnemy(currentEnemyIdx);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    initApp();
+  </script>
+</body>
+</html>

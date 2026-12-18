@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <!-- 0秒後に title.html へ自動転送（リダイレクト） -->
+  <meta http-equiv="refresh" content="0; url=title.html">
+  <title>移動中...</title>
+  <script>
+    // JavaScriptでも確実にジャンプさせる（ブラウザの履歴を汚さないreplaceを使用）
+    window.location.replace("title.html");
+  </script>
+</head>
+<body>
+  <p>ページを移動しています。自動的に切り替わらない場合は、<a href="title.html">こちら</a>をクリックしてください。</p>
+</body>
+</html>

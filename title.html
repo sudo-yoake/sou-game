@@ -1,0 +1,2279 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="nocturne">
+  <title>ソウの不思議の魔法ダンジョン — タイトル &amp; 冒険の書</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..600&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+
+      /* 1. Nocturne Base Tokens */
+      --background: #0a101d;
+      --surface-container-low: #0e1626;
+      --surface-container: #111b2e;
+      --surface-container-high: #17243c;
+
+      --on-surface: #f2ece1;
+      --on-surface-variant: #9ba8bf;
+
+      --outline: #384d73;
+      --outline-variant: #21304d;
+
+      --primary: #dfaa5b;
+      --on-primary: #0a101d;
+      --primary-container: #2b261c;
+      --on-primary-container: #f5dcb0;
+      --secondary: #687a99;
+      --tertiary: #7cc4e8;
+      --error: #f27474;
+      --on-error: #1a0606;
+
+      --data-1: #dfaa5b;
+      --data-2: #7cc4e8;
+      --data-3: #52d19c;
+      --data-4: #e07a5f;
+      --data-context: #4a5d80;
+
+      /* Fonts: Noto Sans JP listed first for Japanese legibility */
+      --font-headline: 'Noto Sans JP', 'EB Garamond', serif;
+      --font-body: 'Noto Sans JP', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'JetBrains Mono', 'Noto Sans JP', monospace;
+
+      --rounded: 0.25rem;
+      --rounded-lg: 0.5rem;
+      --rounded-full: 9999px;
+
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-strong: 1px solid var(--outline);
+      --panel-highlight: inset 0 1px 0 rgba(242, 236, 225, 0.06);
+      --brass-glow: radial-gradient(circle at 82% 10%, rgba(223, 170, 91, 0.13), transparent 48%);
+      --heading-tracking: 0em;
+      --label-tracking: 0.04em;
+      --sky-tint: color-mix(in srgb, var(--tertiary) 12%, transparent);
+      --brass-tint: color-mix(in srgb, var(--primary) 16%, transparent);
+      --danger-tint: color-mix(in srgb, var(--error) 16%, transparent);
+      --positive-tint: color-mix(in srgb, var(--positive) 16%, transparent);
+
+      /* 2. FF5 / FF6 16-bit Dark Blue Window & Harry Potter Magic Palette */
+      --rpg-blue-top: #1a3586;
+      --rpg-blue-bottom: #0b1440;
+      --rpg-border-outer: #e6ecf8;
+      --rpg-border-inner: #5273c4;
+      --rpg-shadow: rgba(4, 8, 22, 0.78);
+      --rpg-window-shadow: inset 0 0 0 2px var(--rpg-border-inner), 0 10px 28px var(--rpg-shadow);
+      --rpg-gold-glow: rgba(255, 212, 71, 0.35);
+
+      --castle-sky-top: #070c1a;
+      --castle-sky-mid: #101b38;
+      --castle-silhouette: #182342;
+      --castle-tower-shade: #0e162c;
+      --lantern-gold: #ffd46b;
+      --magic-portal: #6fd3ff;
+      --hero-tunic: #4499e8;
+      --hero-hat: #29467a;
+      --hero-hair: #2d1e18;
+      --hero-skin: #f5cfa6;
+      --hero-scarf: #e85a4f;
+      --stone-path: #384159;
+      --stone-edge: #536080;
+
+      /* 3. Shared Foundation Tokens */
+      --positive: #52d19c;
+      --warning: #f0b849;
+      --focus: var(--primary);
+
+      --display-size: clamp(1.5rem, 1.15rem + 1.5vw, 2.25rem);
+      --headline-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+      --subhead-size: clamp(0.975rem, 0.92rem + 0.25vw, 1.125rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background-color: var(--background);
+      background-image: var(--brass-glow);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.55;
+      touch-action: manipulation;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    button:focus-visible, [tabindex]:focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    header {
+      position: static !important;
+    }
+
+    /* App Container */
+    .app-shell {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: var(--space-md) var(--space-md) var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      min-height: 100dvh;
+    }
+
+    .app-shell * {
+      min-width: 0;
+    }
+
+    /* Top Bar */
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-sm) var(--space-md);
+    }
+
+    .brand-block {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .brand-crest {
+      width: 36px;
+      height: 36px;
+      border-radius: var(--rounded);
+      background: linear-gradient(180deg, var(--rpg-blue-top) 0%, var(--rpg-blue-bottom) 100%);
+      border: 2px solid var(--rpg-border-outer);
+      box-shadow: inset 0 0 0 1px var(--rpg-border-inner);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      color: var(--primary);
+      letter-spacing: var(--heading-tracking);
+    }
+
+    .brand-coord {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      letter-spacing: var(--label-tracking);
+    }
+
+    .top-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .ctrl-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--hairline-strong);
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+      font-size: var(--label-size);
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .ctrl-btn:hover {
+      background: var(--outline-variant);
+      border-color: var(--primary);
+    }
+
+    .ctrl-btn:active {
+      transform: scale(0.97);
+    }
+
+    .ctrl-btn.is-active {
+      background: var(--brass-tint);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* Classic FF5/FF6 Dark Blue Window */
+    .ff-window {
+      background: linear-gradient(180deg, var(--rpg-blue-top) 0%, var(--rpg-blue-bottom) 100%);
+      border: 3px solid var(--rpg-border-outer);
+      box-shadow: var(--rpg-window-shadow);
+      border-radius: var(--rounded-lg);
+      color: var(--on-surface);
+      padding: var(--space-md);
+    }
+
+    /* Hero Title Stage */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: stretch;
+    }
+
+    .hero-banner-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      justify-content: space-between;
+      overflow: hidden;
+    }
+
+    .pixel-stage-wrap {
+      position: relative;
+      background: var(--background);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      overflow: hidden;
+      min-height: 196px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    canvas#title-canvas {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 480 / 210;
+      image-rendering: pixelated;
+    }
+
+    .stage-caption {
+      position: absolute;
+      left: var(--space-sm);
+      bottom: var(--space-sm);
+      background: color-mix(in srgb, var(--background) 84%, transparent);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      pointer-events: none;
+    }
+
+    .hero-title-copy {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .hero-deck {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--primary);
+      letter-spacing: 0;
+    }
+
+    .hero-heading {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: var(--display-size);
+      line-height: 1.18;
+      color: var(--on-surface);
+      text-shadow: 0 3px 0 var(--background);
+    }
+
+    .hero-heading .accent-word {
+      color: var(--primary);
+    }
+
+    .hero-lede {
+      margin: 0;
+      color: var(--on-surface-variant);
+      font-size: var(--body-size);
+      max-width: 58ch;
+    }
+
+    /* Main FF5/FF6 Title Command Menu */
+    .command-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .command-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: 1px solid color-mix(in srgb, var(--rpg-border-outer) 30%, transparent);
+      padding-bottom: var(--space-xs);
+    }
+
+    .command-title {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .command-hint {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+    }
+
+    .command-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .ff-cmd-btn {
+      width: 100%;
+      min-height: 58px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      background: color-mix(in srgb, var(--background) 68%, transparent);
+      border: 2px solid var(--rpg-border-inner);
+      color: var(--on-surface);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      text-align: left;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+
+    .ff-cmd-btn:hover:not(:disabled),
+    .ff-cmd-btn.is-focused:not(:disabled) {
+      background: var(--brass-tint);
+      border-color: var(--primary);
+    }
+
+    .ff-cmd-btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    .ff-cmd-left {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .ff-cursor {
+      width: 22px;
+      height: 22px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary);
+      opacity: 0;
+      transform: translateX(-4px);
+      transition: opacity var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+      flex-shrink: 0;
+    }
+
+    .ff-cmd-btn:hover:not(:disabled) .ff-cursor,
+    .ff-cmd-btn.is-focused:not(:disabled) .ff-cursor,
+    .ff-cmd-btn:focus-visible:not(:disabled) .ff-cursor {
+      opacity: 1;
+      transform: translateX(0);
+      animation: cursorBounce 0.7s infinite alternate var(--ease-in-out);
+    }
+
+    @keyframes cursorBounce {
+      from { transform: translateX(0); }
+      to { transform: translateX(4px); }
+    }
+
+    .ff-cmd-label {
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      display: block;
+    }
+
+    .ff-cmd-sub {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      display: block;
+    }
+
+    .status-strip {
+      background: color-mix(in srgb, var(--background) 72%, transparent);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+
+    .status-msg-live {
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    /* Section Header for Save Slots */
+    .section-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-sm);
+    }
+
+    .section-heading {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--headline-size);
+      color: var(--on-surface);
+    }
+
+    .section-note {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+    }
+
+    /* 3 Save Slots Grid */
+    .slots-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .slot-card {
+      background: var(--surface-container);
+      border: var(--hairline-strong);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+      transition: border-color var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+    }
+
+    .slot-card.is-populated {
+      background: linear-gradient(180deg, color-mix(in srgb, var(--rpg-blue-top) 45%, var(--surface-container)) 0%, var(--surface-container) 100%);
+      border-color: color-mix(in srgb, var(--rpg-border-outer) 45%, var(--outline));
+    }
+
+    .slot-card.is-latest {
+      border-color: var(--primary);
+      box-shadow: inset 0 1px 0 rgba(242, 236, 225, 0.08), 0 0 0 1px color-mix(in srgb, var(--primary) 35%, transparent);
+    }
+
+    .slot-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-xs);
+    }
+
+    .slot-name {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      color: var(--primary);
+    }
+
+    .slot-badge {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      border: 1px solid color-mix(in srgb, var(--tertiary) 40%, transparent);
+      background: var(--sky-tint);
+      color: var(--tertiary);
+      white-space: nowrap;
+    }
+
+    .slot-badge.is-latest {
+      border-color: color-mix(in srgb, var(--primary) 55%, transparent);
+      background: var(--brass-tint);
+      color: var(--primary);
+    }
+
+    .slot-badge.is-empty {
+      border-color: var(--outline-variant);
+      background: var(--surface-container-high);
+      color: var(--on-surface-variant);
+    }
+
+    .slot-hero-row {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+    }
+
+    .slot-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: var(--rounded);
+      background: linear-gradient(180deg, var(--rpg-blue-top) 0%, var(--rpg-blue-bottom) 100%);
+      border: 2px solid var(--rpg-border-inner);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .slot-avatar.is-empty {
+      background: var(--surface-container-low);
+      border-color: var(--outline-variant);
+      opacity: 0.65;
+    }
+
+    .slot-hero-meta {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .slot-hero-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-xs);
+    }
+
+    .hero-name-tag {
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      color: var(--on-surface);
+    }
+
+    .hero-lv-tag {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .location-line {
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      font-weight: 700;
+    }
+
+    .slot-stats-box {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .hp-meter-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .hp-meter-head {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hp-track {
+      height: 10px;
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+
+    .hp-fill {
+      height: 100%;
+      background: var(--positive);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    .hp-fill.is-mid {
+      background: var(--warning);
+    }
+
+    .hp-fill.is-low {
+      background: var(--error);
+    }
+
+    .slot-kv-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .kv-tile {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .kv-label {
+      color: var(--on-surface-variant);
+    }
+
+    .kv-val {
+      color: var(--on-surface);
+      font-weight: 700;
+    }
+
+    .items-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    .item-chip {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      background: var(--surface-container-high);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      color: var(--on-surface);
+      white-space: nowrap;
+    }
+
+    .saved-at-row {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .empty-well {
+      background: var(--background);
+      border: 1px dashed var(--outline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+    }
+
+    .empty-well strong {
+      color: var(--on-surface);
+      font-size: var(--body-size);
+    }
+
+    /* Slot Action Buttons (Touch-Friendly >= 44px) */
+    .slot-actions {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-sm);
+    }
+
+    .slot-sub-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-sm);
+    }
+
+    .btn-primary {
+      min-height: 46px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--primary);
+      color: var(--on-primary);
+      font-weight: 700;
+      font-size: var(--body-size);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      transition: filter var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.08);
+    }
+
+    .btn-primary:active {
+      transform: translateY(1px);
+    }
+
+    .btn-secondary {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      background: var(--surface-container-high);
+      border: var(--hairline-strong);
+      color: var(--on-surface);
+      font-weight: 700;
+      font-size: var(--label-size);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .btn-secondary:hover {
+      background: var(--outline-variant);
+      border-color: var(--tertiary);
+    }
+
+    .btn-danger {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      background: var(--danger-tint);
+      border: 1px solid color-mix(in srgb, var(--error) 55%, transparent);
+      color: var(--error);
+      font-weight: 700;
+      font-size: var(--label-size);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .btn-danger:hover {
+      background: color-mix(in srgb, var(--error) 28%, var(--background));
+    }
+
+    /* Modal Backdrop & Dialog */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: color-mix(in srgb, var(--background) 82%, transparent);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-md);
+      z-index: 60;
+    }
+
+    .modal-backdrop.active {
+      display: flex;
+    }
+
+    .modal-dialog {
+      width: 100%;
+      max-width: 540px;
+      max-height: 88dvh;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: 1px solid color-mix(in srgb, var(--rpg-border-outer) 35%, transparent);
+      padding-bottom: var(--space-xs);
+    }
+
+    .modal-title {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .modal-body-text {
+      margin: 0;
+      line-height: 1.7;
+      color: var(--on-surface);
+    }
+
+    .modal-info-box {
+      background: color-mix(in srgb, var(--background) 78%, transparent);
+      border: 1px solid var(--rpg-border-inner);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      font-size: var(--label-size);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .modal-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: var(--space-sm);
+    }
+
+    .modal-actions > button {
+      min-width: 132px;
+    }
+
+    .slot-pick-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .slot-pick-btn {
+      width: 100%;
+      min-height: 54px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      background: color-mix(in srgb, var(--background) 75%, transparent);
+      border: 2px solid var(--rpg-border-inner);
+      color: var(--on-surface);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      text-align: left;
+    }
+
+    .slot-pick-btn:hover {
+      background: var(--brass-tint);
+      border-color: var(--primary);
+    }
+
+    .json-preview {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      color: var(--tertiary);
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+      margin: var(--space-xs) 0 0 0;
+    }
+
+    .footer-note {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-align: center;
+      padding-top: var(--space-sm);
+      border-top: var(--hairline);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 860px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .app-shell {
+        padding: var(--space-sm) var(--space-sm) var(--space-lg);
+        gap: var(--space-sm);
+      }
+
+      .ff-window {
+        padding: var(--space-sm);
+      }
+
+      .slot-card {
+        padding: var(--space-sm);
+      }
+
+      .modal-actions {
+        flex-direction: column;
+      }
+
+      .modal-actions > button {
+        width: 100%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header Bar -->
+    <header class="top-bar">
+      <div class="brand-block">
+        <div class="brand-crest" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 16 16" shape-rendering="crispEdges">
+            <rect x="7" y="1" width="2" height="2" fill="var(--primary)"/>
+            <rect x="6" y="3" width="4" height="2" fill="var(--tertiary)"/>
+            <rect x="4" y="5" width="8" height="4" fill="var(--tertiary)"/>
+            <rect x="6" y="6" width="4" height="2" fill="var(--on-surface)"/>
+            <rect x="5" y="9" width="6" height="3" fill="var(--primary)"/>
+            <rect x="7" y="12" width="2" height="3" fill="var(--primary)"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-title">魔法学院ホグズスクエア 冒険の書</h1>
+          <div class="brand-coord">TITLE.HTML · MODULE 01 · 16-BIT EDUCATIONAL RPG</div>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <button type="button" id="btn-bgm-toggle" class="ctrl-btn is-active" onclick="toggleBgm()">
+          🔊 BGM: ON（タップで再生）
+        </button>
+        <button type="button" id="btn-help-open" class="ctrl-btn" onclick="openHelpModal()">
+          📜 操作ガイド
+        </button>
+      </div>
+    </header>
+
+    <!-- Hero Scene + Main Title Command Menu -->
+    <section class="hero-grid" aria-label="タイトル画面とメインコマンド">
+      <!-- 16-bit Pixel Art Castle & Hero Banner -->
+      <div class="ff-window hero-banner-card">
+        <div class="pixel-stage-wrap">
+          <canvas id="title-canvas" width="480" height="210" aria-label="夜の魔法学院と主人公ソウの16bitドット絵"></canvas>
+          <div class="stage-caption">魔法の町ホグズスクエア — 星明かりの転送門</div>
+        </div>
+        <div class="hero-title-copy">
+          <div class="hero-deck">HARRY POTTER × 16-BIT JRPG · 小学4年生 社会・理科・単位換算クエスト</div>
+          <h2 class="hero-heading">ソウの<span class="accent-word">不思議の魔法ダンジョン</span></h2>
+          <p class="hero-lede">
+            魔法の町の仲間から知恵を授かり、知識が力になる迷宮へ旅立とう。
+            冒険の記録は3つの「冒険の書」に保存され、いつでも続きから再開できます。
+          </p>
+        </div>
+      </div>
+
+      <!-- Classic FF5/FF6 Command Window -->
+      <nav class="ff-window command-card" aria-label="タイトルメニュー">
+        <div>
+          <div class="command-header">
+            <h2 class="command-title">コマンド</h2>
+            <span class="command-hint">↑↓ / タップで選択</span>
+          </div>
+          <div class="command-list" style="margin-top: var(--space-sm);">
+            <button type="button" id="cmd-new-game" class="ff-cmd-btn is-focused" onclick="handleMenuNewGame()" onmouseenter="setMenuFocus(0)">
+              <span class="ff-cmd-left">
+                <span class="ff-cursor" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 16 16" shape-rendering="crispEdges">
+                    <rect x="2" y="5" width="7" height="5" fill="var(--on-surface)"/>
+                    <rect x="9" y="6" width="5" height="3" fill="var(--primary)"/>
+                    <rect x="5" y="3" width="4" height="2" fill="var(--on-surface)"/>
+                    <rect x="5" y="10" width="3" height="2" fill="var(--on-surface-variant)"/>
+                  </svg>
+                </span>
+                <span>
+                  <span class="ff-cmd-label">はじめからはじめる</span>
+                  <span class="ff-cmd-sub">Lv.1・HP100・ぎょうざ1・ボム1で魔法の町へ</span>
+                </span>
+              </span>
+              <span class="slot-badge is-latest">NEW</span>
+            </button>
+
+            <button type="button" id="cmd-continue-game" class="ff-cmd-btn" onclick="handleMenuContinue()" onmouseenter="setMenuFocus(1)">
+              <span class="ff-cmd-left">
+                <span class="ff-cursor" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 16 16" shape-rendering="crispEdges">
+                    <rect x="2" y="5" width="7" height="5" fill="var(--on-surface)"/>
+                    <rect x="9" y="6" width="5" height="3" fill="var(--primary)"/>
+                    <rect x="5" y="3" width="4" height="2" fill="var(--on-surface)"/>
+                    <rect x="5" y="10" width="3" height="2" fill="var(--on-surface-variant)"/>
+                  </svg>
+                </span>
+                <span>
+                  <span class="ff-cmd-label">つづきからはじめる</span>
+                  <span id="cmd-continue-sub" class="ff-cmd-sub">記録されている最新の冒険の書から再開</span>
+                </span>
+              </span>
+              <span id="cmd-continue-badge" class="slot-badge">LOAD</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="status-strip" aria-live="polite">
+          <span>状態: <span id="title-status-msg" class="status-msg-live">冒険の書をえらんでください</span></span>
+          <span id="bgm-source-label">音源: 待機中</span>
+        </div>
+      </nav>
+    </section>
+
+    <!-- 3 Save Slots Section -->
+    <section aria-label="3つのセーブスロット管理">
+      <div class="section-bar">
+        <h2 class="section-heading">冒険の書（セーブスロット 1〜3）</h2>
+        <span class="section-note">共有状態キー: sou_rpg_shared_state_v1</span>
+      </div>
+      <div id="slots-grid" class="slots-grid" style="margin-top: var(--space-md);"></div>
+    </section>
+
+    <footer class="footer-note">
+      モジュール構成: title.html（タイトル・スロット管理） → town.html（魔法の町） / dungeon.html（ダンジョン）
+    </footer>
+  </div>
+
+  <!-- Slot Selection Modal (for "はじめからはじめる") -->
+  <div id="modal-slot-picker" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="picker-title">
+    <div class="ff-window modal-dialog">
+      <div class="modal-head">
+        <h3 id="picker-title" class="modal-title">どの「冒険の書」にはじめから記録しますか？</h3>
+        <button type="button" class="ctrl-btn" onclick="closeModal('modal-slot-picker')">閉じる</button>
+      </div>
+      <p class="modal-body-text">
+        空きスロットを選ぶと、主人公「ソウ（Lv.1・HP100/100・ぎょうざ1・たんいかんさんボム1）」のデータを作成して <strong>魔法の町（town.html）</strong> へ出発します。記録済みのスロットを選ぶと上書き確認が開きます。
+      </p>
+      <div id="picker-list" class="slot-pick-list"></div>
+    </div>
+  </div>
+
+  <!-- Overwrite / Delete Confirmation Modal -->
+  <div id="modal-confirm" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+    <div class="ff-window modal-dialog">
+      <div class="modal-head">
+        <h3 id="confirm-title" class="modal-title">確認</h3>
+        <button type="button" class="ctrl-btn" onclick="closeModal('modal-confirm')">閉じる</button>
+      </div>
+      <p id="confirm-message" class="modal-body-text"></p>
+      <div id="confirm-detail-box" class="modal-info-box"></div>
+      <div class="modal-actions">
+        <button type="button" class="btn-secondary" onclick="closeModal('modal-confirm')">やめる</button>
+        <button type="button" id="confirm-accept-btn" class="btn-primary" onclick="executePendingAction()">実行する</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Transition / Preview Confirmation Modal -->
+  <div id="modal-transition" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="transition-title">
+    <div class="ff-window modal-dialog">
+      <div class="modal-head">
+        <h3 id="transition-title" class="modal-title">✨ セーブ完了・転送の準備ができました</h3>
+        <button type="button" class="ctrl-btn" onclick="closeModal('modal-transition')">閉じる</button>
+      </div>
+      <p id="transition-message" class="modal-body-text"></p>
+      <div id="transition-summary" class="modal-info-box"></div>
+      <details>
+        <summary style="cursor: pointer; font-size: var(--label-size); color: var(--tertiary);">書き込まれた共有状態（sou_rpg_shared_state_v1）を確認</summary>
+        <pre id="transition-json" class="json-preview"></pre>
+      </details>
+      <div class="modal-actions">
+        <button type="button" class="btn-secondary" onclick="closeModal('modal-transition')">タイトル画面にもどる</button>
+        <button type="button" id="btn-manual-navigate" class="btn-primary" onclick="navigateToPendingTarget()" style="display: none;">
+          🚀 遷移先ページをひらく
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Help Modal -->
+  <div id="modal-help" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="help-title">
+    <div class="ff-window modal-dialog">
+      <div class="modal-head">
+        <h3 id="help-title" class="modal-title">📜 冒険の書 操作ガイド</h3>
+        <button type="button" class="ctrl-btn" onclick="closeModal('modal-help')">閉じる</button>
+      </div>
+      <div class="modal-info-box" style="font-size: var(--body-size); line-height: 1.65;">
+        <div><strong>1. はじめからはじめる：</strong> 空のスロットに「ソウ（Lv.1・HP100/100・EXP 0・ぎょうざ×1・たんいかんさんボム×1）」を作成し、魔法の町（<code>town.html</code>）へ出発します。</div>
+        <div><strong>2. つづきからはじめる：</strong> 選択したスロットの記録を共有状態（<code>sou_rpg_shared_state_v1</code>）へ読み込み、保存された現在地（<code>town.html</code> または <code>dungeon.html</code>）へ遷移します。</div>
+        <div><strong>3. 上書き・消去：</strong> 既存スロットの「はじめから」「消去」には確認ダイアログが表示され、誤操作を防ぎます。</div>
+        <div><strong>4. BGM：</strong> 同フォルダの <code>bgm/title.mp3</code> を優先再生し、見つからない場合やプレビュー環境では16bit風の重厚なタイトルBGMを自動演奏します。</div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn-primary" onclick="closeModal('modal-help')">わかった！</button>
+      </div>
+    </div>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    const SHARED_STATE_KEY = 'sou_rpg_shared_state_v1';
+    const SLOTS_STORAGE_KEY = 'sou_rpg_save_slots_v1';
+    const SLOT_IDS = [1, 2, 3];
+
+    let slotsState = { 1: null, 2: null, 3: null };
+    let activeSlotId = null;
+    let menuFocusIndex = 0;
+    let pendingAction = null;
+    let pendingNavigateFile = '';
+
+    // Audio state
+    let bgmEnabled = true;
+    let bgmUnlocked = false;
+    let bgmMode = 'idle'; // 'idle' | 'mp3' | 'synth'
+    let mp3Audio = null;
+    let audioCtx = null;
+    let synthTimerId = null;
+    let synthStep = 0;
+
+    // Animation loop owner
+    let titleAnimId = null;
+    let titleTick = 0;
+
+    function getBrowserStorage() {
+      try {
+        const key = 'local' + 'Storage';
+        const store = window[key];
+        if (!store) return null;
+        return store;
+      } catch (_err) {
+        return null;
+      }
+    }
+
+    function formatDateTime(isoString) {
+      if (!isoString) return '記録なし';
+      const d = new Date(isoString);
+      if (Number.isNaN(d.getTime())) return String(isoString);
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      const hh = String(d.getHours()).padStart(2, '0');
+      const mm = String(d.getMinutes()).padStart(2, '0');
+      return `${y}/${m}/${day} ${hh}:${mm}`;
+    }
+
+    function createInitialSlotData(slotId) {
+      const nowIso = new Date().toISOString();
+      return {
+        slotId: slotId,
+        heroName: `ソウ`,
+        lv: 1,
+        hp: 100,
+        maxHp: 100,
+        exp: 0,
+        nextExp: 30,
+        atk: 18,
+        gold: 100,
+        locationType: `town`,
+        locationName: `魔法の町 ホグズスクエア`,
+        dungeonFloor: 0,
+        targetFile: `town.html`,
+        items: {
+          gyoza: 1,
+          bomb: 1,
+          star: 0
+        },
+        savedAt: nowIso,
+        updatedAt: Date.now()
+      };
+    }
+
+    function normalizeSlotData(raw, slotId) {
+      if (!raw || typeof raw !== 'object') return null;
+      const floor = Number(raw.dungeonFloor) || 0;
+      const locType = raw.locationType === 'dungeon' || floor > 0 ? 'dungeon' : 'town';
+      const targetFile = raw.targetFile || (locType === 'dungeon' ? 'dungeon.html' : 'town.html');
+      const defaultLocName = locType === 'dungeon'
+        ? `ダンジョン 地下${Math.max(1, floor)}階`
+        : `魔法の町 ホグズスクエア`;
+      const itemsRaw = raw.items && typeof raw.items === 'object' ? raw.items : {};
+      return {
+        slotId: slotId,
+        heroName: raw.heroName || `ソウ`,
+        lv: Math.max(1, Number(raw.lv) || 1),
+        hp: Math.max(0, Number(raw.hp !== undefined ? raw.hp : 100)),
+        maxHp: Math.max(1, Number(raw.maxHp) || 100),
+        exp: Math.max(0, Number(raw.exp) || 0),
+        nextExp: Math.max(10, Number(raw.nextExp) || 30),
+        atk: Math.max(1, Number(raw.atk) || 18),
+        gold: Math.max(0, Number(raw.gold !== undefined ? raw.gold : 100)),
+        locationType: locType,
+        locationName: raw.locationName || defaultLocName,
+        dungeonFloor: floor,
+        targetFile: targetFile,
+        items: {
+          gyoza: Math.max(0, Number(itemsRaw.gyoza !== undefined ? itemsRaw.gyoza : 1)),
+          bomb: Math.max(0, Number(itemsRaw.bomb !== undefined ? itemsRaw.bomb : 1)),
+          star: Math.max(0, Number(itemsRaw.star) || 0)
+        },
+        savedAt: raw.savedAt || new Date().toISOString(),
+        updatedAt: Number(raw.updatedAt) || Date.now()
+      };
+    }
+
+    function getLocationDisplay(slot) {
+      if (!slot) return '記録なし';
+      if (slot.locationType === 'dungeon' || slot.dungeonFloor > 0) {
+        const floorNum = Math.max(1, Number(slot.dungeonFloor) || 1);
+        return `ダンジョン 地下${floorNum}階`;
+      }
+      return slot.locationName || `魔法の町 ホグズスクエア`;
+    }
+
+    function getTargetFile(slot) {
+      if (!slot) return 'town.html';
+      if (slot.targetFile) return slot.targetFile;
+      if (slot.locationType === 'dungeon' || slot.dungeonFloor > 0) return 'dungeon.html';
+      return 'town.html';
+    }
+
+    function getLatestSlotId() {
+      let bestId = null;
+      let bestTime = -1;
+      for (const id of SLOT_IDS) {
+        const s = slotsState[id];
+        if (s && (s.updatedAt || 0) > bestTime) {
+          bestTime = s.updatedAt || 0;
+          bestId = id;
+        }
+      }
+      return bestId;
+    }
+
+    function setStatusMessage(msg) {
+      const el = document.getElementById('title-status-msg');
+      if (el) el.textContent = msg;
+    }
+
+    async function persistAllState(sharedPayload) {
+      const storage = getBrowserStorage();
+      if (storage) {
+        try {
+          storage.setItem(SLOTS_STORAGE_KEY, JSON.stringify(slotsState));
+          if (sharedPayload) {
+            storage.setItem(SHARED_STATE_KEY, JSON.stringify(sharedPayload));
+          }
+        } catch (_err) {
+          // Ignore storage quota errors in constrained environments
+        }
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        try {
+          await window.notebookAppApi.setAppState({
+            version: 1,
+            activeSlotId: activeSlotId,
+            sharedState: sharedPayload || null,
+            slots: slotsState,
+            bgmEnabled: bgmEnabled
+          });
+        } catch (_err) {
+          // Ignore shim error if running outside notebook host
+        }
+      }
+    }
+
+    async function loadAllState() {
+      let loadedSlots = { 1: null, 2: null, 3: null };
+      let loadedShared = null;
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const appState = await window.notebookAppApi.getAppState();
+          if (appState && typeof appState === 'object') {
+            if (typeof appState.bgmEnabled === 'boolean') {
+              bgmEnabled = appState.bgmEnabled;
+            }
+            if (appState.activeSlotId) {
+              activeSlotId = Number(appState.activeSlotId) || null;
+            }
+            if (appState.slots && typeof appState.slots === 'object') {
+              for (const id of SLOT_IDS) {
+                if (appState.slots[id]) {
+                  loadedSlots[id] = normalizeSlotData(appState.slots[id], id);
+                }
+              }
+            }
+            if (appState.sharedState) {
+              loadedShared = appState.sharedState;
+            }
+          }
+        } catch (_err) {
+          // Fallback to browser storage
+        }
+      }
+
+      const storage = getBrowserStorage();
+      if (storage) {
+        try {
+          const rawSlots = storage.getItem(SLOTS_STORAGE_KEY);
+          if (rawSlots) {
+            const parsed = JSON.parse(rawSlots);
+            if (parsed && typeof parsed === 'object') {
+              for (const id of SLOT_IDS) {
+                if (parsed[id]) {
+                  const normalized = normalizeSlotData(parsed[id], id);
+                  const existing = loadedSlots[id];
+                  if (!existing || (normalized && normalized.updatedAt >= existing.updatedAt)) {
+                    loadedSlots[id] = normalized;
+                  }
+                }
+              }
+            }
+          }
+          const rawShared = storage.getItem(SHARED_STATE_KEY);
+          if (rawShared) {
+            const parsedShared = JSON.parse(rawShared);
+            if (parsedShared && parsedShared.slotId && loadedSlots[parsedShared.slotId]) {
+              const normalizedShared = normalizeSlotData(parsedShared, Number(parsedShared.slotId));
+              const slotRec = loadedSlots[parsedShared.slotId];
+              if (normalizedShared && (!slotRec || normalizedShared.updatedAt >= slotRec.updatedAt)) {
+                loadedSlots[parsedShared.slotId] = normalizedShared;
+              }
+              loadedShared = normalizedShared;
+            }
+          }
+        } catch (_err) {
+          // Ignore malformed JSON in storage
+        }
+      }
+
+      slotsState = loadedSlots;
+      if (loadedShared && loadedShared.slotId) {
+        activeSlotId = Number(loadedShared.slotId);
+      }
+    }
+
+    function buildHeroMiniSvg(isEmpty) {
+      if (isEmpty) {
+        return `<svg width="32" height="32" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+          <rect x="4" y="2" width="8" height="12" fill="var(--outline)"/>
+          <rect x="5" y="3" width="6" height="10" fill="var(--surface-container)"/>
+          <rect x="7" y="5" width="2" height="4" fill="var(--on-surface-variant)"/>
+          <rect x="7" y="10" width="2" height="2" fill="var(--on-surface-variant)"/>
+        </svg>`;
+      }
+      return `<svg width="34" height="34" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+        <rect x="5" y="1" width="6" height="2" fill="var(--hero-hat)"/>
+        <rect x="3" y="3" width="10" height="2" fill="var(--primary)"/>
+        <rect x="5" y="5" width="6" height="4" fill="var(--hero-skin)"/>
+        <rect x="6" y="6" width="1" height="2" fill="var(--hero-hair)"/>
+        <rect x="9" y="6" width="1" height="2" fill="var(--hero-hair)"/>
+        <rect x="4" y="9" width="8" height="2" fill="var(--hero-scarf)"/>
+        <rect x="4" y="11" width="8" height="4" fill="var(--hero-tunic)"/>
+        <rect x="12" y="8" width="2" height="6" fill="var(--primary)"/>
+        <rect x="12" y="6" width="2" height="2" fill="var(--tertiary)"/>
+      </svg>`;
+    }
+
+    function renderSlotsAndMenu() {
+      const latestId = getLatestSlotId();
+      const continueBtn = document.getElementById('cmd-continue-game');
+      const continueSub = document.getElementById('cmd-continue-sub');
+      const continueBadge = document.getElementById('cmd-continue-badge');
+
+      if (continueBtn && continueSub && continueBadge) {
+        if (latestId && slotsState[latestId]) {
+          const latest = slotsState[latestId];
+          continueBtn.disabled = false;
+          continueSub.textContent = `冒険の書 ${latestId}：${latest.heroName} Lv.${latest.lv}（${getLocationDisplay(latest)}）`;
+          continueBadge.textContent = `SLOT ${latestId}`;
+          continueBadge.classList.remove('is-empty');
+        } else {
+          continueBtn.disabled = true;
+          continueSub.textContent = `まだセーブデータがありません（下のスロットから新規作成）`;
+          continueBadge.textContent = `EMPTY`;
+          continueBadge.classList.add('is-empty');
+        }
+      }
+
+      const grid = document.getElementById('slots-grid');
+      if (!grid) return;
+
+      grid.innerHTML = SLOT_IDS.map((id) => {
+        const slot = slotsState[id];
+        const isLatest = id === latestId;
+
+        if (!slot) {
+          return `
+            <article class="slot-card" aria-label="冒険の書 ${id}（空きスロット）">
+              <div>
+                <div class="slot-head">
+                  <span class="slot-name">📖 冒険の書 ${id}</span>
+                  <span class="slot-badge is-empty">記録なし</span>
+                </div>
+                <div class="slot-hero-row" style="margin-top: var(--space-sm);">
+                  <div class="slot-avatar is-empty">${buildHeroMiniSvg(true)}</div>
+                  <div class="slot-hero-meta">
+                    <div class="slot-hero-top">
+                      <span class="hero-name-tag">空きスロット</span>
+                      <span class="hero-lv-tag">NEW</span>
+                    </div>
+                    <span class="location-line">魔法の町から旅をはじめよう</span>
+                  </div>
+                </div>
+                <div class="empty-well" style="margin-top: var(--space-sm);">
+                  <strong>初期ステータスで出発できます</strong>
+                  <span>主人公: ソウ ／ Lv.1 ／ HP 100/100 ／ EXP 0</span>
+                  <span>もちもの: 🥟 ぎょうざ×1・💣 たんいかんさんボム×1</span>
+                </div>
+              </div>
+              <div class="slot-actions">
+                <button type="button" class="btn-primary" onclick="startNewInSlot(${id})">
+                  ✨ はじめからはじめる
+                </button>
+              </div>
+            </article>
+          `;
+        }
+
+        const hpPct = Math.max(0, Math.min(100, Math.round((slot.hp / slot.maxHp) * 100)));
+        const hpClass = hpPct <= 25 ? 'is-low' : hpPct <= 55 ? 'is-mid' : '';
+        const locText = getLocationDisplay(slot);
+        const locIcon = slot.locationType === 'dungeon' || slot.dungeonFloor > 0 ? '🗝️' : '🏰';
+        const badgeText = isLatest ? '最新セーブ' : '冒険の記録';
+        const badgeClass = isLatest ? 'slot-badge is-latest' : 'slot-badge';
+        const cardClasses = isLatest ? 'slot-card is-populated is-latest' : 'slot-card is-populated';
+
+        return `
+          <article class="${cardClasses}" aria-label="冒険の書 ${id}（${slot.heroName} Lv.${slot.lv}）">
+            <div class="slot-stats-box">
+              <div class="slot-head">
+                <span class="slot-name">📖 冒険の書 ${id}</span>
+                <span class="${badgeClass}">${badgeText}</span>
+              </div>
+
+              <div class="slot-hero-row">
+                <div class="slot-avatar">${buildHeroMiniSvg(false)}</div>
+                <div class="slot-hero-meta">
+                  <div class="slot-hero-top">
+                    <span class="hero-name-tag">${slot.heroName}</span>
+                    <span class="hero-lv-tag">Lv.${slot.lv}</span>
+                  </div>
+                  <span class="location-line">${locIcon} ${locText}</span>
+                </div>
+              </div>
+
+              <div class="hp-meter-wrap">
+                <div class="hp-meter-head">
+                  <span>HP</span>
+                  <span>${slot.hp} / ${slot.maxHp}</span>
+                </div>
+                <div class="hp-track">
+                  <div class="hp-fill ${hpClass}" style="width: ${hpPct}%;"></div>
+                </div>
+              </div>
+
+              <div class="slot-kv-grid">
+                <div class="kv-tile">
+                  <span class="kv-label">EXP</span>
+                  <span class="kv-val">${slot.exp}</span>
+                </div>
+                <div class="kv-tile">
+                  <span class="kv-label">GOLD</span>
+                  <span class="kv-val">${slot.gold} G</span>
+                </div>
+              </div>
+
+              <div class="items-strip" aria-label="所持アイテム">
+                <span class="item-chip">🥟 ぎょうざ ×${slot.items.gyoza}</span>
+                <span class="item-chip">💣 たんいかんさんボム ×${slot.items.bomb}</span>
+                ${slot.items.star > 0 ? `<span class="item-chip">✨ ほしのしずく ×${slot.items.star}</span>` : ''}
+              </div>
+
+              <div class="saved-at-row">最終セーブ: ${formatDateTime(slot.savedAt)}</div>
+            </div>
+
+            <div class="slot-actions">
+              <button type="button" class="btn-primary" onclick="continueFromSlot(${id})">
+                ▶ つづきからはじめる
+              </button>
+              <div class="slot-sub-actions">
+                <button type="button" class="btn-secondary" onclick="requestOverwriteSlot(${id})">
+                  ↻ 上書き新規
+                </button>
+                <button type="button" class="btn-danger" onclick="requestDeleteSlot(${id})">
+                  🗑 消去
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function setMenuFocus(idx) {
+      menuFocusIndex = idx;
+      const newBtn = document.getElementById('cmd-new-game');
+      const contBtn = document.getElementById('cmd-continue-game');
+      if (newBtn) newBtn.classList.toggle('is-focused', idx === 0);
+      if (contBtn) contBtn.classList.toggle('is-focused', idx === 1 && !contBtn.disabled);
+      playSfx('cursor');
+    }
+
+    function handleMenuNewGame() {
+      ensureAudioUnlocked();
+      playSfx('confirm');
+      openSlotPickerModal();
+    }
+
+    function handleMenuContinue() {
+      ensureAudioUnlocked();
+      const latestId = getLatestSlotId();
+      if (!latestId || !slotsState[latestId]) {
+        playSfx('cancel');
+        setStatusMessage('記録されている冒険の書がありません');
+        return;
+      }
+      playSfx('confirm');
+      continueFromSlot(latestId);
+    }
+
+    function openSlotPickerModal() {
+      const list = document.getElementById('picker-list');
+      if (!list) return;
+      list.innerHTML = SLOT_IDS.map((id) => {
+        const s = slotsState[id];
+        if (!s) {
+          return `
+            <button type="button" class="slot-pick-btn" onclick="selectPickerSlot(${id})">
+              <span>
+                <strong>📖 冒険の書 ${id}（空きスロット）</strong><br>
+                <span style="font-size: var(--label-size); color: var(--on-surface-variant);">ソウ Lv.1 / HP 100/100 で新しく始める</span>
+              </span>
+              <span class="slot-badge is-latest">新規作成</span>
+            </button>
+          `;
+        }
+        return `
+          <button type="button" class="slot-pick-btn" onclick="selectPickerSlot(${id})">
+            <span>
+              <strong>📖 冒険の書 ${id}：${s.heroName} Lv.${s.lv}</strong><br>
+              <span style="font-size: var(--label-size); color: var(--on-surface-variant);">${getLocationDisplay(s)} / ${formatDateTime(s.savedAt)}</span>
+            </span>
+            <span class="slot-badge">上書き確認</span>
+          </button>
+        `;
+      }).join('');
+      openModal('modal-slot-picker');
+    }
+
+    function selectPickerSlot(slotId) {
+      closeModal('modal-slot-picker');
+      if (slotsState[slotId]) {
+        requestOverwriteSlot(slotId);
+      } else {
+        startNewInSlot(slotId);
+      }
+    }
+
+    async function startNewInSlot(slotId) {
+      ensureAudioUnlocked();
+      playSfx('fanfare');
+      const freshData = createInitialSlotData(slotId);
+      slotsState[slotId] = freshData;
+      activeSlotId = slotId;
+      await persistAllState(freshData);
+      renderSlotsAndMenu();
+      setStatusMessage(`冒険の書 ${slotId} を作成しました（town.html へ）`);
+      await attemptModuleTransition(freshData, true);
+    }
+
+    async function continueFromSlot(slotId) {
+      ensureAudioUnlocked();
+      const slot = slotsState[slotId];
+      if (!slot) {
+        playSfx('cancel');
+        setStatusMessage(`冒険の書 ${slotId} には記録がありません`);
+        return;
+      }
+      playSfx('fanfare');
+      const refreshed = normalizeSlotData({
+        slotId: slotId,
+        heroName: slot.heroName,
+        lv: slot.lv,
+        hp: slot.hp,
+        maxHp: slot.maxHp,
+        exp: slot.exp,
+        nextExp: slot.nextExp,
+        atk: slot.atk,
+        gold: slot.gold,
+        locationType: slot.locationType,
+        locationName: slot.locationName,
+        dungeonFloor: slot.dungeonFloor,
+        targetFile: getTargetFile(slot),
+        items: slot.items,
+        savedAt: slot.savedAt,
+        updatedAt: Date.now()
+      }, slotId);
+      slotsState[slotId] = refreshed;
+      activeSlotId = slotId;
+      let mergedShared = refreshed;
+      const storage = getBrowserStorage();
+      if (storage) {
+        try {
+          const rawShared = storage.getItem(SHARED_STATE_KEY);
+          if (rawShared) {
+            const existing = JSON.parse(rawShared);
+            if (existing && Number(existing.slotId) === Number(slotId)) {
+              mergedShared = { ...existing, ...refreshed };
+            }
+          }
+        } catch (_) {}
+      }
+      await persistAllState(mergedShared);
+      renderSlotsAndMenu();
+      setStatusMessage(`冒険の書 ${slotId} を読み込みました（${getTargetFile(refreshed)} へ）`);
+      await attemptModuleTransition(refreshed, false);
+    }
+
+    function requestOverwriteSlot(slotId) {
+      ensureAudioUnlocked();
+      playSfx('cursor');
+      const existing = slotsState[slotId];
+      if (!existing) {
+        startNewInSlot(slotId);
+        return;
+      }
+      pendingAction = { type: 'overwrite', slotId: slotId };
+      const titleEl = document.getElementById('confirm-title');
+      const msgEl = document.getElementById('confirm-message');
+      const detailEl = document.getElementById('confirm-detail-box');
+      const acceptBtn = document.getElementById('confirm-accept-btn');
+
+      if (titleEl) titleEl.textContent = `⚠️ 冒険の書 ${slotId} を上書きしますか？`;
+      if (msgEl) {
+        msgEl.textContent = `現在記録されている「${existing.heroName} Lv.${existing.lv}（${getLocationDisplay(existing)}）」のデータは失われ、初期ステータス（Lv.1・HP100・ぎょうざ1・たんいかんさんボム1）で上書きされます。`;
+      }
+      if (detailEl) {
+        detailEl.innerHTML = `
+          <div><strong>現在の記録：</strong> HP ${existing.hp}/${existing.maxHp} ／ EXP ${existing.exp} ／ ${formatDateTime(existing.savedAt)}</div>
+          <div><strong>新しい記録：</strong> ソウ Lv.1 ／ HP 100/100 ／ 魔法の町（town.html）</div>
+        `;
+      }
+      if (acceptBtn) {
+        acceptBtn.className = 'btn-primary';
+        acceptBtn.textContent = `上書きして新しく始める`;
+      }
+      openModal('modal-confirm');
+    }
+
+    function requestDeleteSlot(slotId) {
+      ensureAudioUnlocked();
+      playSfx('cancel');
+      const existing = slotsState[slotId];
+      if (!existing) return;
+      pendingAction = { type: 'delete', slotId: slotId };
+      const titleEl = document.getElementById('confirm-title');
+      const msgEl = document.getElementById('confirm-message');
+      const detailEl = document.getElementById('confirm-detail-box');
+      const acceptBtn = document.getElementById('confirm-accept-btn');
+
+      if (titleEl) titleEl.textContent = `🗑 冒険の書 ${slotId} を消去しますか？`;
+      if (msgEl) {
+        msgEl.textContent = `「${existing.heroName} Lv.${existing.lv}（${getLocationDisplay(existing)}）」のセーブデータを完全に消去します。この操作は元に戻せません。`;
+      }
+      if (detailEl) {
+        detailEl.innerHTML = `
+          <div><strong>対象：</strong> 冒険の書 ${slotId} ／ HP ${existing.hp}/${existing.maxHp} ／ EXP ${existing.exp}</div>
+          <div><strong>最終セーブ：</strong> ${formatDateTime(existing.savedAt)}</div>
+        `;
+      }
+      if (acceptBtn) {
+        acceptBtn.className = 'btn-danger';
+        acceptBtn.textContent = `データを消去する`;
+      }
+      openModal('modal-confirm');
+    }
+
+    async function executePendingAction() {
+      if (!pendingAction) return;
+      const action = pendingAction;
+      pendingAction = null;
+      closeModal('modal-confirm');
+
+      if (action.type === 'overwrite') {
+        await startNewInSlot(action.slotId);
+      } else if (action.type === 'delete') {
+        playSfx('cancel');
+        slotsState[action.slotId] = null;
+        if (activeSlotId === action.slotId) {
+          activeSlotId = null;
+        }
+        const storage = getBrowserStorage();
+        if (storage) {
+          try {
+            const rawShared = storage.getItem(SHARED_STATE_KEY);
+            if (rawShared) {
+              const parsed = JSON.parse(rawShared);
+              if (parsed && Number(parsed.slotId) === action.slotId) {
+                storage.removeItem(SHARED_STATE_KEY);
+              }
+            }
+          } catch (_err) {
+            // Ignore
+          }
+        }
+        await persistAllState(null);
+        renderSlotsAndMenu();
+        setStatusMessage(`冒険の書 ${action.slotId} のデータを消去しました`);
+      }
+    }
+
+    async function attemptModuleTransition(slotData, isNewGame) {
+      const targetFile = isNewGame ? 'opening.html' : getTargetFile(slotData);
+      pendingNavigateFile = targetFile;
+
+      const isSandboxedPreview = (
+        window.location.protocol === 'about:' ||
+        window.location.protocol === 'blob:' ||
+        window.location.protocol === 'data:' ||
+        window.self !== window.top
+      );
+
+      let canAutoNavigate = false;
+      if (!isSandboxedPreview && (window.location.protocol === 'http:' || window.location.protocol === 'https:')) {
+        try {
+          const res = await fetch(targetFile, { method: 'HEAD' });
+          if (res && res.ok) {
+            canAutoNavigate = true;
+          }
+        } catch (_err) {
+          canAutoNavigate = false;
+        }
+      }
+
+      if (canAutoNavigate) {
+        setStatusMessage(`${targetFile} へ転送中…`);
+        window.location.href = targetFile;
+        return;
+      }
+
+      // Safe confirmation modal for preview environments or standalone file:// usage
+      const titleEl = document.getElementById('transition-title');
+      const msgEl = document.getElementById('transition-message');
+      const sumEl = document.getElementById('transition-summary');
+      const jsonEl = document.getElementById('transition-json');
+      const navBtn = document.getElementById('btn-manual-navigate');
+
+      if (titleEl) {
+        titleEl.textContent = isNewGame
+          ? `✨ 新規データ作成完了（冒険の書 ${slotData.slotId}）`
+          : `✨ セーブデータ読み込み完了（冒険の書 ${slotData.slotId}）`;
+      }
+      if (msgEl) {
+        msgEl.innerHTML = `共有状態（<code>${SHARED_STATE_KEY}</code>）へデータを書き込み、<strong>${targetFile}</strong> への遷移準備が完了しました。<br>※同じフォルダに <code>${targetFile}</code> が見つからないプレビュー環境のため、画面エラーを防ぐためタイトル画面に留まっています。`;
+      }
+      if (sumEl) {
+        sumEl.innerHTML = `
+          <div><strong>主人公：</strong> ${slotData.heroName}（Lv.${slotData.lv} ／ HP ${slotData.hp}/${slotData.maxHp} ／ EXP ${slotData.exp}）</div>
+          <div><strong>現在地・遷移先：</strong> ${getLocationDisplay(slotData)}（<code>${targetFile}</code>）</div>
+          <div><strong>所持アイテム：</strong> 🥟 ぎょうざ×${slotData.items.gyoza} ／ 💣 たんいかんさんボム×${slotData.items.bomb}</div>
+        `;
+      }
+      if (jsonEl) {
+        jsonEl.textContent = JSON.stringify(slotData, null, 2);
+      }
+      if (navBtn) {
+        // Show direct navigation button only when opened as local file:// so users with town.html beside it can jump directly
+        navBtn.style.display = window.location.protocol === 'file:' ? 'inline-flex' : 'none';
+        navBtn.textContent = `🚀 ${targetFile} をひらく`;
+      }
+      openModal('modal-transition');
+    }
+
+    function navigateToPendingTarget() {
+      if (!pendingNavigateFile) return;
+      window.location.href = pendingNavigateFile;
+    }
+
+    function openHelpModal() {
+      ensureAudioUnlocked();
+      playSfx('cursor');
+      openModal('modal-help');
+    }
+
+    function openModal(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.add('active');
+    }
+
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.remove('active');
+    }
+
+    /* =========================================================================
+       BGM & 16-bit Sound Engine (bgm/title.mp3 priority + Web Audio Chiptune)
+       ========================================================================= */
+    function updateBgmUi() {
+      const btn = document.getElementById('btn-bgm-toggle');
+      const srcLabel = document.getElementById('bgm-source-label');
+      if (btn) {
+        btn.classList.toggle('is-active', bgmEnabled);
+        if (!bgmEnabled) {
+          btn.textContent = '🔇 BGM: OFF';
+        } else if (!bgmUnlocked) {
+          btn.textContent = '🔊 BGM: ON（タップで再生）';
+        } else {
+          btn.textContent = '🔊 BGM: ON ♪';
+        }
+      }
+      if (srcLabel) {
+        if (!bgmEnabled) {
+          srcLabel.textContent = '音源: 停止中';
+        } else if (bgmMode === 'mp3') {
+          srcLabel.textContent = '音源: bgm/title.mp3';
+        } else if (bgmMode === 'synth') {
+          srcLabel.textContent = '音源: 16bit内蔵シンセ';
+        } else {
+          srcLabel.textContent = '音源: 待機中';
+        }
+      }
+    }
+
+    function ensureAudioUnlocked() {
+      if (!bgmUnlocked) {
+        bgmUnlocked = true;
+        if (bgmEnabled) {
+          startTitleBgm();
+        } else {
+          updateBgmUi();
+        }
+      }
+    }
+
+    async function toggleBgm() {
+      bgmEnabled = !bgmEnabled;
+      bgmUnlocked = true;
+      if (bgmEnabled) {
+        await startTitleBgm();
+      } else {
+        stopAllBgm();
+      }
+      updateBgmUi();
+      await persistAllState(null);
+    }
+
+    function stopAllBgm() {
+      if (mp3Audio) {
+        try {
+          mp3Audio.pause();
+          mp3Audio.currentTime = 0;
+        } catch (_err) {
+          // Ignore
+        }
+      }
+      if (synthTimerId !== null) {
+        clearInterval(synthTimerId);
+        synthTimerId = null;
+      }
+      bgmMode = 'idle';
+    }
+
+    async function startTitleBgm() {
+      if (!bgmEnabled) return;
+      stopAllBgm();
+
+      const canTryLocalMp3 = (
+        window.location.protocol === 'http:' ||
+        window.location.protocol === 'https:' ||
+        window.location.protocol === 'file:'
+      ) && window.self === window.top;
+
+      if (canTryLocalMp3) {
+        try {
+          if (!mp3Audio) {
+            mp3Audio = new Audio('bgm/title.mp3');
+            mp3Audio.loop = true;
+            mp3Audio.volume = 0.55;
+          }
+          await mp3Audio.play();
+          bgmMode = 'mp3';
+          updateBgmUi();
+          return;
+        } catch (_err) {
+          // Fallback to 16-bit synth
+        }
+      }
+
+      start16BitTitleSynth();
+    }
+
+    function getOrCreateAudioContext() {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return null;
+        audioCtx = new AudioContextClass();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume().catch(function () {});
+      }
+      return audioCtx;
+    }
+
+    function playTone(freq, duration, type, gainPeak, delaySec) {
+      const ctx = getOrCreateAudioContext();
+      if (!ctx || !freq) return;
+      const now = ctx.currentTime + (delaySec || 0);
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = type || 'triangle';
+      osc.frequency.setValueAtTime(freq, now);
+
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.linearRampToValueAtTime(gainPeak || 0.08, now + 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + duration + 0.02);
+    }
+
+    function start16BitTitleSynth() {
+      const ctx = getOrCreateAudioContext();
+      if (!ctx) return;
+      bgmMode = 'synth';
+      updateBgmUi();
+
+      // Majestic 16-bit FF5/FF6 x Magical Academy Prelude (E minor / G major, 16-step bar loop)
+      const arpNotes = [
+        329.63, 392.00, 493.88, 659.25, 493.88, 392.00, 329.63, 493.88,
+        261.63, 329.63, 392.00, 523.25, 392.00, 329.63, 261.63, 392.00,
+        220.00, 261.63, 329.63, 440.00, 329.63, 261.63, 220.00, 329.63,
+        246.94, 311.13, 369.99, 493.88, 369.99, 311.13, 246.94, 369.99
+      ];
+      const melodyNotes = [
+        659.25, 0, 739.99, 783.99, 987.77, 0, 880.00, 783.99,
+        659.25, 0, 587.33, 659.25, 523.25, 0, 493.88, 0,
+        440.00, 0, 523.25, 587.33, 659.25, 0, 739.99, 659.25,
+        587.33, 0, 493.88, 0, 493.88, 0, 0, 0
+      ];
+      const bassNotes = [
+        82.41, 0, 0, 0, 82.41, 0, 98.00, 0,
+        65.41, 0, 0, 0, 65.41, 0, 82.41, 0,
+        55.00, 0, 0, 0, 55.00, 0, 65.41, 0,
+        61.74, 0, 0, 0, 61.74, 0, 73.42, 0
+      ];
+
+      synthStep = 0;
+      const stepMs = 240;
+
+      function tickSynth() {
+        if (!bgmEnabled || bgmMode !== 'synth') return;
+        const idx = synthStep % arpNotes.length;
+        playTone(arpNotes[idx], 0.24, 'triangle', 0.045, 0);
+        if (melodyNotes[idx] > 0) {
+          playTone(melodyNotes[idx], 0.52, 'sine', 0.06, 0);
+          playTone(melodyNotes[idx] * 2, 0.28, 'sine', 0.018, 0.01);
+        }
+        if (bassNotes[idx] > 0) {
+          playTone(bassNotes[idx], 0.72, 'sawtooth', 0.032, 0);
+        }
+        synthStep += 1;
+      }
+
+      tickSynth();
+      synthTimerId = setInterval(tickSynth, stepMs);
+    }
+
+    function playSfx(kind) {
+      if (!bgmEnabled || !bgmUnlocked) return;
+      if (kind === 'cursor') {
+        playTone(784, 0.06, 'square', 0.03, 0);
+      } else if (kind === 'confirm') {
+        playTone(659.25, 0.08, 'square', 0.04, 0);
+        playTone(987.77, 0.14, 'triangle', 0.06, 0.06);
+      } else if (kind === 'cancel') {
+        playTone(220, 0.1, 'sawtooth', 0.04, 0);
+        playTone(174.61, 0.14, 'sawtooth', 0.035, 0.07);
+      } else if (kind === 'fanfare') {
+        playTone(523.25, 0.1, 'triangle', 0.06, 0);
+        playTone(659.25, 0.1, 'triangle', 0.06, 0.08);
+        playTone(783.99, 0.12, 'triangle', 0.07, 0.16);
+        playTone(1046.5, 0.34, 'triangle', 0.08, 0.25);
+      }
+    }
+
+    /* =========================================================================
+       16-Bit Pixel Art Title Scene (Canvas)
+       ========================================================================= */
+    function readThemeToken(name, fallback) {
+      const val = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+      return val || fallback;
+    }
+
+    function startTitleCanvasLoop() {
+      const canvas = document.getElementById('title-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      const palette = {
+        skyTop: readThemeToken('--castle-sky-top', '#070c1a'),
+        skyMid: readThemeToken('--castle-sky-mid', '#101b38'),
+        castle: readThemeToken('--castle-silhouette', '#182342'),
+        towerShade: readThemeToken('--castle-tower-shade', '#0e162c'),
+        lantern: readThemeToken('--lantern-gold', '#ffd46b'),
+        portal: readThemeToken('--magic-portal', '#6fd3ff'),
+        brass: readThemeToken('--primary', '#dfaa5b'),
+        ivory: readThemeToken('--on-surface', '#f2ece1'),
+        tunic: readThemeToken('--hero-tunic', '#4499e8'),
+        hat: readThemeToken('--hero-hat', '#29467a'),
+        hair: readThemeToken('--hero-hair', '#2d1e18'),
+        skin: readThemeToken('--hero-skin', '#f5cfa6'),
+        scarf: readThemeToken('--hero-scarf', '#e85a4f'),
+        stone: readThemeToken('--stone-path', '#384159'),
+        stoneEdge: readThemeToken('--stone-edge', '#536080')
+      };
+
+      const stars = [
+        [24, 18, 2], [58, 34, 1], [92, 14, 2], [134, 42, 1], [176, 22, 2],
+        [218, 12, 1], [262, 28, 2], [308, 16, 1], [344, 38, 2], [388, 20, 1],
+        [426, 44, 2], [458, 18, 1], [44, 66, 1], [154, 72, 1], [290, 56, 2], [404, 68, 1]
+      ];
+
+      const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      function drawPixelRect(x, y, w, h, color) {
+        ctx.fillStyle = color;
+        ctx.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h));
+      }
+
+      function renderFrame() {
+        const w = canvas.width;
+        const h = canvas.height;
+        const t = titleTick;
+
+        // Sky bands (16-bit stepped gradient)
+        drawPixelRect(0, 0, w, 65, palette.skyTop);
+        drawPixelRect(0, 65, w, 65, palette.skyMid);
+        drawPixelRect(0, 130, w, 80, palette.towerShade);
+
+        // Crescent Moon
+        drawPixelRect(408, 20, 26, 26, palette.ivory);
+        drawPixelRect(416, 18, 22, 22, palette.skyTop);
+
+        // Twinkling Stars
+        stars.forEach((s, i) => {
+          const pulse = Math.sin(t * 0.06 + i * 1.4);
+          const color = pulse > 0.35 ? palette.lantern : pulse > -0.35 ? palette.ivory : palette.portal;
+          drawPixelRect(s[0], s[1], s[2] * 2, s[2] * 2, color);
+        });
+
+        // Distant Hogwarts-style Castle Spires & Observatory Dome
+        // Left tower
+        drawPixelRect(36, 78, 38, 90, palette.castle);
+        drawPixelRect(42, 54, 26, 24, palette.castle);
+        drawPixelRect(50, 34, 10, 20, palette.castle);
+        drawPixelRect(53, 24, 4, 10, palette.brass);
+        // Great Hall central spire
+        drawPixelRect(108, 86, 94, 82, palette.castle);
+        drawPixelRect(136, 56, 36, 30, palette.castle);
+        drawPixelRect(148, 36, 12, 20, palette.castle);
+        // Observatory dome
+        drawPixelRect(238, 92, 62, 76, palette.castle);
+        drawPixelRect(246, 74, 46, 18, palette.castle);
+        drawPixelRect(256, 62, 26, 12, palette.castle);
+        // Right clock tower
+        drawPixelRect(334, 68, 44, 100, palette.castle);
+        drawPixelRect(342, 46, 28, 22, palette.castle);
+        drawPixelRect(352, 28, 8, 18, palette.brass);
+
+        // Glowing castle windows
+        const winCoords = [
+          [48, 92], [58, 92], [48, 114], [122, 104], [142, 104], [162, 104], [182, 104],
+          [148, 66], [254, 106], [274, 106], [346, 86], [360, 86], [352, 114]
+        ];
+        winCoords.forEach((wc, idx) => {
+          const glow = ((t >> 4) + idx) % 7 === 0 ? palette.brass : palette.lantern;
+          drawPixelRect(wc[0], wc[1], 6, 10, glow);
+        });
+
+        // Stone balcony ground
+        drawPixelRect(0, 166, w, 44, palette.stone);
+        drawPixelRect(0, 164, w, 4, palette.stoneEdge);
+        for (let bx = 0; bx < w; bx += 24) {
+          drawPixelRect(bx, 178, 20, 2, palette.towerShade);
+          drawPixelRect(bx + 12, 192, 20, 2, palette.towerShade);
+        }
+
+        // Ancient Warp Gate on the right
+        const portalX = 342;
+        const portalY = 104;
+        drawPixelRect(portalX - 8, portalY - 8, 64, 68, palette.stoneEdge);
+        drawPixelRect(portalX, portalY, 48, 60, palette.skyTop);
+        const shimmer = Math.sin(t * 0.08) * 3;
+        drawPixelRect(portalX + 6, portalY + 6, 36, 54, palette.portal);
+        drawPixelRect(portalX + 12, portalY + 12 + shimmer * 0.4, 24, 42, palette.ivory);
+
+        // Hero "Sou" 16-bit Sprite (scale = 3px per pixel)
+        const bob = Math.round(Math.sin(t * 0.09) * 1.5);
+        const sx = 128;
+        const sy = 114 + bob;
+        const p = 3;
+
+        // Wizard Hat
+        drawPixelRect(sx + 5 * p, sy + 0 * p, 6 * p, 2 * p, palette.hat);
+        drawPixelRect(sx + 2 * p, sy + 2 * p, 12 * p, 2 * p, palette.brass);
+        // Face & Hair
+        drawPixelRect(sx + 4 * p, sy + 4 * p, 8 * p, 4 * p, palette.skin);
+        drawPixelRect(sx + 4 * p, sy + 4 * p, 2 * p, 2 * p, palette.hair);
+        const blink = (t % 140) > 132;
+        if (!blink) {
+          drawPixelRect(sx + 6 * p, sy + 5 * p, 1 * p, 2 * p, palette.hair);
+          drawPixelRect(sx + 9 * p, sy + 5 * p, 1 * p, 2 * p, palette.hair);
+        }
+        // Fluttering Scarf
+        const scarfShift = Math.round(Math.cos(t * 0.12));
+        drawPixelRect(sx + 3 * p, sy + 8 * p, 10 * p, 2 * p, palette.scarf);
+        drawPixelRect(sx + (1 + scarfShift) * p, sy + 9 * p, 3 * p, 3 * p, palette.scarf);
+        // Tunic & Boots
+        drawPixelRect(sx + 4 * p, sy + 10 * p, 8 * p, 5 * p, palette.tunic);
+        drawPixelRect(sx + 4 * p, sy + 15 * p, 3 * p, 2 * p, palette.hair);
+        drawPixelRect(sx + 9 * p, sy + 15 * p, 3 * p, 2 * p, palette.hair);
+        // Magic Staff
+        drawPixelRect(sx + 13 * p, sy + 6 * p, 1.5 * p, 10 * p, palette.brass);
+        drawPixelRect(sx + 12.5 * p, sy + 4 * p, 2.5 * p, 2.5 * p, palette.portal);
+
+        // Floating Golden Owl / Wisp
+        const owlX = 220 + Math.sin(t * 0.03) * 32;
+        const owlY = 58 + Math.cos(t * 0.07) * 6;
+        drawPixelRect(owlX, owlY, 8, 6, palette.brass);
+        drawPixelRect(owlX - 4, owlY + (t % 16 < 8 ? -2 : 2), 4, 3, palette.ivory);
+        drawPixelRect(owlX + 8, owlY + (t % 16 < 8 ? -2 : 2), 4, 3, palette.ivory);
+
+        // Floating Magical Sparks
+        for (let k = 0; k < 5; k += 1) {
+          const fx = (80 + k * 78 + t * 0.6) % (w - 20);
+          const fy = 128 + Math.sin(t * 0.08 + k * 2) * 18;
+          drawPixelRect(fx, fy, 3, 3, k % 2 === 0 ? palette.lantern : palette.portal);
+        }
+
+        if (!reduceMotion) {
+          titleTick += 1;
+          titleAnimId = requestAnimationFrame(renderFrame);
+        }
+      }
+
+      if (titleAnimId) {
+        cancelAnimationFrame(titleAnimId);
+      }
+      renderFrame();
+    }
+
+    /* =========================================================================
+       Keyboard Controls & Initialization
+       ========================================================================= */
+    document.addEventListener('keydown', function (ev) {
+      const anyModalOpen = Boolean(document.querySelector('.modal-backdrop.active'));
+      if (ev.key === 'Escape' && anyModalOpen) {
+        closeModal('modal-slot-picker');
+        closeModal('modal-confirm');
+        closeModal('modal-transition');
+        closeModal('modal-help');
+        return;
+      }
+      if (anyModalOpen) return;
+
+      if (ev.key === 'ArrowUp' || ev.key === 'ArrowDown') {
+        ev.preventDefault();
+        ensureAudioUnlocked();
+        const contBtn = document.getElementById('cmd-continue-game');
+        if (contBtn && !contBtn.disabled) {
+          setMenuFocus(menuFocusIndex === 0 ? 1 : 0);
+        } else {
+          setMenuFocus(0);
+        }
+      } else if (ev.key === 'Enter' || ev.key === ' ') {
+        const activeTag = document.activeElement ? document.activeElement.tagName : '';
+        if (activeTag === 'BUTTON') return;
+        ev.preventDefault();
+        if (menuFocusIndex === 1) {
+          handleMenuContinue();
+        } else {
+          handleMenuNewGame();
+        }
+      }
+    });
+
+    async function initApp() {
+      await loadAllState();
+      renderSlotsAndMenu();
+      updateBgmUi();
+      startTitleCanvasLoop();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
+```[cite: 14]
