@@ -1249,14 +1249,18 @@
         <div class="control-group">
           <label for="enemy-select" class="control-label">対戦モンスター</label>
           <select id="enemy-select" class="ff-select" onchange="onSelectEnemy(this.value)">
-            <option value="chizukko">Lv.1 ちずっこ（地図記号）</option>
-            <option value="kigo_knight">Lv.2 きごうナイト（地図記号）</option>
-            <option value="kigo_majin">Lv.3 きごう魔人（地図記号）</option>
-            <option value="slime">Lv.1 地図スライム</option>
-            <option value="golem">Lv.2 理科ゴーレム</option>
-            <option value="tengu">Lv.3 地形カラクリ天狗</option>
-            <option value="bomber">Lv.4 単位魔導士</option>
-            <option value="dragon">Lv.5 知識の古代竜</option>
+            <option value="mameden_bot">Lv.1 まめでんきゅうボット</option>
+            <option value="kanto_tanuki">Lv.1 かんとうタヌキ</option>
+            <option value="plankton_jelly">Lv.1 ミドリムシクラゲ</option>
+            <option value="kencho_ghost">Lv.1 とどうふけんゴースト</option>
+            <option value="kairyu_frog">Lv.2 かいりゅうカエル</option>
+            <option value="hana_slime">Lv.2 はなつぼみスライム</option>
+            <option value="fuyugoshi_bat">Lv.2 ふゆごしコウモリ</option>
+            <option value="okinawa_spirit">Lv.2 しまかぜ精霊</option>
+            <option value="mitsudo_golem">Lv.3 みつどゴーレム</option>
+            <option value="taiyo_sphinx">Lv.3 たいようスフィンクス</option>
+            <option value="sanmyaku_gargoyle">Lv.3 さんみゃくガーゴイル</option>
+            <option value="kanto_dragon">Lv.4 トネガワ竜</option>
             <option value="book_golem">Lv.10 知識を閉ざす鉄の番人（中ボス）</option>
           </select>
         </div>
@@ -1839,14 +1843,18 @@
     // 2. Monster Definitions & Question Banks (4th Grade Science & Social Studies)
     // =========================================================================
     const ENEMIES = [
-      { id: 'chizukko', name: `ちずっこ`, lv: 1, maxHp: 22, atk: 5, exp: 10, sprite: 'chizukko', subject: '社会', unitKeywords: ['地図記号'] },
-      { id: 'kigo_knight', name: `きごうナイト`, lv: 2, maxHp: 34, atk: 8, exp: 18, sprite: 'kigo_knight', subject: '社会', unitKeywords: ['地図記号'] },
-      { id: 'kigo_majin', name: `きごう魔人`, lv: 3, maxHp: 56, atk: 14, exp: 32, sprite: 'kigo_majin', subject: '社会', unitKeywords: ['地図記号'] },
-      { id: 'slime', name: `地図スライム`, lv: 1, maxHp: 60, atk: 9, exp: 25, sprite: 'slime' },
-      { id: 'golem', name: `理科ゴーレム`, lv: 2, maxHp: 95, atk: 13, exp: 45, sprite: 'golem' },
-      { id: 'tengu', name: `地形カラクリ天狗`, lv: 3, maxHp: 130, atk: 17, exp: 70, sprite: 'tengu' },
-      { id: 'bomber', name: `単位魔導士`, lv: 4, maxHp: 165, atk: 21, exp: 100, sprite: 'bomber' },
-      { id: 'dragon', name: `知識の古代竜`, lv: 5, maxHp: 220, atk: 26, exp: 150, sprite: 'dragon' },
+      { id: 'mameden_bot', name: 'まめでんきゅうボット', lv: 1, maxHp: 24, atk: 6, exp: 11, sprite: 'bomber', subject: '理科', unitKeywords: ['豆電球', '回路', '電流', '乾電池'] },
+      { id: 'kanto_tanuki', name: 'かんとうタヌキ', lv: 1, maxHp: 25, atk: 6, exp: 12, sprite: 'tengu', subject: '社会', unitKeywords: ['関東', '川', '平野'] },
+      { id: 'plankton_jelly', name: 'ミドリムシクラゲ', lv: 1, maxHp: 22, atk: 5, exp: 10, sprite: 'slime', subject: '理科', unitKeywords: ['水中の生物', 'プランクトン', '顕微鏡'] },
+      { id: 'kencho_ghost', name: 'とどうふけんゴースト', lv: 1, maxHp: 25, atk: 6, exp: 12, sprite: 'golem', subject: '社会', unitKeywords: ['都道府県', '人口', '都市'] },
+      { id: 'kairyu_frog', name: 'かいりゅうカエル', lv: 2, maxHp: 34, atk: 8, exp: 18, sprite: 'slime', subject: '社会', unitKeywords: ['海流', '海岸', '海溝', '海', '海峡'] },
+      { id: 'hana_slime', name: 'はなつぼみスライム', lv: 2, maxHp: 32, atk: 8, exp: 17, sprite: 'slime', subject: '理科', unitKeywords: ['花', '種子', '発芽'] },
+      { id: 'fuyugoshi_bat', name: 'ふゆごしコウモリ', lv: 2, maxHp: 35, atk: 9, exp: 19, sprite: 'tengu', subject: '理科', unitKeywords: ['冬越し', '生態', '鳥', '昆虫', '節足'] },
+      { id: 'okinawa_spirit', name: 'しまかぜ精霊', lv: 2, maxHp: 36, atk: 9, exp: 20, sprite: 'bomber', subject: '社会', unitKeywords: ['沖縄', '気候', '地方', '半島'] },
+      { id: 'mitsudo_golem', name: 'みつどゴーレム', lv: 3, maxHp: 58, atk: 14, exp: 34, sprite: 'golem', subject: '理科', unitKeywords: ['密度', '浮き', '体積', '実験器具'] },
+      { id: 'taiyo_sphinx', name: 'たいようスフィンクス', lv: 3, maxHp: 56, atk: 14, exp: 32, sprite: 'bomber', subject: '理科', unitKeywords: ['太陽', '気温', '百葉箱', '月', '星'] },
+      { id: 'sanmyaku_gargoyle', name: 'さんみゃくガーゴイル', lv: 3, maxHp: 52, atk: 13, exp: 30, sprite: 'tengu', subject: '社会', unitKeywords: ['山地', '山脈', '盆地', '地形', '国土'] },
+      { id: 'kanto_dragon', name: 'トネガワ竜', lv: 4, maxHp: 75, atk: 16, exp: 45, sprite: 'dragon', subject: '社会', unitKeywords: ['関東', '人口', '平地'] },
       { id: 'book_golem', name: '知識を閉ざす鉄の番人', lv: 10, maxHp: 180, atk: 18, exp: 120, sprite: 'golem', subject: '社会', unitKeywords: [] }
     ];
 
@@ -3326,6 +3334,19 @@
       currentEnemyIdx = idx;
       const base = ENEMIES[currentEnemyIdx] || ENEMIES[0];
       enemy = { ...base, hp: base.maxHp };
+
+      const audioEl = document.getElementById('local-bgm-audio');
+      const targetSrc = enemy.id === 'book_golem' ? 'bgm/tyuboss.mp3' : 'bgm/battle.mp3';
+      if (audioEl && audioEl.getAttribute('src') !== targetSrc) {
+        AudioEngine.stopBgm();
+        AudioEngine.localBgmFailed = false;
+        audioEl.setAttribute('src', targetSrc);
+        audioEl.load();
+        if (AudioEngine.enabled && AudioEngine.hasUnlocked) {
+          AudioEngine.startBgm();
+        }
+      }
+
       if (pendingDungeonEnemy && pendingDungeonEnemy.enemyId === base.id) {
         enemy.name = pendingDungeonEnemy.enemyName || enemy.name;
         enemy.maxHp = pendingDungeonEnemy.enemyMaxHp || enemy.maxHp;

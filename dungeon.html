@@ -1049,7 +1049,7 @@
         <div class="encounter-meta">
           <div id="encounter-name" class="encounter-name">ちずっこ</div>
           <div id="encounter-stats" class="encounter-stats">HP 24 · こうげき 6 · EXP 10</div>
-          <div id="encounter-desc" class="inv-desc">地図記号のクイズを出してくる！</div>
+          <div id="encounter-desc" class="inv-desc">苦手分野のクイズを出してくる！</div>
         </div>
       </div>
 
@@ -1254,52 +1254,52 @@
     const MONSTER_POOL = {
       1: [
         {
-          id: `chizukko`,
-          name: `ちずっこ`,
-          subject: `社会`,
-          topic: `地図記号`,
-          baseHp: 22,
-          baseAtk: 5,
-          baseExp: 10,
-          color: `#dfaa5b`,
-          shape: `map`,
-          desc: `地図記号のクイズだけを出してくる、巻物おばけ。`
-        },
-        {
-          id: `konchu_slime`,
-          name: `こんちゅうスライム`,
-          subject: `理科`,
-          topic: `昆虫のからだ・季節`,
-          baseHp: 20,
-          baseAtk: 5,
-          baseExp: 9,
-          color: `#52d19c`,
-          shape: `slime`,
-          desc: `あたま・むね・はらの問題を出すプルプル魔物。`
-        },
-        {
-          id: `houi_ghost`,
-          name: `ほういゴースト`,
-          subject: `社会`,
-          topic: `東西南北・都道府県`,
-          baseHp: 25,
-          baseAtk: 6,
-          baseExp: 12,
-          color: `#e6ecf8`,
-          shape: `ghost`,
-          desc: `東西南北をまどわせる、コンパスを持った幽霊。`
-        },
-        {
           id: `mameden_bot`,
           name: `まめでんきゅうボット`,
           subject: `理科`,
-          topic: `電池と豆電球`,
+          topic: `回路と豆電球・電流`,
           baseHp: 24,
           baseAtk: 6,
           baseExp: 11,
           color: `#7cc4e8`,
           shape: `bot`,
-          desc: `直列つなぎ・並列つなぎが好きなカラクリ人形。`
+          desc: `直列・並列や電流の問題を出すカラクリ人形。`
+        },
+        {
+          id: `kanto_tanuki`,
+          name: `かんとうタヌキ`,
+          subject: `社会`,
+          topic: `関東地方・利根川`,
+          baseHp: 25,
+          baseAtk: 6,
+          baseExp: 12,
+          color: `#dfaa5b`,
+          shape: `slime`,
+          desc: `関東の川や地形の問題を出すタヌキ魔物。`
+        },
+        {
+          id: `plankton_jelly`,
+          name: `ミドリムシクラゲ`,
+          subject: `理科`,
+          topic: `水中の生物・顕微鏡`,
+          baseHp: 22,
+          baseAtk: 5,
+          baseExp: 10,
+          color: `#52d19c`,
+          shape: `jelly`,
+          desc: `ミドリムシやミジンコのクイズを出す水辺の魔物。`
+        },
+        {
+          id: `kencho_ghost`,
+          name: `とどうふけんゴースト`,
+          subject: `社会`,
+          topic: `都道府県・人口`,
+          baseHp: 25,
+          baseAtk: 6,
+          baseExp: 12,
+          color: `#e6ecf8`,
+          shape: `ghost`,
+          desc: `日本の面積や人口のクイズを出す幽霊。`
         }
       ],
       2: [
@@ -2053,11 +2053,18 @@
       // Spawn 4-6 monsters from current stage pool (ensuring both 社会 and 理科 appear)
       const enemies = [];
       const pool = MONSTER_POOL[stageId] || MONSTER_POOL[1];
+      const shuffledPool = pool.slice();
+      for (let s = shuffledPool.length - 1; s > 0; s--) {
+        const j = Math.floor(Math.random() * (s + 1));
+        const tmp = shuffledPool[s];
+        shuffledPool[s] = shuffledPool[j];
+        shuffledPool[j] = tmp;
+      }
       const numEnemies = Math.min(7, 3 + Math.floor(floor / 2) + randInt(0, 1));
       for (let i = 0; i < numEnemies; i++) {
         const pos = pickRandomRoomTile(1, items, enemies);
         if (pos) {
-          const def = pool[i % pool.length];
+          const def = shuffledPool[i % shuffledPool.length];
           const enemy = createEnemyInstance(def, floor);
           enemy.x = pos.x;
           enemy.y = pos.y;
