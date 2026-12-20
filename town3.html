@@ -2153,8 +2153,7 @@ B20F（地下20階）の番人は、これまでの知識を総動員する強�
         var text = typeof npc.greet === 'function' ? npc.greet() : npc.greet;
         var choices = typeof npc.choices === 'function' ? npc.choices() : null;
         if (!choices) {
-          addLog(`${npc.name}「${text.split('
-')[0]}」`, 'is-sky');
+          addLog(`${npc.name}「${text.split('\n')[0]}」`, 'is-sky');
         }
         showDialogue(npc.name, npc.role, text, choices);
       }
