@@ -1270,6 +1270,15 @@
             <option value="netsu_golem">Lv.16 ねつでんどうゴーレム</option>
             <option value="kuroshio_slime">Lv.16 マグマスライム</option>
             <option value="magma_majin">Lv.20 記憶を封じる溶岩魔人（HP980・B20Fボス）</option>
+            <option value="kagaku_ghost">Lv.21 かがくの亡霊（壁通過・理科全）</option>
+            <option value="kaen_dragon">Lv.21 かえん社会竜（直線炎・社会全）</option>
+            <option value="kanto_chimera">Lv.21 かんとうキメラ</option>
+            <option value="kairo_machina">Lv.21 かいろマキナ（2倍速）</option>
+            <option value="shin_kagaku_ghost">Lv.26 かがくの亡霊・上位（壁通過・理科全）</option>
+            <option value="gokuen_dragon">Lv.26 ごくえん社会竜（直線炎・社会全）</option>
+            <option value="shokubutsu_titan">Lv.26 しょくぶつタイタン（強敵）</option>
+            <option value="chikei_sphinx">Lv.26 ちけいスフィンクス</option>
+            <option value="hoshi_majin">Lv.30 星見の古代魔人（HP340・B30Fボス）</option>
           </select>
         </div>
         <button type="button" id="btn-bgm-toggle" class="btn-util is-active" onclick="toggleAudio()">
@@ -1891,6 +1900,86 @@
           <rect x="16" y="53" width="12" height="4" fill="#ffd97d"/>
           <rect x="36" y="53" width="12" height="4" fill="#ffd97d"/>
         </svg>`,
+      kagaku_ghost: `
+        <svg viewBox="0 0 64 64" width="144" height="144" shape-rendering="crispEdges" aria-hidden="true">
+          <ellipse cx="32" cy="54" rx="16" ry="4" fill="#06181c" opacity="0.5"/>
+          <path d="M16,46 L16,22 Q16,10 32,10 Q48,10 48,22 L48,46 L40,40 L32,48 L24,40 Z" fill="#1d6e6e" opacity="0.88"/>
+          <path d="M20,42 L20,24 Q20,14 32,14 Q44,14 44,24 L44,42 L38,37 L32,43 L26,37 Z" fill="#7ce8d6" opacity="0.85"/>
+          <rect x="24" y="22" width="5" height="6" fill="#0a101d"/>
+          <rect x="35" y="22" width="5" height="6" fill="#0a101d"/>
+          <rect x="25" y="23" width="2" height="3" fill="#ffd97d"/>
+          <rect x="36" y="23" width="2" height="3" fill="#ffd97d"/>
+          <rect x="28" y="31" width="8" height="3" fill="#0a101d"/>
+        </svg>`,
+      shin_kagaku_ghost: `
+        <svg viewBox="0 0 64 64" width="148" height="148" shape-rendering="crispEdges" aria-hidden="true">
+          <circle cx="32" cy="30" r="24" fill="none" stroke="#9d7ff2" stroke-width="1.5" stroke-dasharray="4 3" opacity="0.65"/>
+          <path d="M14,48 L14,22 Q14,8 32,8 Q50,8 50,22 L50,48 L41,41 L32,50 L23,41 Z" fill="#3a2254" opacity="0.9"/>
+          <path d="M18,44 L18,24 Q18,12 32,12 Q46,12 46,24 L46,44 L39,38 L32,45 L25,38 Z" fill="#9d7ff2" opacity="0.88"/>
+          <rect x="23" y="21" width="6" height="6" fill="#0a101d"/>
+          <rect x="35" y="21" width="6" height="6" fill="#0a101d"/>
+          <rect x="25" y="22" width="2" height="3" fill="#7ce8d6"/>
+          <rect x="37" y="22" width="2" height="3" fill="#7ce8d6"/>
+          <rect x="27" y="31" width="10" height="3" fill="#ffd97d"/>
+        </svg>`,
+      kaen_dragon: `
+        <svg viewBox="0 0 64 64" width="152" height="152" shape-rendering="crispEdges" aria-hidden="true">
+          <ellipse cx="32" cy="56" rx="22" ry="5" fill="#1a0806" opacity="0.72"/>
+          <polygon points="20,26 2,10 12,24 4,36 20,34" fill="#6b1d26"/>
+          <polygon points="44,26 62,10 52,24 60,36 44,34" fill="#6b1d26"/>
+          <polygon points="20,26 8,14 14,24 10,32 20,32" fill="#ff7b47"/>
+          <polygon points="44,26 56,14 50,24 54,32 44,32" fill="#ff7b47"/>
+          <rect x="16" y="22" width="32" height="26" fill="#a83b2a"/>
+          <rect x="18" y="20" width="28" height="24" fill="#ff7b47"/>
+          <rect x="24" y="28" width="16" height="16" fill="#ffd97d"/>
+          <rect x="18" y="8" width="28" height="16" fill="#a83b2a"/>
+          <polygon points="20,10 14,2 25,8" fill="#ffd97d"/>
+          <polygon points="44,10 50,2 39,8" fill="#ffd97d"/>
+          <rect x="24" y="13" width="5" height="4" fill="#ffd97d"/>
+          <rect x="35" y="13" width="5" height="4" fill="#ffd97d"/>
+          <rect x="16" y="53" width="12" height="4" fill="#ffd97d"/>
+          <rect x="36" y="53" width="12" height="4" fill="#ffd97d"/>
+        </svg>`,
+      gokuen_dragon: `
+        <svg viewBox="0 0 64 64" width="156" height="156" shape-rendering="crispEdges" aria-hidden="true">
+          <ellipse cx="32" cy="56" rx="24" ry="5" fill="#1a0408" opacity="0.78"/>
+          <polygon points="18,26 0,8 12,24 2,38 18,34" fill="#4d0d16"/>
+          <polygon points="46,26 64,8 52,24 62,38 46,34" fill="#4d0d16"/>
+          <polygon points="20,26 6,12 14,24 8,32 20,32" fill="#ff5c6c"/>
+          <polygon points="44,26 58,12 50,24 56,32 44,32" fill="#ff5c6c"/>
+          <rect x="15" y="21" width="34" height="27" fill="#6b1d26"/>
+          <rect x="18" y="19" width="28" height="25" fill="#ff5c6c"/>
+          <rect x="23" y="27" width="18" height="16" fill="#ffd97d"/>
+          <rect x="17" y="7" width="30" height="16" fill="#6b1d26"/>
+          <polygon points="19,9 12,1 25,7" fill="#ffd97d"/>
+          <polygon points="45,9 52,1 39,7" fill="#ffd97d"/>
+          <rect x="23" y="12" width="5" height="4" fill="#fff3a8"/>
+          <rect x="36" y="12" width="5" height="4" fill="#fff3a8"/>
+          <rect x="15" y="53" width="13" height="4" fill="#ffd97d"/>
+          <rect x="36" y="53" width="13" height="4" fill="#ffd97d"/>
+        </svg>`,
+      hoshi_majin: `
+        <svg viewBox="0 0 64 64" width="182" height="182" shape-rendering="crispEdges" aria-hidden="true">
+          <circle cx="32" cy="33" r="28" fill="none" stroke="#9d7ff2" stroke-width="1.5" stroke-dasharray="5 3" opacity="0.75"/>
+          <circle cx="32" cy="33" r="23" fill="none" stroke="#ffd97d" stroke-width="1" opacity="0.55"/>
+          <polygon points="16,38 2,16 14,22 6,8 22,24" fill="#1b133d"/>
+          <polygon points="48,38 62,16 50,22 58,8 42,24" fill="#1b133d"/>
+          <polygon points="15,34 6,18 15,23 11,13 21,26" fill="#7ce8d6"/>
+          <polygon points="49,34 58,18 49,23 53,13 43,26" fill="#7ce8d6"/>
+          <polygon points="20,16 14,3 25,11" fill="#ffd97d"/>
+          <polygon points="44,16 50,3 39,11" fill="#ffd97d"/>
+          <rect x="14" y="19" width="36" height="29" fill="#120d29"/>
+          <rect x="16" y="21" width="32" height="25" fill="#2e1f5e"/>
+          <rect x="14" y="19" width="36" height="2" fill="#ffd97d"/>
+          <rect x="14" y="46" width="36" height="2" fill="#ffd97d"/>
+          <rect x="22" y="26" width="20" height="15" fill="#09050a"/>
+          <rect x="24" y="28" width="16" height="11" fill="#9d7ff2"/>
+          <rect x="26" y="30" width="12" height="7" fill="#ffd97d"/>
+          <rect x="21" y="10" width="22" height="11" fill="#120d29"/>
+          <rect x="23" y="12" width="18" height="7" fill="#3a2254"/>
+          <rect x="25" y="14" width="5" height="3" fill="#7ce8d6"/>
+          <rect x="34" y="14" width="5" height="3" fill="#7ce8d6"/>
+        </svg>`,
       denryu_wolf: `
         <svg viewBox="0 0 64 64" width="144" height="144" shape-rendering="crispEdges" aria-hidden="true">
           <circle cx="32" cy="34" r="24" fill="none" stroke="#7cc4e8" stroke-width="1" stroke-dasharray="3 3" opacity="0.5"/>
@@ -2468,7 +2557,16 @@
       { id: 'hayabusa_tengu', name: 'はやぶさ天狗', lv: 16, maxHp: 64, atk: 15, exp: 44, sprite: 'hayabusa_tengu', subject: '社会', unitKeywords: ['海流', '気候', '地方', '半島'] },
       { id: 'netsu_golem', name: 'ねつでんどうゴーレム', lv: 16, maxHp: 62, atk: 15, exp: 42, sprite: 'netsu_golem', subject: '理科', unitKeywords: ['熱', '体積', '空気', '金属'] },
       { id: 'kuroshio_slime', name: 'マグマスライム', lv: 16, maxHp: 60, atk: 14, exp: 40, sprite: 'kuroshio_slime', subject: '理科', unitKeywords: ['太陽', '気温', '月', '星'] },
-      { id: 'magma_majin', name: '記憶を封じる溶岩魔人', lv: 20, maxHp: 980, atk: 24, exp: 420, sprite: 'magma_majin', subject: '社会', unitKeywords: [] }
+      { id: 'magma_majin', name: '記憶を封じる溶岩魔人', lv: 20, maxHp: 980, atk: 24, exp: 420, sprite: 'magma_majin', subject: '社会', unitKeywords: [] },
+      { id: 'kagaku_ghost', name: 'かがくの亡霊', lv: 21, maxHp: 68, atk: 15, exp: 48, sprite: 'kagaku_ghost', subject: '理科', unitKeywords: [] },
+      { id: 'kaen_dragon', name: 'かえん社会竜', lv: 21, maxHp: 82, atk: 18, exp: 58, sprite: 'kaen_dragon', subject: '社会', unitKeywords: [] },
+      { id: 'kanto_chimera', name: 'かんとうキメラ', lv: 21, maxHp: 74, atk: 16, exp: 52, sprite: 'golem', subject: '社会', unitKeywords: ['関東', '川', '人口'] },
+      { id: 'kairo_machina', name: 'かいろマキナ', lv: 21, maxHp: 62, atk: 15, exp: 50, sprite: 'bomber', subject: '理科', unitKeywords: ['回路', '豆電球', '電流'] },
+      { id: 'shin_kagaku_ghost', name: 'かがくの亡霊・上位', lv: 26, maxHp: 86, atk: 19, exp: 66, sprite: 'shin_kagaku_ghost', subject: '理科', unitKeywords: [] },
+      { id: 'gokuen_dragon', name: 'ごくえん社会竜', lv: 26, maxHp: 98, atk: 21, exp: 74, sprite: 'gokuen_dragon', subject: '社会', unitKeywords: [] },
+      { id: 'shokubutsu_titan', name: 'しょくぶつタイタン', lv: 26, maxHp: 118, atk: 24, exp: 84, sprite: 'golem', subject: '理科', unitKeywords: ['花', '種子', '冬越し'] },
+      { id: 'chikei_sphinx', name: 'ちけいスフィンクス', lv: 26, maxHp: 88, atk: 19, exp: 68, sprite: 'tengu', subject: '社会', unitKeywords: ['山脈', '海流', '沖縄'] },
+      { id: 'hoshi_majin', name: '星見の古代魔人', lv: 30, maxHp: 340, atk: 28, exp: 280, sprite: 'hoshi_majin', subject: '社会', unitKeywords: [] }
     ];
 
     const QUIZ_BANK = [
@@ -2788,7 +2886,7 @@
         if (!this.enabled || this.synthTimer) return;
         this.ensureCtx();
         this.bgmPlaying = true;
-        const isBoss = (typeof enemy !== 'undefined' && enemy && (enemy.id === 'book_golem' || enemy.id === 'magma_majin'));
+        const isBoss = (typeof enemy !== 'undefined' && enemy && (enemy.id === 'book_golem' || enemy.id === 'magma_majin' || enemy.id === 'hoshi_majin'));
         const leadNotes = isBoss ? [
           220.00, 261.63, 311.13, 329.63, 293.66, 0, 261.63, 246.94,
           220.00, 0, 329.63, 349.23, 392.00, 440.00, 392.00, 349.23,
@@ -3137,7 +3235,7 @@
       if (eBox) {
         eBox.innerHTML = ENEMY_SVGS[enemy.sprite] || ENEMY_SVGS.slime;
         const d3Ids = ['kairyu_frog','hana_slime','fuyugoshi_bat','okinawa_spirit','mitsudo_golem','taiyo_sphinx','sanmyaku_gargoyle','kanto_dragon','denryu_wolf','yokai_titan','hyoketsu_jelly','shio_ghost','hayabusa_tengu','netsu_golem','kuroshio_slime'];
-        const boxPx = (enemy.id === 'book_golem' || enemy.id === 'magma_majin') ? '182px' : (d3Ids.includes(enemy.id) ? '152px' : '');
+        const boxPx = (enemy.id === 'book_golem' || enemy.id === 'magma_majin' || enemy.id === 'hoshi_majin') ? '182px' : (d3Ids.includes(enemy.id) ? '152px' : '');
         eBox.style.width = boxPx;
         eBox.style.height = boxPx;
         eBox.className = 'sprite-box is-idle';
@@ -3965,7 +4063,7 @@
       enemy = { ...base, hp: base.maxHp };
 
       const audioEl = document.getElementById('local-bgm-audio');
-      const targetSrc = (enemy.id === 'book_golem' || enemy.id === 'magma_majin') ? 'bgm/tyuboss.mp3' : 'bgm/battle.mp3';
+      const targetSrc = (enemy.id === 'book_golem' || enemy.id === 'magma_majin' || enemy.id === 'hoshi_majin') ? 'bgm/tyuboss.mp3' : 'bgm/battle.mp3';
       if (audioEl) {
         const currentAttr = audioEl.getAttribute('src') || '';
         if (currentAttr !== targetSrc) {

@@ -1,0 +1,3591 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="nocturne">
+  <title>星見のとりで — ソウと消えた家族・知識の迷宮</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..600&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+
+      /* Starry Fortress: Deep Night Sky, Silver Stone & Pale Gold Palette */
+      --background: #080d1a;
+      --surface-container-low: #0e1629;
+      --surface-container: #131f3a;
+      --surface-container-high: #1c2d52;
+
+      --on-surface: #eef2ff;
+      --on-surface-variant: #a3b3d6;
+
+      --outline: #4a6296;
+      --outline-variant: #25365e;
+
+      --primary: #f0d78c;
+      --on-primary: #0b1021;
+      --primary-container: #2e2918;
+      --on-primary-container: #fff4cc;
+      --secondary: #758ab5;
+      --tertiary: #9be0ff;
+      --error: #ff6b6b;
+      --on-error: #1a0606;
+
+      --font-headline: 'Noto Sans JP', 'EB Garamond', serif;
+      --font-body: 'Noto Sans JP', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'JetBrains Mono', 'Noto Sans JP', monospace;
+
+      --rounded: 0.375rem;
+      --rounded-lg: 0.75rem;
+      --rounded-full: 9999px;
+
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-strong: 1px solid var(--outline);
+      --panel-highlight: inset 0 1px 0 rgba(255, 243, 224, 0.08);
+      --brass-glow: radial-gradient(circle at 50% 0%, rgba(255, 190, 85, 0.16), transparent 55%);
+      --heading-tracking: 0.02em;
+      --label-tracking: 0.04em;
+      --sky-tint: color-mix(in srgb, var(--tertiary) 14%, transparent);
+      --brass-tint: color-mix(in srgb, var(--primary) 18%, transparent);
+
+      /* Harbor RPG Window (Deep Navy & Lantern Gold Frame) */
+      --rpg-blue-top: #18365c;
+      --rpg-blue-bottom: #0b192e;
+      --rpg-border-outer: #f5dfb0;
+      --rpg-border-inner: #4f85b8;
+      --rpg-shadow: rgba(4, 10, 20, 0.82);
+      --overlay-backdrop: rgba(6, 12, 22, 0.82);
+
+      /* Starry Fortress Canvas Tokens - Indigo Sky, Silver Stone & Starlight */
+      --town-grass: #141f38;
+      --town-grass-alt: #192847;
+      --town-flower-a: #9be0ff;
+      --town-flower-b: #f0d78c;
+      --town-path: #3c4d70;
+      --town-path-edge: #24314f;
+      --town-stone-wall: #4b5878;
+      --town-stone-top: #8b9bb8;
+      --town-roof-academy: #263869;
+      --town-roof-trim: #f0d78c;
+      --town-roof-house: #32497a;
+      --town-wall-house: #cfd9ec;
+      --town-window-glow: #ffe89e;
+      --town-door: #4a3d31;
+      --town-water: #0b1a3d;
+      --town-water-shine: #9be0ff;
+      --town-bridge: #6b728e;
+      --town-tree-dark: #0c1429;
+      --town-tree-mid: #162447;
+      --town-tree-light: #253b6e;
+      --town-portal-core: #9be0ff;
+      --town-portal-ring: #f0d78c;
+      --town-cauldron: #f0d78c;
+
+      --hero-hair: #38231a;
+      --hero-skin: #f5cfa6;
+      --hero-tunic: #3c8be0;
+      --hero-robe: #1b2847;
+      --hero-scarf: #e05252;
+      --hero-gold: #ffd447;
+
+      --npc-elder-robe: #3b5280;
+      --npc-inn-apron: #f0a07a;
+      --npc-shop-vest: #2b8a78;
+      --npc-student-cloak: #2c4f78;
+      --npc-knight-armor: #9fb8d1;
+      --npc-cat: #222636;
+
+      --positive: #52d19c;
+      --warning: #ffbe55;
+      --focus: #ffbe55;
+      --danger-tint: color-mix(in srgb, var(--error) 16%, transparent);
+      --positive-tint: color-mix(in srgb, var(--positive) 14%, transparent);
+
+      --display-size: clamp(1.45rem, 1.2rem + 1vw, 2rem);
+      --headline-size: clamp(1.125rem, 1rem + 0.45vw, 1.375rem);
+      --subhead-size: clamp(0.975rem, 0.92rem + 0.25vw, 1.125rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background-color: var(--background);
+      background-image: var(--brass-glow);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.55;
+      touch-action: manipulation;
+    }
+
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    button:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+    }
+
+    /* Header */
+    .hero-header {
+      background-color: var(--background);
+      background-image: var(--brass-glow);
+      border-bottom: var(--hairline);
+      padding: var(--space-sm) var(--space-lg);
+    }
+
+    .header-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .title-group h1 {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: var(--display-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.15;
+      color: var(--on-surface);
+    }
+
+    .title-group h1 em {
+      color: var(--primary);
+      font-style: normal;
+    }
+
+    .deck-brass {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      color: var(--tertiary);
+      margin: var(--space-xs) 0 0 0;
+    }
+
+    .header-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--sky-tint);
+      color: var(--tertiary);
+      border: 1px solid color-mix(in srgb, var(--tertiary) 35%, transparent);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+
+    .badge.is-brass {
+      background: var(--brass-tint);
+      color: var(--primary);
+      border-color: color-mix(in srgb, var(--primary) 40%, transparent);
+    }
+
+    .badge.is-positive {
+      background: var(--positive-tint);
+      color: var(--positive);
+      border-color: color-mix(in srgb, var(--positive) 40%, transparent);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--hairline-strong);
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out),
+                  transform var(--dur-micro) var(--ease-out);
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--outline-variant);
+      border-color: var(--primary);
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+      font-weight: 700;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--on-primary-container);
+      border-color: var(--on-primary-container);
+    }
+
+    .btn-sky {
+      background: var(--sky-tint);
+      color: var(--tertiary);
+      border-color: color-mix(in srgb, var(--tertiary) 45%, transparent);
+    }
+
+    .btn-sky:hover:not(:disabled) {
+      background: color-mix(in srgb, var(--tertiary) 22%, transparent);
+    }
+
+    .btn-danger {
+      background: var(--danger-tint);
+      color: var(--error);
+      border-color: color-mix(in srgb, var(--error) 45%, transparent);
+    }
+
+    .btn-compact {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      font-size: var(--label-size);
+    }
+
+    /* Main Grid Layout */
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(300px, 0.85fr);
+      gap: var(--space-lg);
+      padding: var(--space-md) var(--space-lg) var(--space-lg);
+      max-width: 1240px;
+      margin: 0 auto;
+    }
+
+    .page-grid * { min-width: 0; }
+
+    .panel {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+    }
+
+    .ff-window {
+      background: linear-gradient(180deg, var(--rpg-blue-top) 0%, var(--rpg-blue-bottom) 100%);
+      border: 3px solid var(--rpg-border-outer);
+      box-shadow: inset 0 0 0 2px var(--rpg-border-inner), 0 10px 26px var(--rpg-shadow);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      color: var(--on-surface);
+    }
+
+    .hidden { display: none !important; }
+
+    /* Stage Column */
+    .stage-column {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .screen-card {
+      background: var(--surface-container-low);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded-lg);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .field-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container);
+      border-bottom: var(--hairline);
+    }
+
+    .field-area-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      margin: 0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .canvas-wrap {
+      position: relative;
+      background: var(--background);
+      min-height: 300px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .pixel-canvas {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 15 / 11;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+      background: var(--background);
+      touch-action: none;
+    }
+
+    .hud-overlay-coords {
+      position: absolute;
+      top: var(--space-sm);
+      left: var(--space-sm);
+      background: color-mix(in srgb, var(--background) 82%, transparent);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--primary);
+      pointer-events: none;
+    }
+
+    .hud-overlay-zone {
+      position: absolute;
+      top: var(--space-sm);
+      right: var(--space-sm);
+      background: color-mix(in srgb, var(--background) 82%, transparent);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      pointer-events: none;
+    }
+
+    /* FF Dialogue & Event Overlays */
+    .field-overlay {
+      position: absolute;
+      inset: auto var(--space-md) var(--space-md) var(--space-md);
+      z-index: 20;
+      max-height: 82%;
+      overflow-y: auto;
+    }
+
+    .field-overlay.is-center {
+      inset: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+    }
+
+    .dialogue-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-xs);
+      border-bottom: 1px solid color-mix(in srgb, var(--rpg-border-outer) 30%, transparent);
+      padding-bottom: var(--space-xs);
+    }
+
+    .dialogue-speaker {
+      font-family: var(--font-label);
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .dialogue-role {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+    }
+
+    .dialogue-text {
+      margin: 0 0 var(--space-md) 0;
+      line-height: 1.7;
+      white-space: pre-line;
+      font-size: var(--body-size);
+    }
+
+    .choice-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .choice-btn {
+      min-height: 46px;
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      background: color-mix(in srgb, var(--background) 72%, transparent);
+      border: 1px solid var(--rpg-border-inner);
+      color: var(--on-surface);
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .choice-btn:hover:not(:disabled) {
+      background: color-mix(in srgb, var(--primary) 24%, var(--background));
+      border-color: var(--primary);
+    }
+
+    .shop-grid {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .shop-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding: var(--space-sm);
+      background: color-mix(in srgb, var(--background) 78%, transparent);
+      border: 1px solid var(--rpg-border-inner);
+      border-radius: var(--rounded);
+    }
+
+    .inline-msg {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--primary);
+      min-height: 1.3em;
+    }
+
+    /* Field Status Strip (below canvas) */
+    .message-strip {
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      background: var(--surface-container);
+      border-top: var(--hairline);
+    }
+
+    .message-strip-text {
+      font-size: 0.9rem;
+      color: var(--on-surface);
+      font-weight: 500;
+    }
+
+    /* Right Telemetry & Touch Controls Rail */
+    .telemetry-rail {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .section-heading {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      color: var(--tertiary);
+      margin: 0 0 var(--space-sm) 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xs);
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+
+    .stat-tile {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+    }
+
+    .stat-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      display: block;
+    }
+
+    .stat-value {
+      font-family: var(--font-label);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .bar-track {
+      width: 100%;
+      height: 10px;
+      background: var(--surface-container-low);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      background: var(--positive);
+      transition: width var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+
+    .bar-fill.is-mid { background: var(--warning); }
+    .bar-fill.is-low { background: var(--error); }
+    .bar-fill.is-exp { background: var(--tertiary); }
+
+    /* Virtual Touch D-Pad (iPad / Smartphone optimized) */
+    .dpad-container {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .dpad-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 56px);
+      grid-template-rows: repeat(3, 52px);
+      gap: 8px;
+    }
+
+    .dpad-btn {
+      min-height: 52px;
+      min-width: 56px;
+      padding: 0;
+      font-size: 1.25rem;
+      font-weight: 900;
+      border-radius: var(--rounded-lg);
+      border: var(--hairline-strong);
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+      box-shadow: 0 3px 0 var(--background);
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+
+    .dpad-btn.is-active,
+    .dpad-btn:active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+      transform: translateY(2px);
+    }
+
+    .dpad-center {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-label);
+      font-size: 0.7rem;
+      line-height: 1.2;
+      color: var(--on-surface-variant);
+      text-align: center;
+    }
+
+    .action-pad {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      flex: 1;
+      min-width: 145px;
+    }
+
+    .minimap-wrap {
+      margin-top: var(--space-md);
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-xs);
+    }
+
+    .minimap-canvas {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 32 / 26;
+      image-rendering: pixelated;
+    }
+
+    /* Adventure Log */
+    .log-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      max-height: 170px;
+      overflow-y: auto;
+      font-size: 0.85rem;
+    }
+
+    .log-item {
+      background: var(--background);
+      border-left: 3px solid var(--outline);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+      color: var(--on-surface-variant);
+    }
+
+    .log-item.is-good { border-left-color: var(--positive); color: var(--on-surface); }
+    .log-item.is-brass { border-left-color: var(--primary); color: var(--on-primary-container); }
+    .log-item.is-sky { border-left-color: var(--tertiary); color: var(--on-surface); }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: var(--overlay-backdrop);
+      z-index: 60;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-md);
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 620px;
+      max-height: 88dvh;
+      overflow-y: auto;
+    }
+
+    .code-well {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      font-family: var(--font-label);
+      font-size: 0.8rem;
+      line-height: 1.55;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      color: var(--tertiary);
+    }
+
+    /* Transition Fade Overlay */
+    .screen-fade {
+      position: absolute;
+      inset: 0;
+      background: var(--background);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 40;
+      transition: opacity var(--dur-short) var(--ease-in-out);
+    }
+
+    .screen-fade.active {
+      opacity: 1;
+    }
+
+    @media (max-width: 960px) {
+      .page-grid {
+        grid-template-columns: 1fr;
+        padding: var(--space-md);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .hero-header {
+        padding: var(--space-sm) var(--space-md);
+      }
+      .page-grid {
+        padding: var(--space-sm);
+        gap: var(--space-md);
+      }
+      .dpad-grid {
+        grid-template-columns: repeat(3, 52px);
+        grid-template-rows: repeat(3, 50px);
+      }
+      .dpad-btn {
+        min-height: 50px;
+        min-width: 52px;
+      }
+      .field-overlay {
+        inset: auto var(--space-sm) var(--space-sm) var(--space-sm);
+      }
+      .field-overlay.is-center {
+        inset: var(--space-sm);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hero-header">
+    <div class="header-inner">
+      <div class="title-group">
+        <h1>星空の前線基地 <em>星見のとりで</em></h1>
+        <p class="deck-brass">16-BIT STARLIGHT FORTRESS — 地下30階を抜けた先の浮遊庭園・最後の前線基地（town5.html）</p>
+      </div>
+      <div class="header-controls">
+        <span id="bgm-status-badge" class="badge">🎵 BGM: 待機中</span>
+        <button type="button" id="btn-toggle-audio" class="btn btn-compact" onclick="toggleAudio()">🔊 BGM ON/OFF</button>
+        <button type="button" class="btn btn-compact btn-sky" onclick="openBagModal()">🎒 もちもの</button>
+        <button type="button" class="btn btn-compact" onclick="openGuideModal()">🧭 町ガイド・連携</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-grid">
+    <!-- Left: 16-bit Town Viewport -->
+    <section class="stage-column" aria-label="星見のとりでマップ画面">
+      <div class="screen-card">
+        <div class="field-topbar">
+          <h2 class="field-area-title">
+            <span id="area-title-text">星見の石壇広場</span>
+            <span class="badge is-brass">SAFE TOWN</span>
+          </h2>
+          <div style="display: flex; flex-wrap: wrap; gap: var(--space-xs); align-items: center;">
+            <span id="dash-badge" class="badge is-positive hidden">⚡ ダッシュ中</span>
+            <span id="talked-count-badge" class="badge">会話 0 / 16</span>
+          </div>
+        </div>
+
+        <div class="canvas-wrap">
+          <canvas id="town-canvas" class="pixel-canvas" width="600" height="440" aria-label="星見のとりでのマップ"></canvas>
+          <div id="coords-badge" class="hud-overlay-coords">(15, 18)</div>
+          <div id="zone-badge" class="hud-overlay-zone">星見の石壇</div>
+          <div id="screen-fade" class="screen-fade"></div>
+
+          <!-- FF5/FF6 Style Dialogue Overlay -->
+          <div id="dialogue-box" class="ff-window field-overlay hidden" role="dialog" aria-label="会話ウィンドウ">
+            <div class="dialogue-head">
+              <span id="dialogue-speaker" class="dialogue-speaker">住民</span>
+              <span id="dialogue-role" class="dialogue-role">星見のとりで</span>
+            </div>
+            <p id="dialogue-text" class="dialogue-text"></p>
+            <div id="dialogue-choices" class="choice-list"></div>
+          </div>
+
+          <!-- Magic Shop Overlay ("クロック・マート") -->
+          <div id="shop-box" class="ff-window field-overlay is-center hidden" role="dialog" aria-label="砦の補給マート">
+            <div class="dialogue-head">
+              <span class="dialogue-speaker">砦の補給マート</span>
+              <span id="shop-gold-badge" class="badge is-brass">120 G</span>
+            </div>
+            <p id="shop-msg" class="inline-msg" style="margin: 0 0 var(--space-sm) 0;">補給官ベガ「魔王城はもう目と鼻の先だ！ 地下31〜40階の決戦に備えていけ！」</p>
+            <div class="shop-grid">
+              <div class="shop-row">
+                <div>
+                  <strong>🥟 ぎょうざ</strong>
+                  <div style="font-size: 0.82rem; color: var(--on-surface-variant);">ソウの大好物！バトル中・町でHPを25回復する</div>
+                </div>
+                <button type="button" class="btn btn-primary btn-compact" onclick="buyItem('gyoza', 30)">30 G で買う</button>
+              </div>
+              <div class="shop-row">
+                <div>
+                  <strong>💣 たんいかんさんボム</strong>
+                  <div style="font-size: 0.82rem; color: var(--on-surface-variant);">単位換算3連続クイズに正解して魔物に大ダメージ！</div>
+                </div>
+                <button type="button" class="btn btn-primary btn-compact" onclick="buyItem('bomb', 60)">60 G で買う</button>
+              </div>
+              <div class="shop-row">
+                <div>
+                  <strong>✨ ほしのしずく</strong>
+                  <div style="font-size: 0.82rem; color: var(--on-surface-variant);">飲むとソウの最大HPが永久に +15 増える秘薬</div>
+                </div>
+                <button type="button" class="btn btn-sky btn-compact" onclick="buyItem('star', 150)">150 G で強化</button>
+              </div>
+            </div>
+            <div style="margin-top: var(--space-md); display: flex; justify-content: flex-end;">
+              <button type="button" class="btn btn-compact" onclick="closeShop()">店を出る</button>
+            </div>
+          </div>
+
+          <!-- North Ancient Dungeon Portal Overlay -->
+          <div id="portal-box" class="ff-window field-overlay is-center hidden" role="dialog" aria-label="北の転送門">
+            <div class="dialogue-head">
+              <span class="dialogue-speaker">🌀 北の転送門（地下31〜40階 入口）</span>
+              <span class="badge is-brass">dungeon5.html 連携</span>
+            </div>
+            <p class="dialogue-text" style="margin-bottom: var(--space-sm);">
+              砦の北の星見台に立つ古代の転送門。地下31階〜40階の迷宮（dungeon5.html）へ続いている！
+              この先には、お父さんが魔王の力を抑えている封印の最奥の町がある。準備ができたら出発しよう！
+            </p>
+            <div id="portal-status-summary" class="code-well" style="margin-bottom: var(--space-sm); padding: var(--space-sm);"></div>
+            <p id="portal-msg" class="inline-msg" style="margin: 0 0 var(--space-sm) 0;"></p>
+            <div class="choice-list">
+              <button type="button" class="choice-btn" onclick="enterDungeon()">
+                <span>⚔️ セーブして地下31〜40階（dungeon5.html）へ出発する！</span>
+                <span>▶</span>
+              </button>
+              <button type="button" class="choice-btn" onclick="closePortal()">
+                <span>🏰 まだ町で準備をする</span>
+                <span>✕</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="message-strip">
+          <span id="field-hint-text" class="message-strip-text">十字キー（長押しで連続移動）で歩き、「★ はなす」または相手へぶつかると会話できます。</span>
+          <button type="button" class="btn btn-compact btn-primary" onclick="interactField()">★ はなす / しらべる</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right: Telemetry & iPad/Mobile Touch Pad Rail -->
+    <aside class="telemetry-rail" aria-label="ステータスと操作コントローラー">
+      <!-- Sou Status Card -->
+      <div class="panel">
+        <div class="section-heading">
+          <span>ソウのステータス</span>
+          <span class="badge is-positive">共有セーブ対応</span>
+        </div>
+        <div class="stat-grid" style="margin-bottom: var(--space-sm);">
+          <div class="stat-tile">
+            <span class="stat-label">LEVEL / ATK</span>
+            <span id="hud-lv-atk" class="stat-value">Lv.1 (攻撃18)</span>
+          </div>
+          <div class="stat-tile">
+            <span class="stat-label">魔法コイン</span>
+            <span id="hud-gold" class="stat-value" style="color: var(--primary);">120 G</span>
+          </div>
+          <div class="stat-tile" style="grid-column: span 2;">
+            <div style="display: flex; justify-content: space-between; font-family: var(--font-label); font-size: var(--label-size); margin-bottom: var(--space-xs);">
+              <span>HP</span>
+              <span id="hud-hp-text">60 / 60</span>
+            </div>
+            <div class="bar-track"><div id="hud-hp-bar" class="bar-fill" style="width: 100%;"></div></div>
+          </div>
+          <div class="stat-tile" style="grid-column: span 2;">
+            <div style="display: flex; justify-content: space-between; font-family: var(--font-label); font-size: var(--label-size); margin-bottom: var(--space-xs);">
+              <span>EXP（次のLvまで）</span>
+              <span id="hud-exp-text">0 / 30</span>
+            </div>
+            <div class="bar-track"><div id="hud-exp-bar" class="bar-fill is-exp" style="width: 0%;"></div></div>
+          </div>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: var(--space-xs); align-items: center; justify-content: space-between;">
+          <div style="display: flex; gap: var(--space-xs);">
+            <span class="badge is-brass" id="hud-gyoza">🥟 ぎょうざ x2</span>
+            <span class="badge" id="hud-bomb">💣 ボム x1</span>
+          </div>
+          <button type="button" class="btn btn-compact" onclick="useGyozaQuick()">🥟 食べる</button>
+        </div>
+      </div>
+
+      <!-- Touch D-Pad + Mini-map -->
+      <div class="panel">
+        <div class="section-heading">
+          <span>タッチ十字キー &amp; 町マップ</span>
+          <span class="badge">長押し移動OK</span>
+        </div>
+        <div class="dpad-container">
+          <div class="dpad-grid" role="group" aria-label="移動十字キー">
+            <div></div>
+            <button type="button" class="dpad-btn" data-dir="up" aria-label="上へ移動">▲</button>
+            <div></div>
+            <button type="button" class="dpad-btn" data-dir="left" aria-label="左へ移動">◀</button>
+            <div class="dpad-center">HOLD<br>移動</div>
+            <button type="button" class="dpad-btn" data-dir="right" aria-label="右へ移動">▶</button>
+            <div></div>
+            <button type="button" class="dpad-btn" data-dir="down" aria-label="下へ移動">▼</button>
+            <div></div>
+          </div>
+          <div class="action-pad">
+            <button type="button" class="btn btn-primary" onclick="interactField()">★ はなす / しらべる</button>
+            <button type="button" class="btn btn-sky" onclick="openBagModal()">🎒 もちものを見る</button>
+            <button type="button" class="btn" onclick="warpToPlaza()">🌟 星見広場へ戻る</button>
+          </div>
+        </div>
+
+        <div class="minimap-wrap">
+          <canvas id="minimap-canvas" class="minimap-canvas" width="256" height="208" aria-label="町の全体ミニマップ"></canvas>
+        </div>
+        <p style="margin: var(--space-xs) 0 0 0; font-size: 0.78rem; color: var(--on-surface-variant);">
+          黄色＝ソウ / 紫・緑＝町の住人 / 水色(北)＝地下31〜40階入口
+        </p>
+      </div>
+
+      <!-- Adventure Log -->
+      <div class="panel">
+        <div class="section-heading">
+          <span>町のききこみメモ</span>
+          <span class="badge is-brass">噂・イベント</span>
+        </div>
+        <div id="town-log" class="log-list">
+          <div class="log-item is-brass">地下30階の封印を解き、『星見のとりで』へたどり着いた！ 静かな星空の下、誰もいない広場に淡い光が灯っている…。</div>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Bag Modal -->
+  <div id="bag-modal" class="modal-backdrop hidden" role="dialog" aria-label="もちもの袋">
+    <div class="ff-window modal-card">
+      <div class="dialogue-head">
+        <span class="dialogue-speaker">🎒 ソウのもちもの袋</span>
+        <button type="button" class="btn btn-compact" onclick="closeBagModal()">閉じる</button>
+      </div>
+      <p id="bag-msg" class="inline-msg" style="margin: 0 0 var(--space-sm) 0;"></p>
+      <div class="shop-grid">
+        <div class="shop-row">
+          <div>
+            <strong>🥟 ぎょうざ <span id="bag-gyoza-count" class="badge is-brass">x2</span></strong>
+            <div style="font-size: 0.82rem; color: var(--on-surface-variant);">ソウのHPを25回復する秘伝の餃子。</div>
+          </div>
+          <button type="button" class="btn btn-primary btn-compact" onclick="useGyozaInBag()">いま食べる</button>
+        </div>
+        <div class="shop-row">
+          <div>
+            <strong>💣 たんいかんさんボム <span id="bag-bomb-count" class="badge is-brass">x1</span></strong>
+            <div style="font-size: 0.82rem; color: var(--on-surface-variant);">迷宮（dungeon5.html）の戦闘で使う強力なボム！</div>
+          </div>
+          <span class="badge">戦闘専用</span>
+        </div>
+        <div class="shop-row">
+          <div>
+            <strong>✨ ほしのしずく 使用回数 <span id="bag-star-count" class="badge is-positive">0回</span></strong>
+            <div style="font-size: 0.82rem; color: var(--on-surface-variant);">最大HPを永久強化した星の結晶の記録。</div>
+          </div>
+          <span class="badge is-brass">パッシブ</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Town Guide & Local Integration Modal -->
+  <div id="guide-modal" class="modal-backdrop hidden" role="dialog" aria-label="町ガイドとローカル連携設定">
+    <div class="ff-window modal-card">
+      <div class="dialogue-head">
+        <span class="dialogue-speaker">🧭 町の施設ガイド &amp; 外部ファイル連携</span>
+        <button type="button" class="btn btn-compact" onclick="closeGuideModal()">閉じる</button>
+      </div>
+      <div style="display: grid; gap: var(--space-sm); font-size: 0.9rem;">
+        <div>
+          <strong>🌟 星見のとりでの主な施設</strong>
+          <ul style="margin: var(--space-xs) 0; padding-left: 1.25rem; line-height: 1.65;">
+            <li><strong>中央広場・研究机のそば (14, 15)</strong>：<strong>お父さんのメモと修理道具</strong>が残されています。補給物資と最終チェッククイズあり！</li>
+            <li><strong>北の転送門 (15, 1)</strong>：地下31階〜40階の迷宮の入口。<code>dungeon5.html</code> へ移動します。</li>
+            <li><strong>北東・天文台 (24, 6)</strong>：観測隊長シリウスがいます。地下31〜40階と最奥の町の情報を聞けます。</li>
+            <li><strong>南西・宿屋「星見の休息所」(6, 19)</strong>：管理人ルナの休息所。HPを全回復＆セーブできます。</li>
+            <li><strong>南東・砦の補給マート (25, 19)</strong>：ぎょうざ(30G)・たんいかんさんボム(60G)・ほしのしずく(150G)を販売。</li>
+          </ul>
+        </div>
+        <div>
+          <strong>📁 ローカルフォルダ構成（dungeon5.html / bgm 連携）</strong>
+          <div class="code-well">同じフォルダに配置すると自動連携します：
+・town5.html（このファイル）
+・dungeon5.html（北の転送門から自動遷移）
+・bgm/town5.mp3（あれば再生・無ければ16bitシンセBGM自動再生）
+
+共有セーブキー: sou_rpg_shared_state_v1（Lv / HP / EXP / Gold / items）</div>
+        </div>
+        <div id="guide-save-preview" class="code-well"></div>
+        <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm); justify-content: space-between; align-items: center;">
+          <button type="button" id="btn-reset-save" class="btn btn-danger btn-compact" onclick="resetSaveData(this)">🗑️ セーブデータを初期化</button>
+          <span id="guide-msg" class="inline-msg"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hermit 3-Streak Quiz Modal (shakai.csv / rika.csv) -->
+  <div id="hermit-modal" class="modal-backdrop hidden" role="dialog" aria-label="がんこ仙人の修行クイズ">
+    <div class="ff-window modal-card">
+      <div class="dialogue-head">
+        <span class="dialogue-speaker">🧓 がんこ仙人ゲンテツの修行（3問連続正解）</span>
+        <span id="hermit-streak-badge" class="badge is-brass">連続 0 / 3</span>
+      </div>
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
+        <span id="hermit-category" class="badge">社会・理科</span>
+        <span id="hermit-target-badge" class="badge is-positive">合格で Lv.28</span>
+      </div>
+      <p id="hermit-question" class="dialogue-text" style="margin-bottom:12px; font-weight:700;"></p>
+      <div id="hermit-img-wrap" style="display:none; justify-content:center; margin-bottom:12px; background:var(--background); padding:8px; border-radius:var(--rounded);">
+        <img id="hermit-img" alt="問題画像" style="max-height:160px; object-fit:contain;">
+      </div>
+      <div id="hermit-choices" class="choice-list" style="margin-bottom:12px;"></div>
+      <div id="hermit-feedback" class="inline-msg" style="min-height:1.6em; margin-bottom:8px;"></div>
+      <div id="hermit-explain-box" class="hidden" style="background:var(--background); border:1px solid var(--rpg-border-inner); border-radius:var(--rounded); padding:10px 12px; margin-bottom:12px;">
+        <div id="hermit-explain-text" style="font-size:0.9rem; line-height:1.65; white-space:pre-line; margin-bottom:10px;"></div>
+        <button type="button" class="btn btn-primary btn-compact" onclick="acknowledgeHermitWrong()">わかった（最初からやり直す）</button>
+      </div>
+      <div style="display:flex; justify-content:flex-end;">
+        <button type="button" class="btn btn-compact" onclick="closeHermitModal()">修行をやめる</button>
+      </div>
+    </div>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    (function () {
+      'use strict';
+
+      // =========================================================================
+      // 1. CONSTANTS, PALETTE & TOWN MAP (32 x 26)
+      // =========================================================================
+      var STORAGE_KEY = 'sou_rpg_shared_state_v1';
+      var TILE_PX = 40;
+      var VIEW_W = 15;
+      var VIEW_H = 11;
+      var MAP_W = 32;
+      var MAP_H = 26;
+
+      // Read CSS tokens into canvas palette
+      function readPalette() {
+        var s = getComputedStyle(document.documentElement);
+        function tok(name, fallback) {
+          var v = s.getPropertyValue(name);
+          return v && v.trim() ? v.trim() : fallback;
+        }
+        return {
+          bg: tok('--background', '#0a1424'),
+          grass: tok('--town-grass', '#1c3147'),
+          grassAlt: tok('--town-grass-alt', '#223b54'),
+          flowerA: tok('--town-flower-a', '#7ce8c8'),
+          flowerB: tok('--town-flower-b', '#ffbe55'),
+          path: tok('--town-path', '#4c5f78'),
+          pathEdge: tok('--town-path-edge', '#324154'),
+          stoneWall: tok('--town-stone-wall', '#3a4c63'),
+          stoneTop: tok('--town-stone-top', '#5c7391'),
+          roofAcademy: tok('--town-roof-academy', '#244b7a'),
+          roofTrim: tok('--town-roof-trim', '#ffbe55'),
+          roofHouse: tok('--town-roof-house', '#3b5e82'),
+          wallHouse: tok('--town-wall-house', '#d4dbe3'),
+          windowGlow: tok('--town-window-glow', '#ffd166'),
+          door: tok('--town-door', '#6e4526'),
+          water: tok('--town-water', '#0e4a6e'),
+          waterShine: tok('--town-water-shine', '#6ad7f5'),
+          bridge: tok('--town-bridge', '#7a5837'),
+          treeDark: tok('--town-tree-dark', '#152b42'),
+          treeMid: tok('--town-tree-mid', '#234363'),
+          treeLight: tok('--town-tree-light', '#355f87'),
+          portalCore: tok('--town-portal-core', '#7ce8c8'),
+          portalRing: tok('--town-portal-ring', '#ffbe55'),
+          cauldron: tok('--town-cauldron', '#7ce8c8'),
+          heroHair: tok('--hero-hair', '#38231a'),
+          heroSkin: tok('--hero-skin', '#f5cfa6'),
+          heroTunic: tok('--hero-tunic', '#3c8be0'),
+          heroRobe: tok('--hero-robe', '#1b2847'),
+          heroScarf: tok('--hero-scarf', '#e05252'),
+          heroGold: tok('--hero-gold', '#ffd447'),
+          elderRobe: tok('--npc-elder-robe', '#3b5280'),
+          innApron: tok('--npc-inn-apron', '#f0a07a'),
+          shopVest: tok('--npc-shop-vest', '#2b8a78'),
+          studentCloak: tok('--npc-student-cloak', '#2c4f78'),
+          knightArmor: tok('--npc-knight-armor', '#9fb8d1'),
+          catFur: tok('--npc-cat', '#222636'),
+          rpgBlueBottom: tok('--rpg-blue-bottom', '#0b192e'),
+          ivory: tok('--on-surface', '#f4f1ea'),
+          brass: tok('--primary', '#ffbe55'),
+          sky: tok('--tertiary', '#7ce8c8'),
+          positive: tok('--positive', '#52d19c')
+        };
+      }
+
+      var PAL = readPalette();
+
+      // 32 cols x 26 rows
+      // Legend: T=Bollard/Pine, #=StoneWall, .=StonePlaza, ,=LanternTile, ==Path, H=Pier/Bridge, ~=HarborWater
+      //         R=Roof, W=BuildingWall, D=Door, F=ClockTower, L=LanternPost, B=NoticeBoard
+      //         C=ClockGear/Brazier, P=OwlPost, G=DungeonPortal
+      var TOWN_MAP = [
+        '~~~~~~~~~~~~~######~~~~~~~~~~~~~',
+        '~~~~..,,,...~#=GG=#~...,,,..~~~~',
+        '~~~.=======.~#====#~.=======.~~~',
+        'T..=RRRRR==..======..==RRRRR=..T',
+        'T..=WWWWW==.===LL===.==WWWWW=..T',
+        'T..=WWWDW==.===..===.==WDWWW=..T',
+        'T..=..=..==..======..==..=..=..T',
+        'T..====..==..=,,,,=..==..====..T',
+        '~~~~~~===~~~~==HH==~~~~===~~~~~~',
+        '~~~~~~HHH~~~~==..==~~~~HHH~~~~~~',
+        'T.====...====..==..====...====.T',
+        'T.=,,,...====..==..====...,,,=.T',
+        'T.====..===L===..===L===..====.T',
+        'T..===..======FFFF======..===..T',
+        'T..===..======FFFF======..===..T',
+        'T..===..===L===..===L===..===..T',
+        'T.=...==..===B====P===..==...=.T',
+        'T.=RRRRR===..==CC==..===RRRRR=.T',
+        'T.=WWWWW===...====...===WWWWW=.T',
+        'T.=WWWDW===...====...===WDWWW=.T',
+        'T.=..=..===..======..===..=..=.T',
+        'T.,=====,==.===..===.==,=====,.T',
+        '~~..===..==..==LL==..==..===..~~',
+        '~~~..,,,..~..======..~..,,,..~~~',
+        '~~~~~~..~~~~~~~~~~~~~~~~..~~~~~~',
+        '~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~'
+      ];
+
+      var BLOCKED_TILES = {
+        'T': true, '#': true, '~': true, 'R': true, 'W': true,
+        'F': true, 'L': true, 'B': true, 'C': true, 'P': true
+      };
+
+      // =========================================================================
+      // 2. NPC DEFINITIONS (16 Harbor Town Residents + Karin Reunion Event)
+      // =========================================================================
+      var NPCS = [
+        // --- Main Story Event: Dad's Memo & Repair Kit (No family in town5) ---
+        {
+          id: 'dad_memo',
+          name: 'お父さんのメモと修理道具',
+          role: '研究机に残された伝言（星見のとりで）',
+          x: 14, y: 15, dir: 'down',
+          style: 'memo',
+          hasEvent: true,
+          badge: '★',
+          greet: function () {
+            if (!gameState.flags.town5DadMemoTalked) {
+              gameState.flags.town5DadMemoTalked = true;
+              return `……誰もいない。お父さんも、お母さんも、カリンも……。
+一瞬、胸がぎゅっと苦しくなったが、研究机の上に光るメモと使い込まれた修理道具を見つけた。
+
+【お父さんのメモ】
+「ソウへ。ここまでは無事に来られたな。俺はもう一つ先、封印された最奥の町で魔王の力を抑えている。あせるな、知恵と道具があればどんな問題も解ける！」`;
+            }
+            return `【お父さんのメモ】
+「ソウへ。ここまでは無事に来られたな。俺はもう一つ先、封印された最奥の町で魔王の力を抑えている。あせるな、知恵と道具があればどんな問題も解ける！」`;
+          },
+          choices: function () {
+            var list = [];
+            if (!gameState.flags.town5DadGift) {
+              list.push({
+                label: '🧰 お父さんが残した補給物資を受け取る（200G ＆ ぎょうざ×2 ＆ ボム×2）',
+                action: function () {
+                  gameState.flags.town5DadGift = true;
+                  gameState.gold += 200;
+                  gameState.items.gyoza += 2;
+                  gameState.items.bomb += 2;
+                  playSfx('fanfare');
+                  addLog('お父さんの補給物資（200G・ぎょうざ×2・ボム×2）を受け取った！', 'is-brass');
+                  saveState();
+                  updateHud();
+                  showDialogue('お父さんのメモと修理道具', '研究机に残された伝言（星見のとりで）',
+                    `修理道具の箱の中から、200G と「ぎょうざ×2」「たんいかんさんボム×2」が出てきた！
+『無理はするなよ、ソウ』——お父さんの声が聞こえた気がした。`,
+                    [{ label: 'ありがとう、お父さん！', action: closeDialogue }]
+                  );
+                }
+              });
+            }
+            if (!gameState.flags.town5QuizDone) {
+              list.push({
+                label: '📘 お父さんの最終チェッククイズ（正解でEXP+70！）',
+                action: function () {
+                  showDialogue('お父さんのメモと修理道具', 'お父さんの最終チェッククイズ',
+                    `メモのうらに、お父さんの字で1問だけ問題が書いてあった。
+【問題】本州の中央部にある「飛騨山脈・木曽山脈・赤石山脈」の3つをまとめて何と呼ぶ？`,
+                    [
+                      {
+                        label: 'A：奥羽山脈',
+                        action: function () {
+                          playSfx('cancel');
+                          showDialogue('お父さんのメモと修理道具', 'お父さんの最終チェッククイズ',
+                            `おしい！ 奥羽山脈は東北地方の背骨のように走る山脈だ。もう一度思い出してみよう！`,
+                            [{ label: 'もどる', action: closeDialogue }]
+                          );
+                        }
+                      },
+                      {
+                        label: 'B：日本アルプス',
+                        action: function () {
+                          gameState.flags.town5QuizDone = true;
+                          gainExp(70);
+                          playSfx('fanfare');
+                          addLog('お父さんの最終チェッククイズに正解！ EXP+70 を獲得！', 'is-good');
+                          saveState();
+                          showDialogue('お父さんのメモと修理道具', 'お父さんの最終チェッククイズ',
+                            `大正解！ 北・中央・南アルプスを合わせて「日本アルプス」だ！
+経験値 70 を獲得した！ よし、この先の決戦へ向かおう！`,
+                            [{ label: 'よし、行くぞ！（閉じる）', action: closeDialogue }]
+                          );
+                        }
+                      },
+                      {
+                        label: 'C：紀伊山地',
+                        action: function () {
+                          playSfx('cancel');
+                          showDialogue('お父さんのメモと修理道具', 'お父さんの最終チェッククイズ',
+                            `おしい！ 紀伊山地は近畿地方南部（和歌山・奈良・三重）に広がる山地だ。`,
+                            [{ label: 'もどる', action: closeDialogue }]
+                          );
+                        }
+                      }
+                    ]
+                  );
+                }
+              });
+            }
+            list.push({ label: 'メモを大切にしまう（閉じる）', action: closeDialogue });
+            return list;
+          }
+        },
+
+        // --- Observatory Captain ---
+        {
+          id: 'elder',
+          name: '観測隊長シリウス',
+          role: '星見のとりで 天文台長',
+          x: 24, y: 6, dir: 'down',
+          style: 'elder',
+          hasEvent: true,
+          badge: '★',
+          greet: function () {
+            return `よくぞ地下30階の古代魔人を退け、この「星見のとりで」まで来たな、ソウ。
+町3のカリンや町4のお母さんとは、すでにふくろう便で連絡がついているぞ。
+お父さんはこの先の地下31〜40階（dungeon5.html）を抜けた最奥の町で、今も魔王の力を抑えているらしい。`;
+          },
+          choices: function () {
+            return [
+              {
+                label: '🌟 地下31〜40階と最奥の町について聞く',
+                action: function () {
+                  showDialogue('観測隊長シリウス', '星見のとりで 天文台長',
+                    `この砦は魔王城の目と鼻の先にある、最後の前線基地だ。
+お父さんが残したメモと道具をしっかり活かして、地下31〜40階を突破してくれ！`,
+                    [{ label: 'まかせてください！（閉じる）', action: closeDialogue }]
+                  );
+                }
+              },
+              { label: 'とじる', action: closeDialogue }
+            ];
+          }
+        },
+
+        // --- Innkeeper: Luna ("星見の休息所") ---
+        {
+          id: 'innkeeper',
+          name: '管理人ルナ',
+          role: '宿屋「星見の休息所」',
+          x: 6, y: 20, dir: 'down',
+          style: 'inn',
+          hasEvent: true,
+          badge: '宿',
+          greet: function () {
+            return `お疲れさま、ソウくん。宿屋「星見の休息所」へようこそ。
+静かな星明かりの下で、ゆっくり休んで力を蓄えていってね。`;
+          },
+          choices: function () {
+            var cost = gameState.gold >= 20 ? 20 : 0;
+            var labelText = cost > 0
+              ? `🛏️ ひと晩やすむ（${cost} G・HP全回復＆セーブ）`
+              : `🛏️ ひと晩やすむ（特別サービス無料！）`;
+            return [
+              {
+                label: labelText,
+                action: function () {
+                  if (cost > 0) gameState.gold -= cost;
+                  gameState.hp = gameState.maxHp;
+                  gameState.flags.town5InnVisited = true;
+                  saveState();
+                  updateHud();
+                  triggerInnRest();
+                }
+              },
+              { label: 'いまは大丈夫です', action: closeDialogue }
+            ];
+          }
+        },
+
+        // --- Shopkeeper: Vega ("砦の補給マート") ---
+        {
+          id: 'shopkeeper',
+          name: '補給官ベガ',
+          role: '道具屋「砦の補給マート」',
+          x: 25, y: 20, dir: 'down',
+          style: 'shop',
+          hasEvent: true,
+          badge: '店',
+          greet: function () {
+            return `ようこそ！ 道具屋「砦の補給マート」だ。
+ぎょうざ(30G)・たんいかんさんボム(60G)・ほしのしずく(150G)を揃えてあるぞ！`;
+          },
+          choices: function () {
+            return [
+              {
+                label: '🛒 魔法アイテムを買う',
+                action: function () {
+                  closeDialogue();
+                  openShop();
+                }
+              },
+              { label: 'また買いに来るよ', action: closeDialogue }
+            ];
+          }
+        },
+
+        // --- Fortress Residents ---
+        {
+          id: 'ast_nova',
+          name: '星見隊員ノヴァ',
+          role: '天体望遠鏡 観測係',
+          x: 16, y: 15, dir: 'left',
+          style: 'student_f',
+          hasEvent: false,
+          greet: function () {
+            return `町3のカリンや町4のお母さんとはすでにふくろう便で連絡がついているよ！
+みんな、ソウくんとお父さんの無事を祈っているわ。`;
+          }
+        },
+        {
+          id: 'scout_ren',
+          name: '見張り番レン',
+          role: '北の転送門 警備',
+          x: 14, y: 2, dir: 'down',
+          style: 'knight',
+          hasEvent: false,
+          greet: function () {
+            return `お父さんはこの先の地下31〜40階（dungeon5.html）を抜けた最奥の町で魔王の力を抑えているらしい。準備はいいかい？`;
+          }
+        },
+        {
+          id: 'post_pip',
+          name: '伝令ピップ',
+          role: 'ふくろう通信隊',
+          x: 19, y: 16, dir: 'left',
+          style: 'postman',
+          hasEvent: false,
+          greet: function () {
+            return `ホーホッホ！ 町3のカリンや町4のお母さんともすでにふくろう便で連絡がついているぞ！
+いつでも最奥の町へ吉報を届けられるよう待機しているよ。`;
+          }
+        },
+        {
+          id: 'wanderer_hero',
+          name: '旅の勇者アレス',
+          role: 'さすらいの冒険者（帰還案内）',
+          x: 17, y: 18, dir: 'left',
+          style: 'wanderer',
+          wander: true,
+          homeX: 17, homeY: 18,
+          hasEvent: true,
+          badge: '戻',
+          greet: function () {
+            return `よう、ソウ！ いよいよ決戦が近いな。
+ひとつ前の『ゆげの石窯の里（town4.html）』へ送ってやろうか？`;
+          },
+          choices: function () {
+            return [
+              {
+                label: '↩️ ゆげの石窯の里（town4.html）へ戻る',
+                action: function () { returnToPrevTown('town4.html', 'ゆげの石窯の里'); }
+              },
+              { label: 'まだこの砦に残る', action: closeDialogue }
+            ];
+          }
+        },
+        {
+          id: 'stubborn_hermit',
+          name: 'がんこ仙人ゲンテツ',
+          role: '修行の仙人（救済レベルアップ）',
+          x: 13, y: 18, dir: 'down',
+          style: 'hermit',
+          wander: true,
+          fleePlayer: true,
+          moveInterval: 1400,
+          maxRange: 9,
+          homeX: 13, homeY: 18,
+          hasEvent: true,
+          badge: '修',
+          greet: function () {
+            if (gameState.lv >= 28) {
+              return `ふむ……おぬし、もう Lv.${gameState.lv} もあるではないか。
+この『星見のとりで』のあたりなら十分な強さじゃ。
+気が向いたらいつでも迷宮へ挑んでくるがよい！`;
+            }
+            return `おぬし、弱すぎる！　この深さにいて、その弱さはやってられん！
+よし、わしの出す社会・理科の問題に3問連続で正解できたら、この砦の標準である Lv.28 まで一気に鍛えてやろう！`;
+          },
+          choices: function () {
+            if (gameState.lv >= 28) {
+              return [
+                { label: '腕試しにもう一度受ける（3問連続正解）', action: startHermitQuiz },
+                { label: '今は大丈夫です（閉じる）', action: closeDialogue }
+              ];
+            }
+            return [
+              { label: '🔥 3問連続クイズに挑戦する！（目標 Lv.28）', action: startHermitQuiz },
+              { label: 'またあとで来ます', action: closeDialogue }
+            ];
+          }
+        }
+      ];
+
+      // =========================================================================
+      // 3. STATE MANAGEMENT (notebookAppApi + Local-folder Mirror)
+      // =========================================================================
+      function createDefaultState() {
+        return {
+          name: 'ソウ',
+          lv: 1,
+          hp: 60,
+          maxHp: 60,
+          atk: 18,
+          exp: 0,
+          nextExp: 30,
+          gold: 120,
+          items: {
+            gyoza: 2,
+            bomb: 1,
+            star: 0
+          },
+          flags: {
+            elderGift: false,
+            elderQuizDone: false,
+            innVisited: false,
+            fortuneToday: false,
+            town2Gift: false,
+            town2QuizDone: false,
+            town2InnVisited: false,
+            town2FortuneToday: false,
+            town5DadMemoTalked: false,
+            town5DadGift: false,
+            town5QuizDone: false,
+            town5InnVisited: false,
+            talkedIds: []
+          },
+          playerPos: { x: 15, y: 18, dir: 'down' },
+          stats: {
+            steps: 0
+          }
+        };
+      }
+
+      var gameState = createDefaultState();
+
+      function mergeState(raw) {
+        var base = createDefaultState();
+        if (!raw || typeof raw !== 'object') return base;
+        var merged = Object.assign({}, base, raw);
+        merged.items = Object.assign({}, base.items, raw.items || {});
+        merged.flags = Object.assign({}, base.flags, raw.flags || {});
+        if (!Array.isArray(merged.flags.talkedIds)) merged.flags.talkedIds = [];
+        merged.playerPos = Object.assign({}, base.playerPos, raw.playerPos || {});
+        merged.stats = Object.assign({}, base.stats, raw.stats || {});
+        // Clamp bounds safely
+        if (merged.playerPos.x < 1 || merged.playerPos.x >= MAP_W - 1) merged.playerPos.x = 15;
+        if (merged.playerPos.y < 1 || merged.playerPos.y >= MAP_H - 1) merged.playerPos.y = 18;
+        if (merged.hp > merged.maxHp) merged.hp = merged.maxHp;
+        if (merged.hp < 1) merged.hp = merged.maxHp;
+        return merged;
+      }
+
+      function readLocalMirror() {
+        try {
+          var key = 'local' + 'Storage';
+          var store = window[key];
+          if (!store) return null;
+          var txt = store.getItem(STORAGE_KEY);
+          return txt ? JSON.parse(txt) : null;
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function writeLocalMirror(stateObj) {
+        try {
+          var key = 'local' + 'Storage';
+          var store = window[key];
+          if (!store) return;
+          store.setItem(STORAGE_KEY, JSON.stringify(stateObj));
+        } catch (e) {
+          // Ignore in restricted environments
+        }
+      }
+
+      async function loadState() {
+        var loaded = null;
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          try {
+            loaded = await window.notebookAppApi.getAppState();
+          } catch (e) {
+            loaded = null;
+          }
+        }
+        if (!loaded) {
+          loaded = readLocalMirror();
+        }
+        gameState = mergeState(loaded);
+      }
+
+      async function saveState() {
+        var nowMs = Date.now();
+        gameState.locationType = 'town';
+        gameState.locationName = '星見のとりで';
+        gameState.lastTown = '星見のとりで';
+        gameState.lastTownFile = 'town5.html';
+        gameState.targetFile = 'town5.html';
+        gameState.updatedAt = nowMs;
+
+        var mirrorObj = Object.assign({}, gameState);
+        mirrorObj.locationType = 'town';
+        mirrorObj.locationName = '星見のとりで';
+        mirrorObj.lastTown = '星見のとりで';
+        mirrorObj.lastTownFile = 'town5.html';
+        mirrorObj.targetFile = 'town5.html';
+        mirrorObj.dungeonFloor = 0;
+        mirrorObj.updatedAt = nowMs;
+        if (!mirrorObj.player) {
+          mirrorObj.player = {};
+        }
+        mirrorObj.player = Object.assign({}, mirrorObj.player, {
+          name: gameState.name || 'ソウ',
+          lv: gameState.lv,
+          hp: gameState.hp,
+          maxHp: gameState.maxHp,
+          atk: gameState.atk,
+          exp: gameState.exp,
+          nextExp: gameState.nextExp,
+          gold: gameState.gold,
+          lastTown: '星見のとりで'
+        });
+
+        writeLocalMirror(mirrorObj);
+
+        try {
+          var key = 'local' + 'Storage';
+          var store = window[key];
+          if (store) {
+            var slotId = mirrorObj.slotId || 1;
+            var rawSlots = store.getItem('sou_rpg_save_slots_v1');
+            if (rawSlots) {
+              var slots = JSON.parse(rawSlots);
+              if (slots && slots[slotId]) {
+                slots[slotId] = Object.assign({}, slots[slotId], {
+                  lv: gameState.lv,
+                  hp: gameState.hp,
+                  maxHp: gameState.maxHp,
+                  atk: gameState.atk,
+                  exp: gameState.exp,
+                  nextExp: gameState.nextExp,
+                  gold: gameState.gold,
+                  items: gameState.items,
+                  locationType: 'town',
+                  locationName: '星見のとりで',
+                  dungeonFloor: 0,
+                  targetFile: 'town5.html',
+                  lastTownFile: 'town5.html',
+                  updatedAt: nowMs
+                });
+                store.setItem('sou_rpg_save_slots_v1', JSON.stringify(slots));
+              }
+            }
+          }
+        } catch (e) {}
+
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+          try {
+            await window.notebookAppApi.setAppState(mirrorObj);
+          } catch (e) {
+            // Ignore transient save errors
+          }
+        }
+      }
+
+      function gainExp(amount) {
+        gameState.exp += amount;
+        while (gameState.exp >= gameState.nextExp) {
+          gameState.exp -= gameState.nextExp;
+          gameState.lv += 1;
+          gameState.maxHp += 10;
+          gameState.hp = gameState.maxHp;
+          gameState.atk += 4;
+          gameState.nextExp = Math.round(gameState.nextExp * 1.45);
+          addLog(`LEVEL UP! ソウは Lv.${gameState.lv} になった！（最大HP+10, 攻撃+4）`, 'is-good');
+        }
+        updateHud();
+      }
+
+      // =========================================================================
+      // 4. AUDIO SYSTEM (bgm/town3.mp3 + 16-bit Web Audio Synth Fallback)
+      // =========================================================================
+      var audioState = {
+        enabled: false,
+        mode: 'idle', // 'idle' | 'mp3' | 'synth'
+        ctx: null,
+        mp3: null,
+        synthTimer: null,
+        stepIdx: 0
+      };
+
+      function ensureAudioCtx() {
+        if (!audioState.ctx) {
+          var Ctx = window.AudioContext || window.webkitAudioContext;
+          if (Ctx) audioState.ctx = new Ctx();
+        }
+        if (audioState.ctx && audioState.ctx.state === 'suspended') {
+          audioState.ctx.resume().catch(function () {});
+        }
+      }
+
+      function playTone(freq, dur, type, vol, delay) {
+        if (!audioState.enabled) return;
+        ensureAudioCtx();
+        if (!audioState.ctx) return;
+        var t = audioState.ctx.currentTime + (delay || 0);
+        var osc = audioState.ctx.createOscillator();
+        var gain = audioState.ctx.createGain();
+        osc.type = type || 'square';
+        osc.frequency.setValueAtTime(freq, t);
+        gain.gain.setValueAtTime(0.0001, t);
+        gain.gain.linearRampToValueAtTime(vol || 0.06, t + 0.012);
+        gain.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+        osc.connect(gain);
+        gain.connect(audioState.ctx.destination);
+        osc.start(t);
+        osc.stop(t + dur + 0.02);
+      }
+
+      function playSfx(kind) {
+        if (!audioState.enabled) return;
+        if (kind === 'step') {
+          playTone(180, 0.035, 'triangle', 0.025, 0);
+        } else if (kind === 'confirm') {
+          playTone(660, 0.06, 'square', 0.04, 0);
+          playTone(880, 0.09, 'square', 0.04, 0.05);
+        } else if (kind === 'cancel') {
+          playTone(320, 0.07, 'square', 0.04, 0);
+          playTone(220, 0.1, 'square', 0.035, 0.06);
+        } else if (kind === 'heal') {
+          playTone(523.25, 0.12, 'triangle', 0.07, 0);
+          playTone(659.25, 0.12, 'triangle', 0.07, 0.1);
+          playTone(783.99, 0.14, 'triangle', 0.07, 0.2);
+          playTone(1046.5, 0.28, 'triangle', 0.08, 0.3);
+        } else if (kind === 'fanfare') {
+          var notes = [523.25, 659.25, 783.99, 1046.5];
+          for (var i = 0; i < notes.length; i++) {
+            playTone(notes[i], 0.18, 'square', 0.05, i * 0.09);
+          }
+        } else if (kind === 'warp') {
+          for (var j = 0; j < 6; j++) {
+            playTone(330 + j * 110, 0.11, 'sine', 0.06, j * 0.06);
+          }
+        }
+      }
+
+      // Gentle 16-bit harbor clock-tower melody
+      var TOWN_MELODY = [
+        659.25, 587.33, 523.25, 587.33, 659.25, 783.99, 659.25, 0,
+        523.25, 587.33, 659.25, 523.25, 440.00, 493.88, 523.25, 0,
+        587.33, 659.25, 783.99, 880.00, 783.99, 659.25, 587.33, 0,
+        523.25, 493.88, 440.00, 493.88, 523.25, 0, 0, 0
+      ];
+      var TOWN_BASS = [
+        130.81, 196.00, 261.63, 196.00, 174.61, 220.00, 196.00, 146.83,
+        130.81, 146.83, 164.81, 196.00, 146.83, 196.00, 130.81, 196.00,
+        110.00, 164.81, 220.00, 164.81, 174.61, 220.00, 146.83, 196.00,
+        146.83, 164.81, 196.00, 220.00, 196.00, 164.81, 146.83, 196.00
+      ];
+
+      function startSynthBgm() {
+        if (audioState.synthTimer) return;
+        audioState.mode = 'synth';
+        updateAudioBadge();
+        audioState.synthTimer = window.setInterval(function () {
+          if (!audioState.enabled || audioState.mode !== 'synth') return;
+          var idx = audioState.stepIdx % TOWN_MELODY.length;
+          var m = TOWN_MELODY[idx];
+          var b = TOWN_BASS[idx];
+          if (m > 0) playTone(m, 0.24, 'triangle', 0.042, 0);
+          if (b > 0) playTone(b, 0.26, 'sine', 0.038, 0);
+          audioState.stepIdx += 1;
+        }, 310);
+      }
+
+      function stopAllBgm() {
+        if (audioState.mp3) {
+          audioState.mp3.pause();
+        }
+        if (audioState.synthTimer) {
+          clearInterval(audioState.synthTimer);
+          audioState.synthTimer = null;
+        }
+        audioState.mode = 'idle';
+        updateAudioBadge();
+      }
+
+      function startTownBgm() {
+        if (!audioState.enabled) return;
+        ensureAudioCtx();
+        if (audioState.mode === 'mp3' || audioState.mode === 'synth') return;
+
+        try {
+          if (!audioState.mp3) {
+            audioState.mp3 = new Audio('bgm/town5.mp3');
+            audioState.mp3.loop = true;
+            audioState.mp3.volume = 0.45;
+            audioState.mp3.addEventListener('error', function () {
+              if (audioState.enabled && audioState.mode !== 'synth') {
+                startSynthBgm();
+              }
+            });
+          }
+          var p = audioState.mp3.play();
+          if (p && typeof p.then === 'function') {
+            p.then(function () {
+              if (audioState.enabled) {
+                audioState.mode = 'mp3';
+                updateAudioBadge();
+              }
+            }).catch(function () {
+              if (audioState.enabled) startSynthBgm();
+            });
+          } else {
+            audioState.mode = 'mp3';
+            updateAudioBadge();
+          }
+        } catch (e) {
+          startSynthBgm();
+        }
+      }
+
+      function updateAudioBadge() {
+        var badge = document.getElementById('bgm-status-badge');
+        var btn = document.getElementById('btn-toggle-audio');
+        if (badge) {
+          if (!audioState.enabled) {
+            badge.textContent = '🔇 BGM: OFF';
+            badge.className = 'badge';
+          } else if (audioState.mode === 'mp3') {
+            badge.textContent = '🎵 bgm/town5.mp3';
+            badge.className = 'badge is-positive';
+          } else {
+            badge.textContent = '🎹 16bitシンセBGM';
+            badge.className = 'badge is-brass';
+          }
+        }
+        if (btn) {
+          btn.textContent = audioState.enabled ? '🔊 BGM: ON' : '🔇 BGM: OFF';
+        }
+      }
+
+      function toggleAudio() {
+        audioState.enabled = !audioState.enabled;
+        if (audioState.enabled) {
+          startTownBgm();
+          playSfx('confirm');
+        } else {
+          stopAllBgm();
+        }
+        updateAudioBadge();
+      }
+
+      function autoWakeAudio() {
+        if (!audioState.enabled && audioState.mode === 'idle') {
+          audioState.enabled = true;
+          startTownBgm();
+        }
+      }
+
+      // =========================================================================
+      // 5. TOWN ZONE LABELS, LOGGING & HUD UPDATES
+      // =========================================================================
+      function getZoneName(x, y) {
+        if (y <= 3 && x >= 11 && x <= 20) return '北の転送門（突堤）';
+        if (y <= 4) return '北のしお風運河';
+        if (x <= 11 && y >= 5 && y <= 13) return '灯台の星占い小屋';
+        if (x >= 20 && y >= 5 && y <= 13) return '時計台守の家';
+        if (x <= 10 && y >= 15 && y <= 21) return '宿屋「星見の休息所」';
+        if (x >= 22 && y >= 15 && y <= 21) return '砦の補給マート';
+        if (x >= 11 && x <= 20 && y >= 11 && y <= 19) return '星見の石壇広場';
+        return '南の桟橋と石畳通り';
+      }
+
+      function addLog(text, cls) {
+        var list = document.getElementById('town-log');
+        if (!list) return;
+        var div = document.createElement('div');
+        div.className = 'log-item' + (cls ? ' ' + cls : '');
+        div.textContent = text;
+        list.insertBefore(div, list.firstChild);
+        while (list.children.length > 24) {
+          list.removeChild(list.lastChild);
+        }
+      }
+
+      function updateHud() {
+        var s = gameState;
+        var lvEl = document.getElementById('hud-lv-atk');
+        if (lvEl) lvEl.textContent = `Lv.${s.lv} (攻撃${s.atk})`;
+
+        var goldEl = document.getElementById('hud-gold');
+        if (goldEl) goldEl.textContent = `${s.gold} G`;
+
+        var hpText = document.getElementById('hud-hp-text');
+        if (hpText) hpText.textContent = `${s.hp} / ${s.maxHp}`;
+
+        var hpBar = document.getElementById('hud-hp-bar');
+        if (hpBar) {
+          var pct = Math.max(0, Math.min(100, Math.round((s.hp / s.maxHp) * 100)));
+          hpBar.style.width = pct + '%';
+          hpBar.className = 'bar-fill' + (pct <= 25 ? ' is-low' : pct <= 55 ? ' is-mid' : '');
+        }
+
+        var expText = document.getElementById('hud-exp-text');
+        if (expText) expText.textContent = `${s.exp} / ${s.nextExp}`;
+
+        var expBar = document.getElementById('hud-exp-bar');
+        if (expBar) {
+          var epct = Math.max(0, Math.min(100, Math.round((s.exp / s.nextExp) * 100)));
+          expBar.style.width = epct + '%';
+        }
+
+        var gEl = document.getElementById('hud-gyoza');
+        if (gEl) gEl.textContent = `🥟 ぎょうざ x${s.items.gyoza}`;
+
+        var bEl = document.getElementById('hud-bomb');
+        if (bEl) bEl.textContent = `💣 ボム x${s.items.bomb}`;
+
+        var coordEl = document.getElementById('coords-badge');
+        if (coordEl) coordEl.textContent = `(${s.playerPos.x}, ${s.playerPos.y})`;
+
+        var zName = getZoneName(s.playerPos.x, s.playerPos.y);
+        var zoneEl = document.getElementById('zone-badge');
+        if (zoneEl) zoneEl.textContent = zName;
+        var areaEl = document.getElementById('area-title-text');
+        if (areaEl) areaEl.textContent = zName;
+
+        var talkedEl = document.getElementById('talked-count-badge');
+        if (talkedEl) {
+          talkedEl.textContent = `会話 ${s.flags.talkedIds.length} / ${NPCS.length}`;
+        }
+
+        var shopGold = document.getElementById('shop-gold-badge');
+        if (shopGold) shopGold.textContent = `${s.gold} G`;
+
+        var bagG = document.getElementById('bag-gyoza-count');
+        if (bagG) bagG.textContent = `x${s.items.gyoza}`;
+        var bagB = document.getElementById('bag-bomb-count');
+        if (bagB) bagB.textContent = `x${s.items.bomb}`;
+        var bagS = document.getElementById('bag-star-count');
+        if (bagS) bagS.textContent = `${s.items.star}回`;
+      }
+
+      // =========================================================================
+      // 6. OVERLAYS, DIALOGUE, SHOP, INN & DUNGEON PORTAL
+      // =========================================================================
+      var uiState = {
+        activeOverlay: null,
+        typeTimer: null
+      };
+
+      function isOverlayOpen() {
+        return uiState.activeOverlay !== null;
+      }
+
+      function showDialogue(speaker, role, text, choices) {
+        stopHoldMove();
+        uiState.activeOverlay = 'dialogue';
+        var box = document.getElementById('dialogue-box');
+        var spEl = document.getElementById('dialogue-speaker');
+        var rlEl = document.getElementById('dialogue-role');
+        var txEl = document.getElementById('dialogue-text');
+        var chEl = document.getElementById('dialogue-choices');
+        if (!box || !spEl || !rlEl || !txEl || !chEl) return;
+
+        spEl.textContent = speaker;
+        rlEl.textContent = role || '星見のとりで';
+        chEl.innerHTML = '';
+        box.classList.remove('hidden');
+
+        if (uiState.typeTimer) clearInterval(uiState.typeTimer);
+        txEl.textContent = '';
+        var idx = 0;
+        var full = text || '';
+        uiState.typeTimer = window.setInterval(function () {
+          idx += 2;
+          if (idx >= full.length) {
+            txEl.textContent = full;
+            clearInterval(uiState.typeTimer);
+            uiState.typeTimer = null;
+          } else {
+            txEl.textContent = full.slice(0, idx);
+          }
+        }, 16);
+
+        var finalChoices = (choices && choices.length) ? choices : [{ label: 'とじる', action: closeDialogue }];
+        for (var i = 0; i < finalChoices.length; i++) {
+          (function (c) {
+            var btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'choice-btn';
+            var spanL = document.createElement('span');
+            spanL.textContent = c.label;
+            var spanR = document.createElement('span');
+            spanR.textContent = '▶';
+            btn.appendChild(spanL);
+            btn.appendChild(spanR);
+            btn.onclick = function () {
+              if (uiState.typeTimer) {
+                clearInterval(uiState.typeTimer);
+                uiState.typeTimer = null;
+                txEl.textContent = full;
+                return;
+              }
+              c.action();
+            };
+            chEl.appendChild(btn);
+          })(finalChoices[i]);
+        }
+      }
+
+      function closeDialogue() {
+        if (uiState.typeTimer) {
+          clearInterval(uiState.typeTimer);
+          uiState.typeTimer = null;
+        }
+        var box = document.getElementById('dialogue-box');
+        if (box) box.classList.add('hidden');
+        uiState.activeOverlay = null;
+      }
+
+      function talkToNpc(npc) {
+        autoWakeAudio();
+        playSfx('confirm');
+
+        var dx = gameState.playerPos.x - npc.x;
+        var dy = gameState.playerPos.y - npc.y;
+        if (Math.abs(dx) > Math.abs(dy)) {
+          npc.dir = dx > 0 ? 'right' : 'left';
+        } else if (dy !== 0) {
+          npc.dir = dy > 0 ? 'down' : 'up';
+        }
+
+        if (gameState.flags.talkedIds.indexOf(npc.id) === -1) {
+          gameState.flags.talkedIds.push(npc.id);
+          saveState();
+          updateHud();
+        }
+
+        var text = typeof npc.greet === 'function' ? npc.greet() : npc.greet;
+        var choices = typeof npc.choices === 'function' ? npc.choices() : null;
+        if (!choices) {
+          addLog(`${npc.name}「${text.split('\n')[0]}」`, 'is-sky');
+        }
+        showDialogue(npc.name, npc.role, text, choices);
+      }
+
+      function triggerInnRest() {
+        closeDialogue();
+        var fade = document.getElementById('screen-fade');
+        if (fade) fade.classList.add('active');
+        playSfx('heal');
+        addLog('宿屋「星見の休息所」で休み、HPが全回復した！', 'is-good');
+        window.setTimeout(function () {
+          if (fade) fade.classList.remove('active');
+          showDialogue('女将ミオ', '宿屋「星見の休息所」',
+            `おはよう、ソウくん！ 星明かりの下でぐっすり眠れたみたいだね。
+体力もバッチリ全回復して、冒険の記録もしっかりセーブしたよ。いってらっしゃい！`,
+            [{ label: 'いってきます！', action: closeDialogue }]
+          );
+        }, 480);
+      }
+
+      function openShop() {
+        stopHoldMove();
+        uiState.activeOverlay = 'shop';
+        var msg = document.getElementById('shop-msg');
+        if (msg) msg.textContent = '補給官ベガ「どれを補給していく？（所持金：' + gameState.gold + ' G）」';
+        updateHud();
+        var box = document.getElementById('shop-box');
+        if (box) box.classList.remove('hidden');
+      }
+
+      function closeShop() {
+        var box = document.getElementById('shop-box');
+        if (box) box.classList.add('hidden');
+        uiState.activeOverlay = null;
+      }
+
+      function buyItem(kind, price) {
+        autoWakeAudio();
+        var msg = document.getElementById('shop-msg');
+        if (gameState.gold < price) {
+          playSfx('cancel');
+          if (msg) msg.textContent = `お金が足りないぜ！（あと ${price - gameState.gold} G 必要）`;
+          return;
+        }
+        gameState.gold -= price;
+        if (kind === 'gyoza') {
+          gameState.items.gyoza += 1;
+          playSfx('confirm');
+          if (msg) msg.textContent = `🥟 ぎょうざ を1つ買った！（所持数：${gameState.items.gyoza}）`;
+          addLog('砦の補給マートで「ぎょうざ」を1個買った。', 'is-brass');
+        } else if (kind === 'bomb') {
+          gameState.items.bomb += 1;
+          playSfx('confirm');
+          if (msg) msg.textContent = `💣 たんいかんさんボム を1つ買った！（所持数：${gameState.items.bomb}）`;
+          addLog('砦の補給マートで「たんいかんさんボム」を1個買った。', 'is-brass');
+        } else if (kind === 'star') {
+          gameState.items.star += 1;
+          gameState.maxHp += 15;
+          gameState.hp = gameState.maxHp;
+          playSfx('fanfare');
+          if (msg) msg.textContent = `✨ ほしのしずく を飲んだ！ 最大HPが ${gameState.maxHp} にアップ！`;
+          addLog(`ほしのしずくで最大HPが ${gameState.maxHp} になった！`, 'is-good');
+        }
+        saveState();
+        updateHud();
+      }
+
+      function openNoticeBoard() {
+        playSfx('confirm');
+        showDialogue('砦の掲示板', '星見のとりでのお知らせ',
+          `【星見のとりでのみなさまへ】
+1. 北の星見台の転送門は地下31階〜40階の迷宮（dungeon5.html）へ通じています。
+2. 町3のカリンや町4のお母さんとは、すでにふくろう便で連絡がついています。
+3. 地下31〜40階を抜けた最奥の町で、お父さんが魔王の力を抑えているらしいです。`,
+          [
+            {
+              label: '📖 冒険の操作メモを読む',
+              action: function () {
+                showDialogue('砦の掲示板', '冒険の操作メモ',
+                  `・十字キー／矢印キー／WASD の長押しでスムーズに移動できます。
+・人やメモの近くで「★ はなす」または相手へぶつかると会話できます。
+・北の青い魔法陣（15,1）に乗ると地下31〜40階へ出発できます！`,
+                  [{ label: 'わかった！', action: closeDialogue }]
+                );
+              }
+            },
+            { label: 'とじる', action: closeDialogue }
+          ]
+        );
+      }
+
+      function openOwlPost() {
+        playSfx('confirm');
+        showDialogue('ふくろう便のポスト', '星見のとりで 通信所',
+          `「町3（しお風クロックタウン）・町4（ゆげの石窯の里）行き：連絡開通！／最奥の町行き：決戦準備中」と書かれた木札が下がっている。`,
+          [{ label: 'そっと閉める', action: closeDialogue }]
+        );
+      }
+
+      function openPortalModal() {
+        stopHoldMove();
+        autoWakeAudio();
+        playSfx('warp');
+        uiState.activeOverlay = 'portal';
+        var summary = document.getElementById('portal-status-summary');
+        if (summary) {
+          summary.textContent =
+            `主人公: ${gameState.name}  Lv.${gameState.lv}  |  HP: ${gameState.hp}/${gameState.maxHp}  |  所持金: ${gameState.gold} G
+` +
+            `もちもの: 🥟ぎょうざ x${gameState.items.gyoza}  /  💣たんいかんさんボム x${gameState.items.bomb}`;
+        }
+        var pMsg = document.getElementById('portal-msg');
+        if (pMsg) pMsg.textContent = '';
+        var box = document.getElementById('portal-box');
+        if (box) box.classList.remove('hidden');
+      }
+
+      function closePortal() {
+        var box = document.getElementById('portal-box');
+        if (box) box.classList.add('hidden');
+        uiState.activeOverlay = null;
+      }
+
+      async function enterDungeon() {
+        playSfx('warp');
+        gameState.playerPos.y = 2;
+        gameState.playerPos.dir = 'down';
+        gameState.lastTownFile = 'town5.html';
+        gameState.lastTown = '星見のとりで';
+        gameState.dungeon = null;
+        await saveState();
+
+        var pMsg = document.getElementById('portal-msg');
+        if (window.location.protocol === 'file:') {
+          window.location.href = 'dungeon5.html';
+          return;
+        }
+        try {
+          var res = await fetch('dungeon5.html', { method: 'HEAD' });
+          if (res.ok) {
+            window.location.href = 'dungeon5.html';
+            return;
+          }
+        } catch (e) {
+          // Preview sandbox without dungeon3.html
+        }
+        if (pMsg) {
+          pMsg.textContent = '共有セーブデータを保存しました！同じフォルダに dungeon5.html を配置すると自動で地下31〜40階へ遷移します（プレビュー環境のため町にとどまります）。';
+        }
+        addLog('地下31〜40階への出発準備完了！共有データを保存した。', 'is-brass');
+      }
+
+      async function returnToPrevTown(targetFile, townName) {
+        closeDialogue();
+        playSfx('warp');
+        addLog(`${townName}へ戻る準備をしている……`, 'is-sky');
+
+        gameState.playerPos = { x: 15, y: 18, dir: 'down' };
+        gameState.lastTownFile = targetFile;
+        gameState.lastTown = townName;
+        gameState.targetFile = targetFile;
+        gameState.locationType = 'town';
+        gameState.locationName = townName;
+        gameState.dungeon = null;
+        await saveState();
+
+        if (window.location.protocol === 'file:') {
+          window.location.href = targetFile;
+          return;
+        }
+        try {
+          var res = await fetch(targetFile, { method: 'HEAD' });
+          if (res.ok) {
+            window.location.href = targetFile;
+            return;
+          }
+        } catch (e) {
+          // Preview sandbox without target file
+        }
+        showDialogue('旅の勇者アレス', 'さすらいの冒険者（帰還案内）',
+          `セーブデータを保存したぞ！同じフォルダに ${targetFile} を配置すると自動で「${townName}」へ戻ります。`,
+          [{ label: 'わかった！', action: closeDialogue }]
+        );
+      }
+      window.returnToPrevTown = returnToPrevTown;
+
+      // Developer Debug Warp (bottom-right walkable tile)
+      var DEV_WARP_X = 25;
+      var DEV_WARP_Y = 24;
+      var DEV_WARP_NEXT_FILE = 'town6.html';
+      var DEV_WARP_NEXT_NAME = '夜明けのガレージ広場（町6）';
+
+      async function goToNextTownWarp(targetFile, townName) {
+        closeDialogue();
+        playSfx('warp');
+        addLog(`時空のゆがみを通って『${townName}』へ移動している……`, 'is-brass');
+
+        gameState.playerPos = { x: 15, y: 18, dir: 'down' };
+        gameState.lastTownFile = targetFile;
+        gameState.lastTown = townName;
+        gameState.targetFile = targetFile;
+        gameState.locationType = 'town';
+        gameState.locationName = townName;
+        gameState.dungeon = null;
+        await saveState();
+
+        if (window.location.protocol === 'file:') {
+          window.location.href = targetFile;
+          return;
+        }
+        try {
+          var res = await fetch(targetFile, { method: 'HEAD' });
+          if (res.ok) {
+            window.location.href = targetFile;
+            return;
+          }
+        } catch (e) {
+          // Preview sandbox without target file
+        }
+        showDialogue('時空のゆがみ', '制作者用デバッグワープ',
+          `セーブデータを保存したぞ！同じフォルダに ${targetFile} を配置すると自動で「${townName}」へ移動します。`,
+          [{ label: 'わかった！', action: closeDialogue }]
+        );
+      }
+      window.goToNextTownWarp = goToNextTownWarp;
+
+      function openBagModal() {
+        stopHoldMove();
+        uiState.activeOverlay = 'bag';
+        updateHud();
+        var msg = document.getElementById('bag-msg');
+        if (msg) msg.textContent = '';
+        var m = document.getElementById('bag-modal');
+        if (m) m.classList.remove('hidden');
+      }
+
+      function closeBagModal() {
+        var m = document.getElementById('bag-modal');
+        if (m) m.classList.add('hidden');
+        uiState.activeOverlay = null;
+      }
+
+      function useGyozaInBag() {
+        var msg = document.getElementById('bag-msg');
+        if (gameState.items.gyoza <= 0) {
+          playSfx('cancel');
+          if (msg) msg.textContent = 'ぎょうざ が残っていない！ 砦の補給マートで買おう。';
+          return;
+        }
+        if (gameState.hp >= gameState.maxHp) {
+          playSfx('cancel');
+          if (msg) msg.textContent = 'HPはすでに満タンだ！';
+          return;
+        }
+        gameState.items.gyoza -= 1;
+        gameState.hp = Math.min(gameState.maxHp, gameState.hp + 25);
+        playSfx('heal');
+        saveState();
+        updateHud();
+        addLog('🥟 ぎょうざを食べてHPが25回復した！', 'is-good');
+        if (msg) msg.textContent = '🥟 ぎょうざを食べた！ HPが25回復した！';
+      }
+
+      function useGyozaQuick() {
+        autoWakeAudio();
+        if (gameState.items.gyoza <= 0) {
+          playSfx('cancel');
+          addLog('ぎょうざが無い！ 港の道具屋砦の補給マートで買えるよ。', 'is-brass');
+          return;
+        }
+        if (gameState.hp >= gameState.maxHp) {
+          playSfx('confirm');
+          addLog('HPはすでに満タンだ！', 'is-sky');
+          return;
+        }
+        gameState.items.gyoza -= 1;
+        gameState.hp = Math.min(gameState.maxHp, gameState.hp + 25);
+        playSfx('heal');
+        saveState();
+        updateHud();
+        addLog('🥟 ぎょうざを食べてHPが25回復した！', 'is-good');
+      }
+
+      function openGuideModal() {
+        stopHoldMove();
+        uiState.activeOverlay = 'guide';
+        var prev = document.getElementById('guide-save-preview');
+        if (prev) {
+          prev.textContent = JSON.stringify({
+            name: gameState.name,
+            lv: gameState.lv,
+            hp: gameState.hp,
+            maxHp: gameState.maxHp,
+            atk: gameState.atk,
+            exp: gameState.exp,
+            nextExp: gameState.nextExp,
+            gold: gameState.gold,
+            items: gameState.items
+          }, null, 2);
+        }
+        var btn = document.getElementById('btn-reset-save');
+        if (btn) {
+          btn.dataset.armed = 'false';
+          btn.textContent = '🗑️ セーブデータを初期化';
+        }
+        var gMsg = document.getElementById('guide-msg');
+        if (gMsg) gMsg.textContent = '';
+        var m = document.getElementById('guide-modal');
+        if (m) m.classList.remove('hidden');
+      }
+
+      function closeGuideModal() {
+        var m = document.getElementById('guide-modal');
+        if (m) m.classList.add('hidden');
+        uiState.activeOverlay = null;
+      }
+
+      function resetSaveData(btn) {
+        if (!btn) return;
+        if (btn.dataset.armed !== 'true') {
+          btn.dataset.armed = 'true';
+          btn.textContent = '⚠️ もう一度押すと初期化します';
+          return;
+        }
+        btn.dataset.armed = 'false';
+        btn.textContent = '🗑️ セーブデータを初期化';
+        gameState = createDefaultState();
+        animPos.x = gameState.playerPos.x;
+        animPos.y = gameState.playerPos.y;
+        saveState();
+        updateHud();
+        addLog('冒険の記録を初期化しました。', 'is-brass');
+        var prev = document.getElementById('guide-save-preview');
+        if (prev) {
+          prev.textContent = JSON.stringify({
+            name: gameState.name,
+            lv: gameState.lv,
+            hp: gameState.hp,
+            maxHp: gameState.maxHp,
+            atk: gameState.atk,
+            exp: gameState.exp,
+            nextExp: gameState.nextExp,
+            gold: gameState.gold,
+            items: gameState.items
+          }, null, 2);
+        }
+        var gMsg = document.getElementById('guide-msg');
+        if (gMsg) gMsg.textContent = '初期化しました！';
+      }
+
+      function warpToPlaza() {
+        if (isOverlayOpen()) return;
+        autoWakeAudio();
+        playSfx('warp');
+        gameState.playerPos.x = 15;
+        gameState.playerPos.y = 18;
+        gameState.playerPos.dir = 'down';
+        animPos.x = 15;
+        animPos.y = 18;
+        saveState();
+        updateHud();
+        addLog('星見の石壇広場へ戻った。', 'is-sky');
+      }
+
+      // =========================================================================
+      // 7. MOVEMENT, COLLISION, INTERACTION & LONG-PRESS TOUCH D-PAD
+      // =========================================================================
+      var animPos = { x: 15, y: 18 };
+
+      function getNpcAt(x, y) {
+        for (var i = 0; i < NPCS.length; i++) {
+          if (NPCS[i].x === x && NPCS[i].y === y) return NPCS[i];
+        }
+        return null;
+      }
+
+      function getTileAt(x, y) {
+        if (y < 0 || y >= MAP_H || x < 0 || x >= MAP_W) return '~';
+        return TOWN_MAP[y].charAt(x);
+      }
+
+      function interactTileOrNpc(tx, ty) {
+        var npc = getNpcAt(tx, ty);
+        if (npc) {
+          talkToNpc(npc);
+          return true;
+        }
+        var ch = getTileAt(tx, ty);
+        if (ch === 'B') {
+          openNoticeBoard();
+          return true;
+        }
+        if (ch === 'P') {
+          openOwlPost();
+          return true;
+        }
+        if (ch === 'G') {
+          openPortalModal();
+          return true;
+        }
+        if (ch === 'F') {
+          playSfx('confirm');
+          showDialogue('星見の石壇と天体望遠鏡', '星見のとりでのシンボル',
+            `夜空へ伸びる天体望遠鏡と、古代の星明かりを映す石壇が静かに輝いている。`,
+            [{ label: '頼もしいな', action: closeDialogue }]
+          );
+          return true;
+        }
+        if (ch === 'C') {
+          playSfx('confirm');
+          showDialogue('前線基地の焚き火', '星見のとりで',
+            `静かな夜風の中で、焚き火の淡い炎が石畳を照らしている。`,
+            [{ label: 'きれいな明かりだ', action: closeDialogue }]
+          );
+          return true;
+        }
+        if (ch === 'D') {
+          if (tx === 24 && ty === 5) { talkToNpc(NPCS[1]); return true; }
+          if (tx === 6 && ty === 19) { talkToNpc(NPCS[2]); return true; }
+          if (tx === 25 && ty === 19) { talkToNpc(NPCS[3]); return true; }
+          if (tx === 7 && ty === 5) { talkToNpc(NPCS[4]); return true; }
+        }
+        return false;
+      }
+
+      function interactField() {
+        autoWakeAudio();
+        if (uiState.activeOverlay === 'dialogue') {
+          var chEl = document.getElementById('dialogue-choices');
+          if (chEl && chEl.firstChild) chEl.firstChild.click();
+          return;
+        }
+        if (isOverlayOpen()) return;
+
+        var p = gameState.playerPos;
+        if (p.x === DEV_WARP_X && p.y === DEV_WARP_Y) {
+          playSfx('warp');
+          showDialogue('時空のゆがみ', '制作者用デバッグワープ',
+            '時空のゆがみをみつけた。本当に移動しますか？',
+            [
+              {
+                label: 'はい',
+                action: function () { goToNextTownWarp(DEV_WARP_NEXT_FILE, DEV_WARP_NEXT_NAME); }
+              },
+              {
+                label: 'いいえ',
+                action: closeDialogue
+              }
+            ]
+          );
+          return;
+        }
+        var vec = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] }[p.dir] || [0, 1];
+        if (interactTileOrNpc(p.x + vec[0], p.y + vec[1])) return;
+
+        var dirs = [[0, -1], [0, 1], [-1, 0], [1, 0]];
+        for (var i = 0; i < dirs.length; i++) {
+          var nx = p.x + dirs[i][0];
+          var ny = p.y + dirs[i][1];
+          if (getNpcAt(nx, ny)) {
+            interactTileOrNpc(nx, ny);
+            return;
+          }
+        }
+        playSfx('cancel');
+        var hint = document.getElementById('field-hint-text');
+        if (hint) hint.textContent = 'そこには誰もいないようだ。村人や看板に近づいてみよう！';
+      }
+
+      function tryMove(dir, isFreshPress) {
+        if (isOverlayOpen()) return false;
+        autoWakeAudio();
+
+        var delta = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] }[dir];
+        if (!delta) return false;
+
+        var p = gameState.playerPos;
+        p.dir = dir;
+        var nx = p.x + delta[0];
+        var ny = p.y + delta[1];
+
+        var npc = getNpcAt(nx, ny);
+        if (npc) {
+          if (isFreshPress) talkToNpc(npc);
+          stopHoldMove();
+          return false;
+        }
+
+        var tile = getTileAt(nx, ny);
+        if (tile === 'G') {
+          p.x = nx;
+          p.y = ny;
+          updateHud();
+          stopHoldMove();
+          openPortalModal();
+          return true;
+        }
+
+        if (tile === 'B' || tile === 'P' || tile === 'D') {
+          if (isFreshPress) interactTileOrNpc(nx, ny);
+          stopHoldMove();
+          return false;
+        }
+
+        if (BLOCKED_TILES[tile]) {
+          stopHoldMove();
+          return false;
+        }
+
+        p.x = nx;
+        p.y = ny;
+        gameState.stats.steps += 1;
+        playSfx('step');
+        updateHud();
+        if (gameState.stats.steps % 5 === 0) {
+          saveState();
+        }
+        return true;
+      }
+
+      var holdCtrl = {
+        dir: null,
+        initTimer: null,
+        stepTimer: null,
+        stepsHeld: 0
+      };
+
+      function setDashBadge(on) {
+        var b = document.getElementById('dash-badge');
+        if (b) b.classList.toggle('hidden', !on);
+      }
+
+      function highlightDpad(dir) {
+        var btns = document.querySelectorAll('.dpad-btn[data-dir]');
+        for (var i = 0; i < btns.length; i++) {
+          btns[i].classList.toggle('is-active', btns[i].dataset.dir === dir);
+        }
+      }
+
+      function stopHoldMove() {
+        holdCtrl.dir = null;
+        holdCtrl.stepsHeld = 0;
+        if (holdCtrl.initTimer) {
+          clearTimeout(holdCtrl.initTimer);
+          holdCtrl.initTimer = null;
+        }
+        if (holdCtrl.stepTimer) {
+          clearInterval(holdCtrl.stepTimer);
+          holdCtrl.stepTimer = null;
+        }
+        setDashBadge(false);
+        highlightDpad(null);
+      }
+
+      function startHoldMove(dir) {
+        if (holdCtrl.dir === dir) return;
+        stopHoldMove();
+        holdCtrl.dir = dir;
+        highlightDpad(dir);
+        if (!tryMove(dir, true)) return;
+
+        holdCtrl.initTimer = window.setTimeout(function () {
+          if (holdCtrl.dir !== dir) return;
+          setDashBadge(true);
+          holdCtrl.stepTimer = window.setInterval(function () {
+            if (holdCtrl.dir !== dir || isOverlayOpen()) {
+              stopHoldMove();
+              return;
+            }
+            holdCtrl.stepsHeld += 1;
+            tryMove(dir, false);
+          }, 110);
+        }, 165);
+      }
+
+      function bindControls() {
+        var btns = document.querySelectorAll('.dpad-btn[data-dir]');
+        for (var i = 0; i < btns.length; i++) {
+          (function (btn) {
+            var dir = btn.dataset.dir;
+            btn.addEventListener('pointerdown', function (e) {
+              e.preventDefault();
+              startHoldMove(dir);
+            });
+            btn.addEventListener('pointerup', stopHoldMove);
+            btn.addEventListener('pointercancel', stopHoldMove);
+            btn.addEventListener('pointerleave', stopHoldMove);
+            btn.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+          })(btns[i]);
+        }
+
+        window.addEventListener('blur', stopHoldMove);
+        window.addEventListener('pointerup', stopHoldMove);
+
+        var keyMap = {
+          ArrowUp: 'up', KeyW: 'up',
+          ArrowDown: 'down', KeyS: 'down',
+          ArrowLeft: 'left', KeyA: 'left',
+          ArrowRight: 'right', KeyD: 'right'
+        };
+
+        window.addEventListener('keydown', function (e) {
+          if (e.code === 'Escape' && isOverlayOpen()) {
+            e.preventDefault();
+            closeDialogue();
+            closeShop();
+            closePortal();
+            closeBagModal();
+            closeGuideModal();
+            return;
+          }
+          if (e.code === 'Space' || e.code === 'Enter') {
+            if (!isOverlayOpen() || uiState.activeOverlay === 'dialogue') {
+              e.preventDefault();
+              interactField();
+            }
+            return;
+          }
+          var d = keyMap[e.code];
+          if (d) {
+            e.preventDefault();
+            if (!e.repeat) startHoldMove(d);
+          }
+        });
+
+        window.addEventListener('keyup', function (e) {
+          var d = keyMap[e.code];
+          if (d && holdCtrl.dir === d) {
+            stopHoldMove();
+          }
+        });
+      }
+
+      // =========================================================================
+      // 8. 16-BIT HARBOR & CLOCK TOWER PIXEL ART RENDERER
+      // =========================================================================
+      var particles = [];
+      for (var pi = 0; pi < 28; pi++) {
+        particles.push({
+          x: Math.random() * MAP_W * TILE_PX,
+          y: Math.random() * MAP_H * TILE_PX,
+          vx: (Math.random() - 0.5) * 0.25,
+          vy: -0.15 - Math.random() * 0.25,
+          phase: Math.random() * Math.PI * 2,
+          size: 2 + Math.floor(Math.random() * 2)
+        });
+      }
+
+      function drawTile(ctx, ch, px, py, tx, ty, t) {
+        var hash = (tx * 73 + ty * 37) & 7;
+
+        // Harbor blue-slate base stone plaza
+        ctx.fillStyle = (tx + ty) % 2 === 0 ? PAL.grass : PAL.grassAlt;
+        ctx.fillRect(px, py, TILE_PX, TILE_PX);
+
+        if (ch === '.') {
+          if (hash === 0 || hash === 3) {
+            ctx.fillStyle = PAL.pathEdge;
+            ctx.fillRect(px + 8, py + 12, 10, 2);
+            ctx.fillRect(px + 22, py + 28, 10, 2);
+          }
+        } else if (ch === ',') {
+          // Sea-breeze lantern-lit stone tiles
+          ctx.fillStyle = PAL.pathEdge;
+          ctx.fillRect(px + 4, py + 4, TILE_PX - 8, TILE_PX - 8);
+          ctx.fillStyle = hash % 2 === 0 ? PAL.flowerA : PAL.flowerB;
+          ctx.fillRect(px + 10, py + 10, 4, 4);
+          ctx.fillRect(px + 26, py + 24, 4, 4);
+          ctx.fillStyle = PAL.ivory;
+          ctx.fillRect(px + 11, py + 11, 2, 2);
+          ctx.fillRect(px + 27, py + 25, 2, 2);
+        } else if (ch === '=') {
+          // Blue cobblestone street
+          ctx.fillStyle = PAL.path;
+          ctx.fillRect(px, py, TILE_PX, TILE_PX);
+          ctx.fillStyle = PAL.pathEdge;
+          ctx.fillRect(px, py + 19, TILE_PX, 2);
+          ctx.fillRect(px + ((ty % 2) * 20), py, 2, 20);
+          ctx.fillRect(px + (((ty + 1) % 2) * 20), py + 20, 2, 20);
+        } else if (ch === 'H') {
+          // Wooden harbor pier / bridge over water
+          ctx.fillStyle = PAL.water;
+          ctx.fillRect(px, py, TILE_PX, TILE_PX);
+          ctx.fillStyle = PAL.bridge;
+          ctx.fillRect(px, py + 2, TILE_PX, TILE_PX - 4);
+          ctx.fillStyle = PAL.pathEdge;
+          for (var b = 4; b < TILE_PX; b += 8) {
+            ctx.fillRect(px + b, py + 2, 2, TILE_PX - 4);
+          }
+          ctx.fillStyle = PAL.roofTrim;
+          ctx.fillRect(px, py + 2, TILE_PX, 3);
+          ctx.fillRect(px, py + TILE_PX - 5, TILE_PX, 3);
+        } else if (ch === '~') {
+          // Animated night harbor sea
+          ctx.fillStyle = PAL.water;
+          ctx.fillRect(px, py, TILE_PX, TILE_PX);
+          var waveOff = Math.sin(t * 2.0 + tx * 0.8 + ty * 0.4) * 3;
+          ctx.fillStyle = PAL.waterShine;
+          ctx.globalAlpha = 0.4;
+          ctx.fillRect(px + 6 + waveOff, py + 10, 14, 3);
+          ctx.fillRect(px + 18 - waveOff, py + 26, 12, 3);
+          ctx.globalAlpha = 1;
+        } else if (ch === 'T') {
+          // Harbor mooring bollards & iron fence posts
+          ctx.fillStyle = PAL.stoneWall;
+          ctx.fillRect(px + 10, py + 16, 20, 18);
+          ctx.fillStyle = PAL.stoneTop;
+          ctx.fillRect(px + 12, py + 10, 16, 8);
+          ctx.fillStyle = PAL.roofTrim;
+          ctx.fillRect(px + 14, py + 8, 12, 3);
+        } else if (ch === '#') {
+          // Stone pier wall
+          ctx.fillStyle = PAL.stoneWall;
+          ctx.fillRect(px, py, TILE_PX, TILE_PX);
+          ctx.fillStyle = PAL.stoneTop;
+          ctx.fillRect(px + 2, py + 2, 16, 14);
+          ctx.fillRect(px + 22, py + 2, 16, 14);
+          ctx.fillRect(px + 10, py + 20, 18, 16);
+        } else if (ch === 'R') {
+          // Slate blue harbor roofs with golden trim
+          var isNorth = ty <= 6;
+          ctx.fillStyle = isNorth ? PAL.roofAcademy : PAL.roofHouse;
+          ctx.fillRect(px, py, TILE_PX, TILE_PX);
+          ctx.fillStyle = PAL.roofTrim;
+          ctx.fillRect(px, py + TILE_PX - 4, TILE_PX, 4);
+          ctx.fillStyle = PAL.ivory;
+          ctx.globalAlpha = 0.14;
+          ctx.fillRect(px + 4, py + 6, 32, 4);
+          ctx.fillRect(px + 4, py + 18, 32, 4);
+          ctx.globalAlpha = 1;
+        } else if (ch === 'W') {
+          ctx.fillStyle = PAL.wallHouse;
+          ctx.fillRect(px, py, TILE_PX, TILE_PX);
+          ctx.fillStyle = PAL.stoneWall;
+          ctx.fillRect(px, py + TILE_PX - 6, TILE_PX, 6);
+          if ((tx + ty) % 2 === 0) {
+            ctx.fillStyle = PAL.roofTrim;
+            ctx.fillRect(px + 10, py + 8, 20, 18);
+            ctx.fillStyle = PAL.windowGlow;
+            ctx.fillRect(px + 13, py + 11, 14, 12);
+            ctx.fillStyle = PAL.stoneWall;
+            ctx.fillRect(px + 19, py + 11, 2, 12);
+          }
+        } else if (ch === 'D') {
+          ctx.fillStyle = PAL.wallHouse;
+          ctx.fillRect(px, py, TILE_PX, TILE_PX);
+          ctx.fillStyle = PAL.roofTrim;
+          ctx.fillRect(px + 7, py + 5, 26, 35);
+          ctx.fillStyle = PAL.door;
+          ctx.fillRect(px + 10, py + 8, 20, 32);
+          ctx.fillStyle = PAL.windowGlow;
+          ctx.fillRect(px + 24, py + 22, 4, 4);
+        } else if (ch === 'F') {
+          // Animated Clock Tower Centerpiece
+          ctx.fillStyle = PAL.path;
+          ctx.fillRect(px, py, TILE_PX, TILE_PX);
+          ctx.fillStyle = PAL.stoneWall;
+          ctx.fillRect(px + 2, py + 2, TILE_PX - 4, TILE_PX - 4);
+          ctx.fillStyle = PAL.roofTrim;
+          ctx.fillRect(px + 5, py + 5, TILE_PX - 10, TILE_PX - 10);
+          ctx.fillStyle = PAL.ivory;
+          ctx.beginPath();
+          ctx.arc(px + 20, py + 20, 11, 0, Math.PI * 2);
+          ctx.fill();
+          // Moving clock hands
+          var angle = t * 0.6;
+          ctx.strokeStyle = PAL.bg;
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(px + 20, py + 20);
+          ctx.lineTo(px + 20 + Math.cos(angle) * 7, py + 20 + Math.sin(angle) * 7);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.moveTo(px + 20, py + 20);
+          ctx.lineTo(px + 20 + Math.cos(angle * 0.2) * 5, py + 20 + Math.sin(angle * 0.2) * 5);
+          ctx.stroke();
+        } else if (ch === 'L') {
+          // Golden Harbor Lantern Post
+          ctx.fillStyle = PAL.path;
+          ctx.fillRect(px, py, TILE_PX, TILE_PX);
+          ctx.fillStyle = PAL.stoneWall;
+          ctx.fillRect(px + 17, py + 14, 6, 22);
+          ctx.fillStyle = PAL.roofTrim;
+          ctx.fillRect(px + 12, py + 5, 16, 11);
+          ctx.fillStyle = PAL.windowGlow;
+          ctx.fillRect(px + 15, py + 7, 10, 7);
+          var glowR = 30 + Math.sin(t * 3 + tx) * 3;
+          var grad = ctx.createRadialGradient(px + 20, py + 11, 2, px + 20, py + 11, glowR);
+          grad.addColorStop(0, 'rgba(255, 190, 85, 0.42)');
+          grad.addColorStop(1, 'rgba(255, 190, 85, 0)');
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.arc(px + 20, py + 11, glowR, 0, Math.PI * 2);
+          ctx.fill();
+        } else if (ch === 'B') {
+          ctx.fillStyle = PAL.path;
+          ctx.fillRect(px, py, TILE_PX, TILE_PX);
+          ctx.fillStyle = PAL.door;
+          ctx.fillRect(px + 18, py + 24, 4, 14);
+          ctx.fillStyle = PAL.roofTrim;
+          ctx.fillRect(px + 5, py + 6, 30, 20);
+          ctx.fillStyle = PAL.ivory;
+          ctx.fillRect(px + 8, py + 9, 24, 14);
+          ctx.fillStyle = PAL.stoneWall;
+          ctx.fillRect(px + 10, py + 12, 18, 2);
+          ctx.fillRect(px + 10, py + 17, 14, 2);
+        } else if (ch === 'P') {
+          ctx.fillStyle = PAL.path;
+          ctx.fillRect(px, py, TILE_PX, TILE_PX);
+          ctx.fillStyle = PAL.door;
+          ctx.fillRect(px + 17, py + 24, 6, 14);
+          ctx.fillStyle = PAL.roofAcademy;
+          ctx.fillRect(px + 10, py + 8, 20, 18);
+          ctx.fillStyle = PAL.ivory;
+          ctx.fillRect(px + 14, py + 13, 12, 5);
+        } else if (ch === 'C') {
+          // Brass clockwork brazier / warm harbor lantern stand
+          ctx.fillStyle = PAL.path;
+          ctx.fillRect(px, py, TILE_PX, TILE_PX);
+          ctx.fillStyle = PAL.stoneWall;
+          ctx.fillRect(px + 10, py + 16, 20, 18);
+          ctx.fillStyle = PAL.roofTrim;
+          ctx.fillRect(px + 12, py + 10, 16, 8);
+          ctx.fillStyle = PAL.cauldron;
+          var pAlpha = 0.65 + 0.35 * Math.sin(t * 4);
+          ctx.globalAlpha = pAlpha;
+          ctx.fillRect(px + 14, py + 12, 12, 5);
+          ctx.globalAlpha = 1;
+        } else if (ch === 'G') {
+          // Swirling Ancient Dungeon Portal
+          ctx.fillStyle = PAL.path;
+          ctx.fillRect(px, py, TILE_PX, TILE_PX);
+          var r = 16 + Math.sin(t * 4) * 2;
+          var pGrad = ctx.createRadialGradient(px + 20, py + 20, 3, px + 20, py + 20, r + 6);
+          pGrad.addColorStop(0, PAL.ivory);
+          pGrad.addColorStop(0.45, PAL.portalCore);
+          pGrad.addColorStop(0.85, PAL.portalRing);
+          pGrad.addColorStop(1, 'rgba(124, 232, 200, 0)');
+          ctx.fillStyle = pGrad;
+          ctx.beginPath();
+          ctx.arc(px + 20, py + 20, r + 6, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      function drawCharacterSprite(ctx, px, py, dir, style, walkPhase, t) {
+        var bob = Math.sin(walkPhase * 8) * 1.8;
+        ctx.fillStyle = 'rgba(0, 0, 0, 0.36)';
+        ctx.beginPath();
+        ctx.ellipse(px + 20, py + 35, 11, 4.5, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        if (style === 'cat') {
+          ctx.fillStyle = PAL.catFur;
+          ctx.fillRect(px + 13, py + 22, 14, 11);
+          ctx.fillRect(px + 14, py + 14, 12, 9);
+          ctx.fillRect(px + 14, py + 10, 3, 4);
+          ctx.fillRect(px + 23, py + 10, 3, 4);
+          ctx.fillRect(px + 27, py + 18 + Math.sin(t * 5) * 2, 3, 9);
+          ctx.fillStyle = PAL.heroGold;
+          ctx.fillRect(px + 16, py + 17, 2, 2);
+          ctx.fillRect(px + 22, py + 17, 2, 2);
+          return;
+        }
+
+        if (style === 'memo') {
+          var glow = 0.55 + 0.45 * Math.sin(t * 4);
+          // Wooden research desk
+          ctx.fillStyle = '#3b281c';
+          ctx.fillRect(px + 5, py + 24, 30, 12);
+          ctx.fillStyle = '#6b4730';
+          ctx.fillRect(px + 4, py + 14, 32, 13);
+          ctx.fillStyle = '#8c6244';
+          ctx.fillRect(px + 6, py + 15, 28, 10);
+          // Repair toolbox (red/brass)
+          ctx.fillStyle = '#a83c32';
+          ctx.fillRect(px + 7, py + 16, 10, 7);
+          ctx.fillStyle = PAL.heroGold;
+          ctx.fillRect(px + 10, py + 14, 4, 2);
+          // Glowing memo notepad
+          ctx.fillStyle = 'rgba(155, 224, 255, ' + (glow * 0.45) + ')';
+          ctx.fillRect(px + 18, py + 12, 15, 13);
+          ctx.fillStyle = '#fff9e6';
+          ctx.fillRect(px + 20, py + 14, 11, 9);
+          ctx.fillStyle = '#4a6296';
+          ctx.fillRect(px + 22, py + 16, 7, 1);
+          ctx.fillRect(px + 22, py + 19, 6, 1);
+          ctx.fillRect(px + 22, py + 21, 5, 1);
+          return;
+        }
+
+        var robeCol = PAL.studentCloak;
+        var trimCol = PAL.sky;
+        if (style === 'hero') {
+          robeCol = PAL.heroTunic;
+          trimCol = PAL.heroScarf;
+        } else if (style === 'wanderer') {
+          robeCol = '#2d8a68';
+          trimCol = '#ffd447';
+        } else if (style === 'hermit') {
+          robeCol = '#6e4e37';
+          trimCol = '#f2ece1';
+        } else if (style === 'elder') {
+          robeCol = PAL.elderRobe;
+          trimCol = PAL.heroGold;
+        } else if (style === 'inn') {
+          robeCol = PAL.roofHouse;
+          trimCol = PAL.innApron;
+        } else if (style === 'shop') {
+          robeCol = PAL.shopVest;
+          trimCol = PAL.brass;
+        } else if (style === 'mystic') {
+          robeCol = PAL.elderRobe;
+          trimCol = PAL.sky;
+        } else if (style === 'knight') {
+          robeCol = PAL.knightArmor;
+          trimCol = PAL.heroTunic;
+        } else if (style === 'merchant') {
+          robeCol = PAL.bridge;
+          trimCol = PAL.heroGold;
+        } else if (style === 'girl') {
+          robeCol = '#f29ec8';
+          trimCol = PAL.ivory;
+        } else if (style === 'alchemist') {
+          robeCol = PAL.shopVest;
+          trimCol = PAL.cauldron;
+        } else if (style === 'postman') {
+          robeCol = PAL.heroTunic;
+          trimCol = PAL.ivory;
+        }
+
+        var y0 = py + bob;
+
+        ctx.fillStyle = PAL.heroHair;
+        var stepOff = Math.sin(walkPhase * 10) * 3;
+        ctx.fillRect(px + 13, y0 + 30 + (walkPhase > 0 ? stepOff : 0), 5, 5);
+        ctx.fillRect(px + 22, y0 + 30 - (walkPhase > 0 ? stepOff : 0), 5, 5);
+
+        ctx.fillStyle = robeCol;
+        ctx.fillRect(px + 11, y0 + 18, 18, 14);
+        ctx.fillStyle = trimCol;
+        ctx.fillRect(px + 13, y0 + 18, 14, 4);
+
+        if (style === 'hero') {
+          ctx.fillStyle = PAL.heroScarf;
+          ctx.fillRect(px + 25, y0 + 19, 5, 8);
+          ctx.fillStyle = PAL.bridge;
+          ctx.fillRect(px + 7, y0 + 19, 3, 10);
+          ctx.fillStyle = PAL.sky;
+          ctx.fillRect(px + 7, y0 + 17, 3, 3);
+        } else if (style === 'wanderer') {
+          ctx.fillStyle = '#c94c4c';
+          ctx.fillRect(px + 9, y0 + 19, 4, 11);
+          ctx.fillStyle = '#e6f2ff';
+          ctx.fillRect(px + 29, y0 + 10, 3, 12);
+          ctx.fillStyle = PAL.heroGold;
+          ctx.fillRect(px + 27, y0 + 21, 7, 2);
+          ctx.fillStyle = PAL.bridge;
+          ctx.fillRect(px + 29, y0 + 23, 3, 4);
+        } else if (style === 'hermit') {
+          // Wooden sage staff
+          ctx.fillStyle = '#a67644';
+          ctx.fillRect(px + 6, y0 + 10, 3, 24);
+          ctx.fillStyle = '#ffd97d';
+          ctx.fillRect(px + 5, y0 + 8, 5, 4);
+          // Long white beard
+          if (dir !== 'up') {
+            ctx.fillStyle = '#f2ece1';
+            ctx.fillRect(px + 14, y0 + 16, 12, 8);
+            ctx.fillRect(px + 16, y0 + 24, 8, 4);
+          }
+        }
+
+        ctx.fillStyle = PAL.heroSkin;
+        ctx.fillRect(px + 12, y0 + 7, 16, 12);
+
+        if (style === 'elder' || style === 'mystic' || style === 'student_f') {
+          ctx.fillStyle = style === 'elder' ? PAL.elderRobe : PAL.heroRobe;
+          ctx.fillRect(px + 9, y0 + 6, 22, 4);
+          ctx.fillRect(px + 13, y0 + 1, 14, 6);
+          ctx.fillRect(px + 17, y0 - 3, 6, 5);
+          ctx.fillStyle = PAL.heroGold;
+          ctx.fillRect(px + 13, y0 + 5, 14, 2);
+        } else if (style === 'knight') {
+          ctx.fillStyle = PAL.knightArmor;
+          ctx.fillRect(px + 11, y0 + 4, 18, 7);
+          ctx.fillStyle = PAL.heroScarf;
+          ctx.fillRect(px + 18, y0, 4, 5);
+        } else if (style === 'wanderer') {
+          ctx.fillStyle = '#d98a36';
+          ctx.fillRect(px + 11, y0 + 5, 18, 6);
+          ctx.fillStyle = '#e05252';
+          ctx.fillRect(px + 12, y0 + 9, 16, 2);
+        } else if (style === 'hermit') {
+          ctx.fillStyle = '#f2ece1';
+          ctx.fillRect(px + 10, y0 + 4, 20, 6);
+          ctx.fillStyle = '#8c6239';
+          ctx.fillRect(px + 11, y0 + 1, 18, 4);
+        } else {
+          ctx.fillStyle = style === 'villager_f' ? PAL.ivory : style === 'girl' ? '#5a2f1e' : PAL.heroHair;
+          ctx.fillRect(px + 11, y0 + 5, 18, 6);
+        }
+
+        ctx.fillStyle = PAL.bg;
+        if (dir !== 'up') {
+          var eyeX = dir === 'left' ? -2 : dir === 'right' ? 2 : 0;
+          ctx.fillRect(px + 15 + eyeX, y0 + 12, 2, 3);
+          ctx.fillRect(px + 23 + eyeX, y0 + 12, 2, 3);
+        }
+      }
+
+      var npcMoveTimer = 0;
+      var lastFrameMs = 0;
+
+      function initNpcAnimPos() {
+        for (var i = 0; i < NPCS.length; i++) {
+          if (typeof NPCS[i].animX !== 'number') NPCS[i].animX = NPCS[i].x;
+          if (typeof NPCS[i].animY !== 'number') NPCS[i].animY = NPCS[i].y;
+        }
+      }
+
+      function updateWanderNpcs(dtMs) {
+        if (isOverlayOpen()) return;
+
+        var dirs = [
+          { name: 'up', dx: 0, dy: -1 },
+          { name: 'down', dx: 0, dy: 1 },
+          { name: 'left', dx: -1, dy: 0 },
+          { name: 'right', dx: 1, dy: 0 }
+        ];
+
+        for (var i = 0; i < NPCS.length; i++) {
+          var npc = NPCS[i];
+          if (!npc.wander) continue;
+
+          var interval = typeof npc.moveInterval === 'number' ? npc.moveInterval : 1400;
+          npc.moveAcc = (npc.moveAcc || 0) + dtMs;
+          if (npc.moveAcc < interval) continue;
+          npc.moveAcc = 0;
+
+          var hx = typeof npc.homeX === 'number' ? npc.homeX : npc.x;
+          var hy = typeof npc.homeY === 'number' ? npc.homeY : npc.y;
+          var maxRange = typeof npc.maxRange === 'number' ? npc.maxRange : 4;
+
+          if (npc.fleePlayer) {
+            var px = gameState.playerPos.x;
+            var py = gameState.playerPos.y;
+            var curDist = Math.abs(npc.x - px) + Math.abs(npc.y - py);
+            var candidates = [];
+
+            for (var j = 0; j < dirs.length; j++) {
+              var cd = dirs[j];
+              var cx = npc.x + cd.dx;
+              var cy = npc.y + cd.dy;
+              if (Math.abs(cx - hx) > maxRange || Math.abs(cy - hy) > maxRange) continue;
+              var ctile = getTileAt(cx, cy);
+              if (BLOCKED_TILES[ctile] || ctile === 'G' || ctile === 'D' || ctile === 'B' || ctile === 'P') continue;
+              if (px === cx && py === cy) continue;
+              if (getNpcAt(cx, cy)) continue;
+              var ndist = Math.abs(cx - px) + Math.abs(cy - py);
+              candidates.push({ dir: cd.name, x: cx, y: cy, dist: ndist });
+            }
+
+            if (candidates.length === 0) continue;
+
+            // 主人公が近い（8マス以内）ときは遠ざかる方向を優先
+            var picked = null;
+            if (curDist <= 8) {
+              var bestDist = -1;
+              var bestList = [];
+              for (var k = 0; k < candidates.length; k++) {
+                if (candidates[k].dist > bestDist) {
+                  bestDist = candidates[k].dist;
+                  bestList = [candidates[k]];
+                } else if (candidates[k].dist === bestDist) {
+                  bestList.push(candidates[k]);
+                }
+              }
+              picked = bestList[Math.floor(Math.random() * bestList.length)];
+            } else {
+              if (Math.random() < 0.3) continue;
+              picked = candidates[Math.floor(Math.random() * candidates.length)];
+            }
+
+            npc.dir = picked.dir;
+            npc.x = picked.x;
+            npc.y = picked.y;
+            continue;
+          }
+
+          if (Math.random() < 0.3) continue;
+
+          var d = dirs[Math.floor(Math.random() * dirs.length)];
+          var nx = npc.x + d.dx;
+          var ny = npc.y + d.dy;
+          npc.dir = d.name;
+
+          if (Math.abs(nx - hx) > maxRange || Math.abs(ny - hy) > maxRange) continue;
+
+          var tile = getTileAt(nx, ny);
+          if (BLOCKED_TILES[tile] || tile === 'G' || tile === 'D' || tile === 'B' || tile === 'P') continue;
+          if (gameState.playerPos.x === nx && gameState.playerPos.y === ny) continue;
+          if (getNpcAt(nx, ny)) continue;
+
+          npc.x = nx;
+          npc.y = ny;
+        }
+      }
+
+      function renderTown(nowMs) {
+        var dtMs = lastFrameMs ? Math.min(100, nowMs - lastFrameMs) : 16;
+        lastFrameMs = nowMs;
+        initNpcAnimPos();
+        updateWanderNpcs(dtMs);
+
+        var canvas = document.getElementById('town-canvas');
+        if (!canvas) return;
+        var ctx = canvas.getContext('2d');
+        if (!ctx) return;
+
+        var t = nowMs * 0.001;
+        var p = gameState.playerPos;
+
+        var dx = p.x - animPos.x;
+        var dy = p.y - animPos.y;
+        var moving = Math.abs(dx) > 0.02 || Math.abs(dy) > 0.02;
+        animPos.x += dx * 0.34;
+        animPos.y += dy * 0.34;
+        if (!moving) {
+          animPos.x = p.x;
+          animPos.y = p.y;
+        }
+
+        var camX = animPos.x - Math.floor(VIEW_W / 2);
+        var camY = animPos.y - Math.floor(VIEW_H / 2);
+        camX = Math.max(0, Math.min(MAP_W - VIEW_W, camX));
+        camY = Math.max(0, Math.min(MAP_H - VIEW_H, camY));
+
+        var offPxX = camX * TILE_PX;
+        var offPxY = camY * TILE_PX;
+
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        var startTx = Math.max(0, Math.floor(camX));
+        var endTx = Math.min(MAP_W - 1, Math.ceil(camX + VIEW_W));
+        var startTy = Math.max(0, Math.floor(camY));
+        var endTy = Math.min(MAP_H - 1, Math.ceil(camY + VIEW_H));
+
+        for (var ty = startTy; ty <= endTy; ty++) {
+          for (var tx = startTx; tx <= endTx; tx++) {
+            var ch = getTileAt(tx, ty);
+            drawTile(ctx, ch, Math.round(tx * TILE_PX - offPxX), Math.round(ty * TILE_PX - offPxY), tx, ty, t);
+          }
+        }
+
+        for (var i = 0; i < NPCS.length; i++) {
+          var npc = NPCS[i];
+          var ndx = npc.x - npc.animX;
+          var ndy = npc.y - npc.animY;
+          var nMoving = Math.abs(ndx) > 0.02 || Math.abs(ndy) > 0.02;
+          var nLerp = npc.fleePlayer ? 0.22 : 0.22;
+          npc.animX += ndx * nLerp;
+          npc.animY += ndy * nLerp;
+          if (!nMoving) {
+            npc.animX = npc.x;
+            npc.animY = npc.y;
+          }
+
+          var npx = Math.round(npc.animX * TILE_PX - offPxX);
+          var npy = Math.round(npc.animY * TILE_PX - offPxY);
+          if (npx < -TILE_PX || npx > canvas.width + TILE_PX || npy < -TILE_PX || npy > canvas.height + TILE_PX) continue;
+          drawCharacterSprite(ctx, npx, npy, npc.dir, npc.style, nMoving ? t * 2 : 0, t + i);
+
+          if (npc.badge) {
+            var floatY = Math.sin(t * 3.5 + i) * 2;
+            ctx.fillStyle = PAL.bg;
+            ctx.fillRect(npx + 12, npy - 12 + floatY, 16, 13);
+            ctx.strokeStyle = npc.style === 'wanderer' ? PAL.sky : (npc.style === 'hermit' ? '#ff9f43' : PAL.brass);
+            ctx.lineWidth = 1;
+            ctx.strokeRect(npx + 12, npy - 12 + floatY, 16, 13);
+            ctx.fillStyle = npc.style === 'wanderer' ? PAL.sky : (npc.style === 'hermit' ? '#ff9f43' : PAL.brass);
+            ctx.font = 'bold 10px sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText(npc.badge, npx + 20, npy - 2 + floatY);
+          }
+        }
+
+        var spx = Math.round(animPos.x * TILE_PX - offPxX);
+        var spy = Math.round(animPos.y * TILE_PX - offPxY);
+        drawCharacterSprite(ctx, spx, spy, p.dir, 'hero', moving ? t * 2 : 0, t);
+
+        var fVec = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] }[p.dir] || [0, 1];
+        var fx = p.x + fVec[0];
+        var fy = p.y + fVec[1];
+        var fTile = getTileAt(fx, fy);
+        if (getNpcAt(fx, fy) || fTile === 'B' || fTile === 'P' || fTile === 'G') {
+          var bobPrompt = Math.sin(t * 6) * 2;
+          ctx.fillStyle = PAL.rpgBlueBottom || PAL.bg;
+          ctx.fillRect(spx + 4, spy - 18 + bobPrompt, 32, 15);
+          ctx.strokeStyle = PAL.ivory;
+          ctx.lineWidth = 1.5;
+          ctx.strokeRect(spx + 4, spy - 18 + bobPrompt, 32, 15);
+          ctx.fillStyle = PAL.heroGold;
+          ctx.font = 'bold 10px sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText('はなす', spx + 20, spy - 7 + bobPrompt);
+        }
+
+        for (var j = 0; j < particles.length; j++) {
+          var pt = particles[j];
+          pt.x += pt.vx;
+          pt.y += pt.vy;
+          if (pt.y < 0) pt.y = MAP_H * TILE_PX;
+          if (pt.x < 0) pt.x = MAP_W * TILE_PX;
+          if (pt.x > MAP_W * TILE_PX) pt.x = 0;
+          var sx = pt.x - offPxX;
+          var sy = pt.y - offPxY;
+          if (sx >= 0 && sx <= canvas.width && sy >= 0 && sy <= canvas.height) {
+            ctx.fillStyle = j % 2 === 0 ? PAL.brass : PAL.sky;
+            ctx.globalAlpha = 0.25 + 0.35 * (0.5 + 0.5 * Math.sin(t * 2.5 + pt.phase));
+            ctx.fillRect(sx, sy, pt.size, pt.size);
+          }
+        }
+        ctx.globalAlpha = 1;
+
+        renderMinimap(t);
+        requestAnimationFrame(renderTown);
+      }
+
+      function renderMinimap(t) {
+        var mini = document.getElementById('minimap-canvas');
+        if (!mini) return;
+        var mctx = mini.getContext('2d');
+        if (!mctx) return;
+
+        var cellW = mini.width / MAP_W;
+        var cellH = mini.height / MAP_H;
+
+        for (var y = 0; y < MAP_H; y++) {
+          for (var x = 0; x < MAP_W; x++) {
+            var ch = getTileAt(x, y);
+            if (ch === 'T' || ch === '#') mctx.fillStyle = PAL.treeDark;
+            else if (ch === '~') mctx.fillStyle = PAL.water;
+            else if (ch === 'R' || ch === 'W' || ch === 'D') mctx.fillStyle = PAL.roofHouse;
+            else if (ch === '=' || ch === 'H') mctx.fillStyle = PAL.path;
+            else if (ch === 'G') mctx.fillStyle = PAL.sky;
+            else if (ch === 'F') mctx.fillStyle = PAL.brass;
+            else mctx.fillStyle = PAL.grass;
+            mctx.fillRect(x * cellW, y * cellH, cellW + 0.5, cellH + 0.5);
+          }
+        }
+
+        for (var i = 0; i < NPCS.length; i++) {
+          mctx.fillStyle = NPCS[i].hasEvent ? PAL.brass : PAL.positive;
+          mctx.fillRect(NPCS[i].x * cellW + 1, NPCS[i].y * cellH + 1, cellW - 2, cellH - 2);
+        }
+
+        if (Math.sin(t * 7) > -0.4) {
+          mctx.fillStyle = PAL.heroGold;
+          mctx.fillRect(gameState.playerPos.x * cellW, gameState.playerPos.y * cellH, cellW, cellH);
+        }
+      }
+
+      // =========================================================================
+      // 8.5 HERMIT TRAINING QUIZ (shakai.csv / rika.csv -> battle.html format)
+      // =========================================================================
+      var HERMIT_TARGET_LV = 28;
+      var HERMIT_TARGET_MAX_HP = 420;
+      var HERMIT_TARGET_ATK = 125;
+
+      var FALLBACK_HERMIT_BANK = [
+        { id: 'h_soc_1', category: '社会・日本の地形', question: '利根川が流れ、東京都や埼玉県・千葉県などに広がる「日本最大の平野」はどれ？', correct: '関東平野', dummies: ['越後平野', '石狩平野', '濃尾平野', '仙台平野', '筑紫平野', '大阪平野'] },
+        { id: 'h_soc_2', category: '社会・日本の川と湖', question: '長野県（千曲川）から新潟県を流れ、日本海にそそぐ「日本で一番長い川」はどれ？', correct: '信濃川', dummies: ['利根川', '石狩川', '北上川', '筑後川', '木曽川', '最上川'] },
+        { id: 'h_soc_3', category: '社会・日本の川と湖', question: '滋賀県の中央にある「日本最大の湖」はどれ？', correct: '琵琶湖', dummies: ['霞ヶ浦', 'サロマ湖', '猪苗代湖', '中海', '浜名湖', '十和田湖'] },
+        { id: 'h_soc_4', category: '社会・日本の地形', question: '本州の中央部にある「飛騨山脈・木曽山脈・赤石山脈」の3つをまとめて何と呼ぶ？', correct: '日本アルプス', dummies: ['奥羽山脈', '富士火山帯', '九州山地', '四国山地', '紀伊山地', 'フォッサマグナ'] },
+        { id: 'h_sci_1', category: '理科・生物（こん虫）', question: 'チョウやカブトムシなどの「こん虫」のあしは合計6本ですが、どの部分から生えている？', correct: 'むね', dummies: ['あたま', 'はら', 'しり', 'くび', 'つばさ', 'しょっかく'] },
+        { id: 'h_sci_2', category: '理科・電気のはたらき', question: 'かん電池2個を「並列つなぎ」にして豆電球1個を光らせたとき、電池1個のときとくらべてどうなる？', correct: '明るさは同じで、長持ちする', dummies: ['とても明るくなる', '半分くらいの暗さになる', '電球がつかなくなる', '電池がすぐ切れる', '点滅する'] },
+        { id: 'h_sci_3', category: '理科・ものの温度と体積', question: '水がこおって「氷」になると、体積（かさ）と重さはどう変化する？', correct: '体積はふえ、重さは変わらない', dummies: ['体積も重さもふえる', '体積はへり、重さは変わらない', '体積も重さも変わらない', '体積はふえ、重さはへる'] },
+        { id: 'h_sci_4', category: '理科・ものの温度と体積', question: '空気・水・金属の3つを同じ温度だけあたためたとき、体積がいちばん大きくふえるものはどれ？', correct: '空気', dummies: ['水', '金属', '氷', 'ガラス', 'どれも同じ'] },
+        { id: 'h_sci_5', category: '理科・星と星座', question: '夜空にかがやく星の色で、いちばん表面温度が高い星の色はどれ？', correct: '青白色', dummies: ['赤色', 'オレンジ色', '黄色', '茶色', '緑色', 'むらさき色'] },
+        { id: 'h_sci_6', category: '理科・星と星座', question: '「夏の大三角」をつくる3つの1等星は、ベガ・アルタイルと、もう1つはどれ？', correct: 'デネブ（はくちょう座）', dummies: ['シリウス（おおいぬ座）', 'アンタレス（さそり座）', 'リゲル（オリオン座）', '北極星（こぐま座）', 'スピカ（おとめ座）'] }
+      ];
+
+      var hermitQuizBank = FALLBACK_HERMIT_BANK.slice();
+      var hermitState = {
+        active: false,
+        streak: 0,
+        locked: false,
+        usedIds: [],
+        currentQ: null,
+        choices: []
+      };
+
+      function parseCsvRows(text) {
+        var clean = String(text || '').replace(/^\uFEFF/, '');
+        var rows = [], row = [], field = '', inQuotes = false;
+        for (var i = 0; i < clean.length; i++) {
+          var ch = clean[i], next = clean[i + 1];
+          if (inQuotes) {
+            if (ch === '"' && next === '"') { field += '"'; i++; }
+            else if (ch === '"') { inQuotes = false; }
+            else { field += ch; }
+          } else {
+            if (ch === '"') { inQuotes = true; }
+            else if (ch === ',') { row.push(field.trim()); field = ''; }
+            else if (ch === '\r' && next === '\n') { row.push(field.trim()); rows.push(row); row = []; field = ''; i++; }
+            else if (ch === '\n' || ch === '\r') { row.push(field.trim()); rows.push(row); row = []; field = ''; }
+            else { field += ch; }
+          }
+        }
+        if (field.length > 0 || row.length > 0) { row.push(field.trim()); rows.push(row); }
+        return rows;
+      }
+
+      async function fetchCsvText(filename) {
+        var paths = [filename, 'data/' + filename];
+        for (var i = 0; i < paths.length; i++) {
+          try {
+            var res = await fetch(paths[i], { cache: 'no-store' });
+            if (res.ok) return await res.text();
+          } catch (e) {}
+        }
+        return null;
+      }
+
+      function convertCsvToQuestions(csvText, subjectLabel) {
+        var rows = parseCsvRows(csvText);
+        if (rows.length <= 1) return [];
+        var list = [];
+        for (var i = 1; i < rows.length; i++) {
+          var cols = rows[i];
+          if (!cols || cols.length < 11) continue;
+          var id = cols[0];
+          var unit = cols[1] || '';
+          var question = cols[3] || '';
+          var needImg = cols[4] || '';
+          var imgFile = cols[5] || '';
+          var correct = cols[7] || '';
+          var dummies = [cols[8], cols[9], cols[10], cols[11], cols[12], cols[13]].filter(function (v) { return v && v.length > 0; });
+          var explanation = cols[15] || '';
+          if (!id || !question || !correct || dummies.length < 3) continue;
+          list.push({
+            id: id,
+            category: subjectLabel + '・' + unit,
+            question: question,
+            image: (needImg === 'あり' && imgFile) ? ('images/' + imgFile) : null,
+            correct: correct,
+            dummies: dummies,
+            explanation: explanation || ('正解は「' + correct + '」じゃ。')
+          });
+        }
+        return list;
+      }
+
+      async function loadHermitCsvQuestions() {
+        var shakaiText = await fetchCsvText('shakai.csv');
+        var rikaText = await fetchCsvText('rika.csv');
+        var loaded = [];
+        if (shakaiText) loaded = loaded.concat(convertCsvToQuestions(shakaiText, '社会'));
+        if (rikaText) loaded = loaded.concat(convertCsvToQuestions(rikaText, '理科'));
+        if (loaded.length > 0) hermitQuizBank = loaded;
+      }
+
+      function shuffleArr(arr) {
+        var copy = arr.slice();
+        for (var i = copy.length - 1; i > 0; i--) {
+          var j = Math.floor(Math.random() * (i + 1));
+          var tmp = copy[i]; copy[i] = copy[j]; copy[j] = tmp;
+        }
+        return copy;
+      }
+
+      function startHermitQuiz() {
+        closeDialogue();
+        stopHoldMove();
+        uiState.activeOverlay = 'hermit';
+        hermitState.active = true;
+        hermitState.streak = 0;
+        hermitState.locked = false;
+        hermitState.usedIds = [];
+        var m = document.getElementById('hermit-modal');
+        if (m) m.classList.remove('hidden');
+        renderHermitQuestion();
+      }
+
+      function closeHermitModal() {
+        hermitState.active = false;
+        var m = document.getElementById('hermit-modal');
+        if (m) m.classList.add('hidden');
+        uiState.activeOverlay = null;
+      }
+
+      function renderHermitQuestion() {
+        var expBox = document.getElementById('hermit-explain-box');
+        if (expBox) expBox.classList.add('hidden');
+        var pool = hermitQuizBank.filter(function (q) { return hermitState.usedIds.indexOf(q.id) === -1; });
+        if (pool.length === 0) {
+          hermitState.usedIds = [];
+          pool = hermitQuizBank.slice();
+        }
+        var q = pool[Math.floor(Math.random() * pool.length)];
+        hermitState.usedIds.push(q.id);
+        var dummies = shuffleArr(q.dummies).slice(0, 3);
+        hermitState.currentQ = q;
+        hermitState.choices = shuffleArr([q.correct].concat(dummies));
+        hermitState.locked = false;
+
+        var badge = document.getElementById('hermit-streak-badge');
+        if (badge) badge.textContent = '連続 ' + hermitState.streak + ' / 3';
+        var cat = document.getElementById('hermit-category');
+        if (cat) cat.textContent = q.category;
+        var qEl = document.getElementById('hermit-question');
+        if (qEl) qEl.textContent = q.question;
+        var fb = document.getElementById('hermit-feedback');
+        if (fb) fb.textContent = '（3問連続正解で Lv.' + HERMIT_TARGET_LV + ' にアップ！）';
+
+        var imgWrap = document.getElementById('hermit-img-wrap');
+        var imgEl = document.getElementById('hermit-img');
+        if (q.image && imgWrap && imgEl) {
+          imgEl.src = q.image;
+          imgWrap.style.display = 'flex';
+          imgEl.onerror = function () { imgWrap.style.display = 'none'; };
+        } else if (imgWrap) {
+          imgWrap.style.display = 'none';
+        }
+
+        var chEl = document.getElementById('hermit-choices');
+        if (!chEl) return;
+        chEl.innerHTML = '';
+        for (var i = 0; i < hermitState.choices.length; i++) {
+          (function (idx, text) {
+            var btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'choice-btn';
+            var spanL = document.createElement('span');
+            spanL.textContent = (idx + 1) + '. ' + text;
+            var spanR = document.createElement('span');
+            spanR.textContent = '▶';
+            btn.appendChild(spanL);
+            btn.appendChild(spanR);
+            btn.onclick = function () { answerHermitQuiz(idx); };
+            chEl.appendChild(btn);
+          })(i, hermitState.choices[i]);
+        }
+      }
+
+      function answerHermitQuiz(idx) {
+        if (!hermitState.active || hermitState.locked) return;
+        hermitState.locked = true;
+        var chosen = hermitState.choices[idx];
+        var q = hermitState.currentQ;
+        var fb = document.getElementById('hermit-feedback');
+
+        if (chosen === q.correct) {
+          hermitState.streak += 1;
+          var badge = document.getElementById('hermit-streak-badge');
+          if (badge) badge.textContent = '連続 ' + hermitState.streak + ' / 3';
+          if (hermitState.streak >= 3) {
+            playSfx('fanfare');
+            if (fb) fb.textContent = '見事じゃ！ 3問連続正解じゃな！';
+            window.setTimeout(async function () {
+              var upgraded = false;
+              if (gameState.lv < HERMIT_TARGET_LV) {
+                gameState.lv = HERMIT_TARGET_LV;
+                gameState.maxHp = Math.max(gameState.maxHp, HERMIT_TARGET_MAX_HP);
+                gameState.hp = gameState.maxHp;
+                gameState.atk = Math.max(gameState.atk, HERMIT_TARGET_ATK);
+                gameState.exp = 0;
+                gameState.nextExp = Math.round(30 * Math.pow(1.45, HERMIT_TARGET_LV - 1));
+                upgraded = true;
+                await saveState();
+                updateHud();
+                addLog('がんこ仙人の修行を突破！ Lv.' + HERMIT_TARGET_LV + ' に上がった！', 'is-good');
+              }
+              closeHermitModal();
+              showDialogue('がんこ仙人ゲンテツ', '修行の仙人',
+                upgraded
+                  ? 'おおっ、やるではないか！ 3問連続正解、見事じゃ！\n約束どおり、おぬしをこの里の平均である Lv.' + HERMIT_TARGET_LV + '（HP ' + gameState.maxHp + ' / 攻撃 ' + gameState.atk + '）まで引き上げてやろう！'
+                  : 'おぬし、すでに十分な実力じゃな。3問連続正解おめでとう！',
+                [{ label: 'ありがとうございます！', action: closeDialogue }]
+              );
+            }, 550);
+          } else {
+            playSfx('confirm');
+            if (fb) fb.textContent = '正解じゃ！（連続 ' + hermitState.streak + ' / 3） 次の問題にいくぞ！';
+            window.setTimeout(renderHermitQuestion, 600);
+          }
+        } else {
+          playSfx('cancel');
+          hermitState.streak = 0;
+          var badge2 = document.getElementById('hermit-streak-badge');
+          if (badge2) badge2.textContent = '連続 0 / 3';
+          if (fb) fb.textContent = '不正解じゃ！ 正解は「' + q.correct + '」。解説を読んで「わかった」を押すのじゃ！';
+          var expBox = document.getElementById('hermit-explain-box');
+          var expText = document.getElementById('hermit-explain-text');
+          if (expText) {
+            expText.textContent = q.explanation || ('正解は「' + q.correct + '」じゃ。');
+          }
+          if (expBox) expBox.classList.remove('hidden');
+        }
+      }
+
+      function acknowledgeHermitWrong() {
+        var expBox = document.getElementById('hermit-explain-box');
+        if (expBox) expBox.classList.add('hidden');
+        renderHermitQuestion();
+      }
+      window.acknowledgeHermitWrong = acknowledgeHermitWrong;
+
+      window.startHermitQuiz = startHermitQuiz;
+      window.closeHermitModal = closeHermitModal;
+
+      // =========================================================================
+      // 9. INITIALIZATION & GLOBAL EXPORTS FOR INLINE HANDLERS
+      // =========================================================================
+      window.toggleAudio = toggleAudio;
+      window.interactField = interactField;
+      window.buyItem = buyItem;
+      window.closeShop = closeShop;
+      window.enterDungeon = enterDungeon;
+      window.closePortal = closePortal;
+      window.openBagModal = openBagModal;
+      window.closeBagModal = closeBagModal;
+      window.useGyozaInBag = useGyozaInBag;
+      window.useGyozaQuick = useGyozaQuick;
+      window.openGuideModal = openGuideModal;
+      window.closeGuideModal = closeGuideModal;
+      window.resetSaveData = resetSaveData;
+      window.warpToPlaza = warpToPlaza;
+
+      async function initApp() {
+        await loadState();
+        loadHermitCsvQuestions();
+        animPos.x = gameState.playerPos.x;
+        animPos.y = gameState.playerPos.y;
+        updateHud();
+        updateAudioBadge();
+        bindControls();
+        requestAnimationFrame(renderTown);
+
+        if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+          window.notebookAppApi.notifyAppReady();
+        }
+      }
+
+      initApp();
+    })();
+  </script>
+</body>
+</html>

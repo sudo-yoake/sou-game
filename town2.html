@@ -1552,6 +1552,30 @@
             return `「ニャーン……！」
 （クロは焚き火の横でのんびり毛づくろいしながら、ソウのほうを見て応援するようにしっぽを振っている！）`;
           }
+        },
+        {
+          id: 'wanderer_hero',
+          name: '旅の勇者アレス',
+          role: 'さすらいの冒険者（帰還案内）',
+          x: 17, y: 18, dir: 'left',
+          style: 'wanderer',
+          wander: true,
+          homeX: 17, homeY: 18,
+          hasEvent: true,
+          badge: '戻',
+          greet: function () {
+            return `やあ、ソウ！ 俺は迷宮を旅している勇者だ。
+忘れ物ややり残したことがあれば、一つ前の町『ホグズ・ガレージ横丁』まで送ってやろうか？`;
+          },
+          choices: function () {
+            return [
+              {
+                label: '↩️ ホグズ・ガレージ横丁（town.html）へ戻る',
+                action: function () { returnToPrevTown('town.html', 'ホグズ・ガレージ横丁'); }
+              },
+              { label: 'まだこの村に残る', action: closeDialogue }
+            ];
+          }
         }
       ];
 
@@ -2248,6 +2272,80 @@
         addLog('ダンジョン出発準備完了！共有データを保存した。', 'is-brass');
       }
 
+      async function returnToPrevTown(targetFile, townName) {
+        closeDialogue();
+        playSfx('warp');
+        addLog(`${townName}へ戻る準備をしている……`, 'is-sky');
+
+        gameState.playerPos = { x: 15, y: 18, dir: 'down' };
+        gameState.lastTownFile = targetFile;
+        gameState.lastTown = townName;
+        gameState.targetFile = targetFile;
+        gameState.locationType = 'town';
+        gameState.locationName = townName;
+        gameState.dungeon = null;
+        await saveState();
+
+        if (window.location.protocol === 'file:') {
+          window.location.href = targetFile;
+          return;
+        }
+        try {
+          var res = await fetch(targetFile, { method: 'HEAD' });
+          if (res.ok) {
+            window.location.href = targetFile;
+            return;
+          }
+        } catch (e) {
+          // Preview sandbox without target file
+        }
+        showDialogue('旅の勇者アレス', 'さすらいの冒険者（帰還案内）',
+          `セーブデータを保存したぞ！同じフォルダに ${targetFile} を配置すると自動で「${townName}」へ戻ります。`,
+          [{ label: 'わかった！', action: closeDialogue }]
+        );
+      }
+      window.returnToPrevTown = returnToPrevTown;
+
+      // Developer Debug Warp (bottom-right walkable tile)
+      var DEV_WARP_X = 26;
+      var DEV_WARP_Y = 24;
+      var DEV_WARP_NEXT_FILE = 'town3.html';
+      var DEV_WARP_NEXT_NAME = 'しお風クロックタウン';
+
+      async function goToNextTownWarp(targetFile, townName) {
+        closeDialogue();
+        playSfx('warp');
+        addLog(`時空のゆがみを通って『${townName}』へ移動している……`, 'is-brass');
+
+        gameState.playerPos = { x: 15, y: 18, dir: 'down' };
+        gameState.lastTownFile = targetFile;
+        gameState.lastTown = townName;
+        gameState.targetFile = targetFile;
+        gameState.locationType = 'town';
+        gameState.locationName = townName;
+        gameState.dungeon = null;
+        await saveState();
+
+        if (window.location.protocol === 'file:') {
+          window.location.href = targetFile;
+          return;
+        }
+        try {
+          var res = await fetch(targetFile, { method: 'HEAD' });
+          if (res.ok) {
+            window.location.href = targetFile;
+            return;
+          }
+        } catch (e) {
+          // Preview sandbox without target file
+        }
+        showDialogue('時空のゆがみ', '制作者用デバッグワープ',
+          `セーブデータを保存したぞ！同じフォルダに ${targetFile} を配置すると自動で「${townName}」へ移動します。`,
+          [{ label: 'わかった！', action: closeDialogue }]
+        );
+      }
+      window.goToNextTownWarp = goToNextTownWarp;
+
       function openBagModal() {
         stopHoldMove();
         uiState.activeOverlay = 'bag';
@@ -2458,6 +2556,23 @@
         if (isOverlayOpen()) return;
 
         var p = gameState.playerPos;
+        if (p.x === DEV_WARP_X && p.y === DEV_WARP_Y) {
+          playSfx('warp');
+          showDialogue('時空のゆがみ', '制作者用デバッグワープ',
+            '時空のゆがみをみつけた。本当に移動しますか？',
+            [
+              {
+                label: 'はい',
+                action: function () { goToNextTownWarp(DEV_WARP_NEXT_FILE, DEV_WARP_NEXT_NAME); }
+              },
+              {
+                label: 'いいえ',
+                action: closeDialogue
+              }
+            ]
+          );
+          return;
+        }
         var vec = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] }[p.dir] || [0, 1];
         if (interactTileOrNpc(p.x + vec[0], p.y + vec[1])) return;
 
@@ -2888,6 +3003,9 @@
         if (style === 'hero') {
           robeCol = PAL.heroTunic;
           trimCol = PAL.heroScarf;
+        } else if (style === 'wanderer') {
+          robeCol = '#2d8a68';
+          trimCol = '#ffd447';
         } else if (style === 'elder') {
           robeCol = PAL.elderRobe;
           trimCol = PAL.heroGold;
@@ -2940,6 +3058,17 @@
           ctx.fillRect(px + 7, y0 + 19, 3, 10);
           ctx.fillStyle = PAL.sky;
           ctx.fillRect(px + 7, y0 + 17, 3, 3);
+        } else if (style === 'wanderer') {
+          // Red-brown cape
+          ctx.fillStyle = '#c94c4c';
+          ctx.fillRect(px + 9, y0 + 19, 4, 11);
+          // Hero Sword
+          ctx.fillStyle = '#e6f2ff';
+          ctx.fillRect(px + 29, y0 + 10, 3, 12);
+          ctx.fillStyle = PAL.heroGold;
+          ctx.fillRect(px + 27, y0 + 21, 7, 2);
+          ctx.fillStyle = PAL.bridge;
+          ctx.fillRect(px + 29, y0 + 23, 3, 4);
         }
 
         // Head
@@ -2960,6 +3089,11 @@
           ctx.fillRect(px + 11, y0 + 4, 18, 7);
           ctx.fillStyle = PAL.heroScarf;
           ctx.fillRect(px + 18, y0, 4, 5);
+        } else if (style === 'wanderer') {
+          ctx.fillStyle = '#d98a36';
+          ctx.fillRect(px + 11, y0 + 5, 18, 6);
+          ctx.fillStyle = '#e05252';
+          ctx.fillRect(px + 12, y0 + 9, 16, 2);
         } else {
           ctx.fillStyle = style === 'villager_f' ? PAL.ivory : style === 'emma' || style === 'girl' ? PAL.brass : PAL.heroHair;
           ctx.fillRect(px + 11, y0 + 5, 18, 6);
@@ -2974,7 +3108,59 @@
         }
       }
 
+      var npcMoveTimer = 0;
+      var lastFrameMs = 0;
+
+      function initNpcAnimPos() {
+        for (var i = 0; i < NPCS.length; i++) {
+          if (typeof NPCS[i].animX !== 'number') NPCS[i].animX = NPCS[i].x;
+          if (typeof NPCS[i].animY !== 'number') NPCS[i].animY = NPCS[i].y;
+        }
+      }
+
+      function updateWanderNpcs(dtMs) {
+        if (isOverlayOpen()) return;
+        npcMoveTimer += dtMs;
+        if (npcMoveTimer < 1400) return;
+        npcMoveTimer = 0;
+
+        var dirs = [
+          { name: 'up', dx: 0, dy: -1 },
+          { name: 'down', dx: 0, dy: 1 },
+          { name: 'left', dx: -1, dy: 0 },
+          { name: 'right', dx: 1, dy: 0 }
+        ];
+
+        for (var i = 0; i < NPCS.length; i++) {
+          var npc = NPCS[i];
+          if (!npc.wander) continue;
+          if (Math.random() < 0.3) continue;
+
+          var d = dirs[Math.floor(Math.random() * dirs.length)];
+          var nx = npc.x + d.dx;
+          var ny = npc.y + d.dy;
+          npc.dir = d.name;
+
+          var hx = typeof npc.homeX === 'number' ? npc.homeX : npc.x;
+          var hy = typeof npc.homeY === 'number' ? npc.homeY : npc.y;
+          if (Math.abs(nx - hx) > 4 || Math.abs(ny - hy) > 4) continue;
+
+          var tile = getTileAt(nx, ny);
+          if (BLOCKED_TILES[tile] || tile === 'G' || tile === 'D' || tile === 'B' || tile === 'P') continue;
+          if (gameState.playerPos.x === nx && gameState.playerPos.y === ny) continue;
+          if (getNpcAt(nx, ny)) continue;
+
+          npc.x = nx;
+          npc.y = ny;
+        }
+      }
+
       function renderTown(nowMs) {
+        var dtMs = lastFrameMs ? Math.min(100, nowMs - lastFrameMs) : 16;
+        lastFrameMs = nowMs;
+        initNpcAnimPos();
+        updateWanderNpcs(dtMs);
+
         var canvas = document.getElementById('town-canvas');
         if (!canvas) return;
         var ctx = canvas.getContext('2d');
@@ -3017,23 +3203,33 @@
           }
         }
 
-        // Draw NPCs with subtle breathing & event markers
+        // Draw NPCs with smooth interpolation, breathing & event markers
         for (var i = 0; i < NPCS.length; i++) {
           var npc = NPCS[i];
-          var npx = Math.round(npc.x * TILE_PX - offPxX);
-          var npy = Math.round(npc.y * TILE_PX - offPxY);
-          if (npx < -TILE_PX || npx > canvas.width + TILE_PX || npy < -TILE_PX || npy > canvas.height + TILE_PX) continue;
-          drawCharacterSprite(ctx, npx, npy, npc.dir, npc.style, 0, t + i);
+          var ndx = npc.x - npc.animX;
+          var ndy = npc.y - npc.animY;
+          var nMoving = Math.abs(ndx) > 0.02 || Math.abs(ndy) > 0.02;
+          npc.animX += ndx * 0.22;
+          npc.animY += ndy * 0.22;
+          if (!nMoving) {
+            npc.animX = npc.x;
+            npc.animY = npc.y;
+          }
 
-          // Event badge above interactive NPCs (Elder, Inn, Shop, Fortune)
+          var npx = Math.round(npc.animX * TILE_PX - offPxX);
+          var npy = Math.round(npc.animY * TILE_PX - offPxY);
+          if (npx < -TILE_PX || npx > canvas.width + TILE_PX || npy < -TILE_PX || npy > canvas.height + TILE_PX) continue;
+          drawCharacterSprite(ctx, npx, npy, npc.dir, npc.style, nMoving ? t * 2 : 0, t + i);
+
+          // Event badge above interactive NPCs (Elder, Inn, Shop, Fortune, Wanderer)
           if (npc.badge) {
             var floatY = Math.sin(t * 3.5 + i) * 2;
             ctx.fillStyle = PAL.bg;
             ctx.fillRect(npx + 12, npy - 12 + floatY, 16, 13);
-            ctx.strokeStyle = PAL.brass;
+            ctx.strokeStyle = npc.style === 'wanderer' ? PAL.sky : PAL.brass;
             ctx.lineWidth = 1;
             ctx.strokeRect(npx + 12, npy - 12 + floatY, 16, 13);
-            ctx.fillStyle = PAL.brass;
+            ctx.fillStyle = npc.style === 'wanderer' ? PAL.sky : PAL.brass;
             ctx.font = 'bold 10px sans-serif';
             ctx.textAlign = 'center';
             ctx.fillText(npc.badge, npx + 20, npy - 2 + floatY);

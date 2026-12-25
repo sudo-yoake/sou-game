@@ -1065,6 +1065,33 @@
     </div>
   </div>
 
+  <!-- Hermit 3-Streak Quiz Modal (shakai.csv / rika.csv) -->
+  <div id="hermit-modal" class="modal-backdrop hidden" role="dialog" aria-label="がんこ仙人の修行クイズ">
+    <div class="ff-window modal-card">
+      <div class="dialogue-head">
+        <span class="dialogue-speaker">🧓 がんこ仙人ゲンテツの修行（3問連続正解）</span>
+        <span id="hermit-streak-badge" class="badge is-brass">連続 0 / 3</span>
+      </div>
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
+        <span id="hermit-category" class="badge">社会・理科</span>
+        <span id="hermit-target-badge" class="badge is-positive">合格で Lv.18</span>
+      </div>
+      <p id="hermit-question" class="dialogue-text" style="margin-bottom:12px; font-weight:700;"></p>
+      <div id="hermit-img-wrap" style="display:none; justify-content:center; margin-bottom:12px; background:var(--background); padding:8px; border-radius:var(--rounded);">
+        <img id="hermit-img" alt="問題画像" style="max-height:160px; object-fit:contain;">
+      </div>
+      <div id="hermit-choices" class="choice-list" style="margin-bottom:12px;"></div>
+      <div id="hermit-feedback" class="inline-msg" style="min-height:1.6em; margin-bottom:8px;"></div>
+      <div id="hermit-explain-box" class="hidden" style="background:var(--background); border:1px solid var(--rpg-border-inner); border-radius:var(--rounded); padding:10px 12px; margin-bottom:12px;">
+        <div id="hermit-explain-text" style="font-size:0.9rem; line-height:1.65; white-space:pre-line; margin-bottom:10px;"></div>
+        <button type="button" class="btn btn-primary btn-compact" onclick="acknowledgeHermitWrong()">わかった（最初からやり直す）</button>
+      </div>
+      <div style="display:flex; justify-content:flex-end;">
+        <button type="button" class="btn btn-compact" onclick="closeHermitModal()">修行をやめる</button>
+      </div>
+    </div>
+  </div>
+
   <api-shim></api-shim>
   <script>
     (function () {
@@ -1402,6 +1429,62 @@ HPも全回復しておいたわ。⚠️ 毒の餃子に気をつけて、無�
           hasEvent: false,
           greet: function () {
             return `ホーホッホ！ 町3のカリンちゃんからの手紙、ちゃんと届いたね！ 次の町5へも連絡を回しておくよ。`;
+          }
+        },
+        {
+          id: 'wanderer_hero',
+          name: '旅の勇者アレス',
+          role: 'さすらいの冒険者（帰還案内）',
+          x: 17, y: 18, dir: 'left',
+          style: 'wanderer',
+          wander: true,
+          homeX: 17, homeY: 18,
+          hasEvent: true,
+          badge: '戻',
+          greet: function () {
+            return `よう、ソウ！ 湯けむりの里は気持ちいいよな。
+もし前の町に用事があるなら、一つ前の『しお風クロックタウン』へ送ってやろうか？`;
+          },
+          choices: function () {
+            return [
+              {
+                label: '↩️ しお風クロックタウン（town3.html）へ戻る',
+                action: function () { returnToPrevTown('town3.html', 'しお風クロックタウン'); }
+              },
+              { label: 'まだこの里に残る', action: closeDialogue }
+            ];
+          }
+        },
+        {
+          id: 'stubborn_hermit',
+          name: 'がんこ仙人ゲンテツ',
+          role: '修行の仙人（救済レベルアップ）',
+          x: 13, y: 18, dir: 'down',
+          style: 'hermit',
+          wander: true,
+          fleePlayer: true,
+          moveInterval: 1400,
+          maxRange: 9,
+          homeX: 13, homeY: 18,
+          hasEvent: true,
+          badge: '修',
+          greet: function () {
+            if (gameState.lv >= 18) {
+              return `ふむ……おぬし、もう Lv.${gameState.lv} もあるではないか。\nこの『ゆげの石窯の里』のあたりなら十分な強さじゃ。\n気が向いたらいつでも迷宮へ挑んでくるがよい！`;
+            }
+            return `おぬし、弱すぎる！　この深さにいて、その弱さはやってられん！\nよし、わしの出す社会・理科の問題に3問連続で正解できたら、この里の標準である Lv.18 まで一気に鍛えてやろう！`;
+          },
+          choices: function () {
+            if (gameState.lv >= 18) {
+              return [
+                { label: '腕試しにもう一度受ける（3問連続正解）', action: startHermitQuiz },
+                { label: '今は大丈夫です（閉じる）', action: closeDialogue }
+              ];
+            }
+            return [
+              { label: '🔥 3問連続クイズに挑戦する！（目標 Lv.18）', action: startHermitQuiz },
+              { label: 'またあとで来ます', action: closeDialogue }
+            ];
           }
         }
       ];
@@ -2108,6 +2191,80 @@ HPも全回復しておいたわ。⚠️ 毒の餃子に気をつけて、無�
         addLog('地下21〜30階への出発準備完了！共有データを保存した。', 'is-brass');
       }
 
+      async function returnToPrevTown(targetFile, townName) {
+        closeDialogue();
+        playSfx('warp');
+        addLog(`${townName}へ戻る準備をしている……`, 'is-sky');
+
+        gameState.playerPos = { x: 15, y: 18, dir: 'down' };
+        gameState.lastTownFile = targetFile;
+        gameState.lastTown = townName;
+        gameState.targetFile = targetFile;
+        gameState.locationType = 'town';
+        gameState.locationName = townName;
+        gameState.dungeon = null;
+        await saveState();
+
+        if (window.location.protocol === 'file:') {
+          window.location.href = targetFile;
+          return;
+        }
+        try {
+          var res = await fetch(targetFile, { method: 'HEAD' });
+          if (res.ok) {
+            window.location.href = targetFile;
+            return;
+          }
+        } catch (e) {
+          // Preview sandbox without target file
+        }
+        showDialogue('旅の勇者アレス', 'さすらいの冒険者（帰還案内）',
+          `セーブデータを保存したぞ！同じフォルダに ${targetFile} を配置すると自動で「${townName}」へ戻ります。`,
+          [{ label: 'わかった！', action: closeDialogue }]
+        );
+      }
+      window.returnToPrevTown = returnToPrevTown;
+
+      // Developer Debug Warp (bottom-right walkable tile)
+      var DEV_WARP_X = 25;
+      var DEV_WARP_Y = 24;
+      var DEV_WARP_NEXT_FILE = 'town5.html';
+      var DEV_WARP_NEXT_NAME = '星空の前線基地（町5）';
+
+      async function goToNextTownWarp(targetFile, townName) {
+        closeDialogue();
+        playSfx('warp');
+        addLog(`時空のゆがみを通って『${townName}』へ移動している……`, 'is-brass');
+
+        gameState.playerPos = { x: 15, y: 18, dir: 'down' };
+        gameState.lastTownFile = targetFile;
+        gameState.lastTown = townName;
+        gameState.targetFile = targetFile;
+        gameState.locationType = 'town';
+        gameState.locationName = townName;
+        gameState.dungeon = null;
+        await saveState();
+
+        if (window.location.protocol === 'file:') {
+          window.location.href = targetFile;
+          return;
+        }
+        try {
+          var res = await fetch(targetFile, { method: 'HEAD' });
+          if (res.ok) {
+            window.location.href = targetFile;
+            return;
+          }
+        } catch (e) {
+          // Preview sandbox without target file
+        }
+        showDialogue('時空のゆがみ', '制作者用デバッグワープ',
+          `セーブデータを保存したぞ！同じフォルダに ${targetFile} を配置すると自動で「${townName}」へ移動します。`,
+          [{ label: 'わかった！', action: closeDialogue }]
+        );
+      }
+      window.goToNextTownWarp = goToNextTownWarp;
+
       function openBagModal() {
         stopHoldMove();
         uiState.activeOverlay = 'bag';
@@ -2317,6 +2474,23 @@ HPも全回復しておいたわ。⚠️ 毒の餃子に気をつけて、無�
         if (isOverlayOpen()) return;
 
         var p = gameState.playerPos;
+        if (p.x === DEV_WARP_X && p.y === DEV_WARP_Y) {
+          playSfx('warp');
+          showDialogue('時空のゆがみ', '制作者用デバッグワープ',
+            '時空のゆがみをみつけた。本当に移動しますか？',
+            [
+              {
+                label: 'はい',
+                action: function () { goToNextTownWarp(DEV_WARP_NEXT_FILE, DEV_WARP_NEXT_NAME); }
+              },
+              {
+                label: 'いいえ',
+                action: closeDialogue
+              }
+            ]
+          );
+          return;
+        }
         var vec = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] }[p.dir] || [0, 1];
         if (interactTileOrNpc(p.x + vec[0], p.y + vec[1])) return;
 
@@ -2735,6 +2909,12 @@ HPも全回復しておいたわ。⚠️ 毒の餃子に気をつけて、無�
         if (style === 'hero') {
           robeCol = PAL.heroTunic;
           trimCol = PAL.heroScarf;
+        } else if (style === 'wanderer') {
+          robeCol = '#2d8a68';
+          trimCol = '#ffd447';
+        } else if (style === 'hermit') {
+          robeCol = '#6e4e37';
+          trimCol = '#f2ece1';
         } else if (style === 'elder') {
           robeCol = PAL.elderRobe;
           trimCol = PAL.heroGold;
@@ -2783,6 +2963,27 @@ HPも全回復しておいたわ。⚠️ 毒の餃子に気をつけて、無�
           ctx.fillRect(px + 7, y0 + 19, 3, 10);
           ctx.fillStyle = PAL.sky;
           ctx.fillRect(px + 7, y0 + 17, 3, 3);
+        } else if (style === 'wanderer') {
+          ctx.fillStyle = '#c94c4c';
+          ctx.fillRect(px + 9, y0 + 19, 4, 11);
+          ctx.fillStyle = '#e6f2ff';
+          ctx.fillRect(px + 29, y0 + 10, 3, 12);
+          ctx.fillStyle = PAL.heroGold;
+          ctx.fillRect(px + 27, y0 + 21, 7, 2);
+          ctx.fillStyle = PAL.bridge;
+          ctx.fillRect(px + 29, y0 + 23, 3, 4);
+        } else if (style === 'hermit') {
+          // Wooden sage staff
+          ctx.fillStyle = '#a67644';
+          ctx.fillRect(px + 6, y0 + 10, 3, 24);
+          ctx.fillStyle = '#ffd97d';
+          ctx.fillRect(px + 5, y0 + 8, 5, 4);
+          // Long white beard
+          if (dir !== 'up') {
+            ctx.fillStyle = '#f2ece1';
+            ctx.fillRect(px + 14, y0 + 16, 12, 8);
+            ctx.fillRect(px + 16, y0 + 24, 8, 4);
+          }
         }
 
         ctx.fillStyle = PAL.heroSkin;
@@ -2800,6 +3001,16 @@ HPも全回復しておいたわ。⚠️ 毒の餃子に気をつけて、無�
           ctx.fillRect(px + 11, y0 + 4, 18, 7);
           ctx.fillStyle = PAL.heroScarf;
           ctx.fillRect(px + 18, y0, 4, 5);
+        } else if (style === 'wanderer') {
+          ctx.fillStyle = '#d98a36';
+          ctx.fillRect(px + 11, y0 + 5, 18, 6);
+          ctx.fillStyle = '#e05252';
+          ctx.fillRect(px + 12, y0 + 9, 16, 2);
+        } else if (style === 'hermit') {
+          ctx.fillStyle = '#f2ece1';
+          ctx.fillRect(px + 10, y0 + 4, 20, 6);
+          ctx.fillStyle = '#8c6239';
+          ctx.fillRect(px + 11, y0 + 1, 18, 4);
         } else {
           ctx.fillStyle = style === 'villager_f' ? PAL.ivory : style === 'girl' ? '#5a2f1e' : PAL.heroHair;
           ctx.fillRect(px + 11, y0 + 5, 18, 6);
@@ -2813,7 +3024,110 @@ HPも全回復しておいたわ。⚠️ 毒の餃子に気をつけて、無�
         }
       }
 
+      var npcMoveTimer = 0;
+      var lastFrameMs = 0;
+
+      function initNpcAnimPos() {
+        for (var i = 0; i < NPCS.length; i++) {
+          if (typeof NPCS[i].animX !== 'number') NPCS[i].animX = NPCS[i].x;
+          if (typeof NPCS[i].animY !== 'number') NPCS[i].animY = NPCS[i].y;
+        }
+      }
+
+      function updateWanderNpcs(dtMs) {
+        if (isOverlayOpen()) return;
+
+        var dirs = [
+          { name: 'up', dx: 0, dy: -1 },
+          { name: 'down', dx: 0, dy: 1 },
+          { name: 'left', dx: -1, dy: 0 },
+          { name: 'right', dx: 1, dy: 0 }
+        ];
+
+        for (var i = 0; i < NPCS.length; i++) {
+          var npc = NPCS[i];
+          if (!npc.wander) continue;
+
+          var interval = typeof npc.moveInterval === 'number' ? npc.moveInterval : 1400;
+          npc.moveAcc = (npc.moveAcc || 0) + dtMs;
+          if (npc.moveAcc < interval) continue;
+          npc.moveAcc = 0;
+
+          var hx = typeof npc.homeX === 'number' ? npc.homeX : npc.x;
+          var hy = typeof npc.homeY === 'number' ? npc.homeY : npc.y;
+          var maxRange = typeof npc.maxRange === 'number' ? npc.maxRange : 4;
+
+          if (npc.fleePlayer) {
+            var px = gameState.playerPos.x;
+            var py = gameState.playerPos.y;
+            var curDist = Math.abs(npc.x - px) + Math.abs(npc.y - py);
+            var candidates = [];
+
+            for (var j = 0; j < dirs.length; j++) {
+              var cd = dirs[j];
+              var cx = npc.x + cd.dx;
+              var cy = npc.y + cd.dy;
+              if (Math.abs(cx - hx) > maxRange || Math.abs(cy - hy) > maxRange) continue;
+              var ctile = getTileAt(cx, cy);
+              if (BLOCKED_TILES[ctile] || ctile === 'G' || ctile === 'D' || ctile === 'B' || ctile === 'P') continue;
+              if (px === cx && py === cy) continue;
+              if (getNpcAt(cx, cy)) continue;
+              var ndist = Math.abs(cx - px) + Math.abs(cy - py);
+              candidates.push({ dir: cd.name, x: cx, y: cy, dist: ndist });
+            }
+
+            if (candidates.length === 0) continue;
+
+            // 主人公が近い（8マス以内）ときは遠ざかる方向を優先
+            var picked = null;
+            if (curDist <= 8) {
+              var bestDist = -1;
+              var bestList = [];
+              for (var k = 0; k < candidates.length; k++) {
+                if (candidates[k].dist > bestDist) {
+                  bestDist = candidates[k].dist;
+                  bestList = [candidates[k]];
+                } else if (candidates[k].dist === bestDist) {
+                  bestList.push(candidates[k]);
+                }
+              }
+              picked = bestList[Math.floor(Math.random() * bestList.length)];
+            } else {
+              if (Math.random() < 0.3) continue;
+              picked = candidates[Math.floor(Math.random() * candidates.length)];
+            }
+
+            npc.dir = picked.dir;
+            npc.x = picked.x;
+            npc.y = picked.y;
+            continue;
+          }
+
+          if (Math.random() < 0.3) continue;
+
+          var d = dirs[Math.floor(Math.random() * dirs.length)];
+          var nx = npc.x + d.dx;
+          var ny = npc.y + d.dy;
+          npc.dir = d.name;
+
+          if (Math.abs(nx - hx) > maxRange || Math.abs(ny - hy) > maxRange) continue;
+
+          var tile = getTileAt(nx, ny);
+          if (BLOCKED_TILES[tile] || tile === 'G' || tile === 'D' || tile === 'B' || tile === 'P') continue;
+          if (gameState.playerPos.x === nx && gameState.playerPos.y === ny) continue;
+          if (getNpcAt(nx, ny)) continue;
+
+          npc.x = nx;
+          npc.y = ny;
+        }
+      }
+
       function renderTown(nowMs) {
+        var dtMs = lastFrameMs ? Math.min(100, nowMs - lastFrameMs) : 16;
+        lastFrameMs = nowMs;
+        initNpcAnimPos();
+        updateWanderNpcs(dtMs);
+
         var canvas = document.getElementById('town-canvas');
         if (!canvas) return;
         var ctx = canvas.getContext('2d');
@@ -2856,19 +3170,30 @@ HPも全回復しておいたわ。⚠️ 毒の餃子に気をつけて、無�
 
         for (var i = 0; i < NPCS.length; i++) {
           var npc = NPCS[i];
-          var npx = Math.round(npc.x * TILE_PX - offPxX);
-          var npy = Math.round(npc.y * TILE_PX - offPxY);
+          var ndx = npc.x - npc.animX;
+          var ndy = npc.y - npc.animY;
+          var nMoving = Math.abs(ndx) > 0.02 || Math.abs(ndy) > 0.02;
+          var nLerp = npc.fleePlayer ? 0.22 : 0.22;
+          npc.animX += ndx * nLerp;
+          npc.animY += ndy * nLerp;
+          if (!nMoving) {
+            npc.animX = npc.x;
+            npc.animY = npc.y;
+          }
+
+          var npx = Math.round(npc.animX * TILE_PX - offPxX);
+          var npy = Math.round(npc.animY * TILE_PX - offPxY);
           if (npx < -TILE_PX || npx > canvas.width + TILE_PX || npy < -TILE_PX || npy > canvas.height + TILE_PX) continue;
-          drawCharacterSprite(ctx, npx, npy, npc.dir, npc.style, 0, t + i);
+          drawCharacterSprite(ctx, npx, npy, npc.dir, npc.style, nMoving ? t * 2 : 0, t + i);
 
           if (npc.badge) {
             var floatY = Math.sin(t * 3.5 + i) * 2;
             ctx.fillStyle = PAL.bg;
             ctx.fillRect(npx + 12, npy - 12 + floatY, 16, 13);
-            ctx.strokeStyle = PAL.brass;
+            ctx.strokeStyle = npc.style === 'wanderer' ? PAL.sky : (npc.style === 'hermit' ? '#ff9f43' : PAL.brass);
             ctx.lineWidth = 1;
             ctx.strokeRect(npx + 12, npy - 12 + floatY, 16, 13);
-            ctx.fillStyle = PAL.brass;
+            ctx.fillStyle = npc.style === 'wanderer' ? PAL.sky : (npc.style === 'hermit' ? '#ff9f43' : PAL.brass);
             ctx.font = 'bold 10px sans-serif';
             ctx.textAlign = 'center';
             ctx.fillText(npc.badge, npx + 20, npy - 2 + floatY);
@@ -2952,6 +3277,255 @@ HPも全回復しておいたわ。⚠️ 毒の餃子に気をつけて、無�
       }
 
       // =========================================================================
+      // 8.5 HERMIT TRAINING QUIZ (shakai.csv / rika.csv -> battle.html format)
+      // =========================================================================
+      var HERMIT_TARGET_LV = 18;
+      var HERMIT_TARGET_MAX_HP = 280;
+      var HERMIT_TARGET_ATK = 86;
+
+      var FALLBACK_HERMIT_BANK = [
+        { id: 'h_soc_1', category: '社会・日本の地形', question: '利根川が流れ、東京都や埼玉県・千葉県などに広がる「日本最大の平野」はどれ？', correct: '関東平野', dummies: ['越後平野', '石狩平野', '濃尾平野', '仙台平野', '筑紫平野', '大阪平野'] },
+        { id: 'h_soc_2', category: '社会・日本の川と湖', question: '長野県（千曲川）から新潟県を流れ、日本海にそそぐ「日本で一番長い川」はどれ？', correct: '信濃川', dummies: ['利根川', '石狩川', '北上川', '筑後川', '木曽川', '最上川'] },
+        { id: 'h_soc_3', category: '社会・日本の川と湖', question: '滋賀県の中央にある「日本最大の湖」はどれ？', correct: '琵琶湖', dummies: ['霞ヶ浦', 'サロマ湖', '猪苗代湖', '中海', '浜名湖', '十和田湖'] },
+        { id: 'h_soc_4', category: '社会・日本の地形', question: '本州の中央部にある「飛騨山脈・木曽山脈・赤石山脈」の3つをまとめて何と呼ぶ？', correct: '日本アルプス', dummies: ['奥羽山脈', '富士火山帯', '九州山地', '四国山地', '紀伊山地', 'フォッサマグナ'] },
+        { id: 'h_sci_1', category: '理科・生物（こん虫）', question: 'チョウやカブトムシなどの「こん虫」のあしは合計6本ですが、どの部分から生えている？', correct: 'むね', dummies: ['あたま', 'はら', 'しり', 'くび', 'つばさ', 'しょっかく'] },
+        { id: 'h_sci_2', category: '理科・電気のはたらき', question: 'かん電池2個を「並列つなぎ」にして豆電球1個を光らせたとき、電池1個のときとくらべてどうなる？', correct: '明るさは同じで、長持ちする', dummies: ['とても明るくなる', '半分くらいの暗さになる', '電球がつかなくなる', '電池がすぐ切れる', '点滅する'] },
+        { id: 'h_sci_3', category: '理科・ものの温度と体積', question: '水がこおって「氷」になると、体積（かさ）と重さはどう変化する？', correct: '体積はふえ、重さは変わらない', dummies: ['体積も重さもふえる', '体積はへり、重さは変わらない', '体積も重さも変わらない', '体積はふえ、重さはへる'] },
+        { id: 'h_sci_4', category: '理科・ものの温度と体積', question: '空気・水・金属の3つを同じ温度だけあたためたとき、体積がいちばん大きくふえるものはどれ？', correct: '空気', dummies: ['水', '金属', '氷', 'ガラス', 'どれも同じ'] },
+        { id: 'h_sci_5', category: '理科・星と星座', question: '夜空にかがやく星の色で、いちばん表面温度が高い星の色はどれ？', correct: '青白色', dummies: ['赤色', 'オレンジ色', '黄色', '茶色', '緑色', 'むらさき色'] },
+        { id: 'h_sci_6', category: '理科・星と星座', question: '「夏の大三角」をつくる3つの1等星は、ベガ・アルタイルと、もう1つはどれ？', correct: 'デネブ（はくちょう座）', dummies: ['シリウス（おおいぬ座）', 'アンタレス（さそり座）', 'リゲル（オリオン座）', '北極星（こぐま座）', 'スピカ（おとめ座）'] }
+      ];
+
+      var hermitQuizBank = FALLBACK_HERMIT_BANK.slice();
+      var hermitState = {
+        active: false,
+        streak: 0,
+        locked: false,
+        usedIds: [],
+        currentQ: null,
+        choices: []
+      };
+
+      function parseCsvRows(text) {
+        var clean = String(text || '').replace(/^\uFEFF/, '');
+        var rows = [], row = [], field = '', inQuotes = false;
+        for (var i = 0; i < clean.length; i++) {
+          var ch = clean[i], next = clean[i + 1];
+          if (inQuotes) {
+            if (ch === '"' && next === '"') { field += '"'; i++; }
+            else if (ch === '"') { inQuotes = false; }
+            else { field += ch; }
+          } else {
+            if (ch === '"') { inQuotes = true; }
+            else if (ch === ',') { row.push(field.trim()); field = ''; }
+            else if (ch === '\r' && next === '\n') { row.push(field.trim()); rows.push(row); row = []; field = ''; i++; }
+            else if (ch === '\n' || ch === '\r') { row.push(field.trim()); rows.push(row); row = []; field = ''; }
+            else { field += ch; }
+          }
+        }
+        if (field.length > 0 || row.length > 0) { row.push(field.trim()); rows.push(row); }
+        return rows;
+      }
+
+      async function fetchCsvText(filename) {
+        var paths = [filename, 'data/' + filename];
+        for (var i = 0; i < paths.length; i++) {
+          try {
+            var res = await fetch(paths[i], { cache: 'no-store' });
+            if (res.ok) return await res.text();
+          } catch (e) {}
+        }
+        return null;
+      }
+
+      function convertCsvToQuestions(csvText, subjectLabel) {
+        var rows = parseCsvRows(csvText);
+        if (rows.length <= 1) return [];
+        var list = [];
+        for (var i = 1; i < rows.length; i++) {
+          var cols = rows[i];
+          if (!cols || cols.length < 11) continue;
+          var id = cols[0];
+          var unit = cols[1] || '';
+          var question = cols[3] || '';
+          var needImg = cols[4] || '';
+          var imgFile = cols[5] || '';
+          var correct = cols[7] || '';
+          var dummies = [cols[8], cols[9], cols[10], cols[11], cols[12], cols[13]].filter(function (v) { return v && v.length > 0; });
+          var explanation = cols[15] || '';
+          if (!id || !question || !correct || dummies.length < 3) continue;
+          list.push({
+            id: id,
+            category: subjectLabel + '・' + unit,
+            question: question,
+            image: (needImg === 'あり' && imgFile) ? ('images/' + imgFile) : null,
+            correct: correct,
+            dummies: dummies,
+            explanation: explanation || ('正解は「' + correct + '」じゃ。')
+          });
+        }
+        return list;
+      }
+
+      async function loadHermitCsvQuestions() {
+        var shakaiText = await fetchCsvText('shakai.csv');
+        var rikaText = await fetchCsvText('rika.csv');
+        var loaded = [];
+        if (shakaiText) loaded = loaded.concat(convertCsvToQuestions(shakaiText, '社会'));
+        if (rikaText) loaded = loaded.concat(convertCsvToQuestions(rikaText, '理科'));
+        if (loaded.length > 0) hermitQuizBank = loaded;
+      }
+
+      function shuffleArr(arr) {
+        var copy = arr.slice();
+        for (var i = copy.length - 1; i > 0; i--) {
+          var j = Math.floor(Math.random() * (i + 1));
+          var tmp = copy[i]; copy[i] = copy[j]; copy[j] = tmp;
+        }
+        return copy;
+      }
+
+      function startHermitQuiz() {
+        closeDialogue();
+        stopHoldMove();
+        uiState.activeOverlay = 'hermit';
+        hermitState.active = true;
+        hermitState.streak = 0;
+        hermitState.locked = false;
+        hermitState.usedIds = [];
+        var m = document.getElementById('hermit-modal');
+        if (m) m.classList.remove('hidden');
+        renderHermitQuestion();
+      }
+
+      function closeHermitModal() {
+        hermitState.active = false;
+        var m = document.getElementById('hermit-modal');
+        if (m) m.classList.add('hidden');
+        uiState.activeOverlay = null;
+      }
+
+      function renderHermitQuestion() {
+        var expBox = document.getElementById('hermit-explain-box');
+        if (expBox) expBox.classList.add('hidden');
+        var pool = hermitQuizBank.filter(function (q) { return hermitState.usedIds.indexOf(q.id) === -1; });
+        if (pool.length === 0) {
+          hermitState.usedIds = [];
+          pool = hermitQuizBank.slice();
+        }
+        var q = pool[Math.floor(Math.random() * pool.length)];
+        hermitState.usedIds.push(q.id);
+        var dummies = shuffleArr(q.dummies).slice(0, 3);
+        hermitState.currentQ = q;
+        hermitState.choices = shuffleArr([q.correct].concat(dummies));
+        hermitState.locked = false;
+
+        var badge = document.getElementById('hermit-streak-badge');
+        if (badge) badge.textContent = '連続 ' + hermitState.streak + ' / 3';
+        var cat = document.getElementById('hermit-category');
+        if (cat) cat.textContent = q.category;
+        var qEl = document.getElementById('hermit-question');
+        if (qEl) qEl.textContent = q.question;
+        var fb = document.getElementById('hermit-feedback');
+        if (fb) fb.textContent = '（3問連続正解で Lv.' + HERMIT_TARGET_LV + ' にアップ！）';
+
+        var imgWrap = document.getElementById('hermit-img-wrap');
+        var imgEl = document.getElementById('hermit-img');
+        if (q.image && imgWrap && imgEl) {
+          imgEl.src = q.image;
+          imgWrap.style.display = 'flex';
+          imgEl.onerror = function () { imgWrap.style.display = 'none'; };
+        } else if (imgWrap) {
+          imgWrap.style.display = 'none';
+        }
+
+        var chEl = document.getElementById('hermit-choices');
+        if (!chEl) return;
+        chEl.innerHTML = '';
+        for (var i = 0; i < hermitState.choices.length; i++) {
+          (function (idx, text) {
+            var btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'choice-btn';
+            var spanL = document.createElement('span');
+            spanL.textContent = (idx + 1) + '. ' + text;
+            var spanR = document.createElement('span');
+            spanR.textContent = '▶';
+            btn.appendChild(spanL);
+            btn.appendChild(spanR);
+            btn.onclick = function () { answerHermitQuiz(idx); };
+            chEl.appendChild(btn);
+          })(i, hermitState.choices[i]);
+        }
+      }
+
+      function answerHermitQuiz(idx) {
+        if (!hermitState.active || hermitState.locked) return;
+        hermitState.locked = true;
+        var chosen = hermitState.choices[idx];
+        var q = hermitState.currentQ;
+        var fb = document.getElementById('hermit-feedback');
+
+        if (chosen === q.correct) {
+          hermitState.streak += 1;
+          var badge = document.getElementById('hermit-streak-badge');
+          if (badge) badge.textContent = '連続 ' + hermitState.streak + ' / 3';
+          if (hermitState.streak >= 3) {
+            playSfx('fanfare');
+            if (fb) fb.textContent = '見事じゃ！ 3問連続正解じゃな！';
+            window.setTimeout(async function () {
+              var upgraded = false;
+              if (gameState.lv < HERMIT_TARGET_LV) {
+                gameState.lv = HERMIT_TARGET_LV;
+                gameState.maxHp = Math.max(gameState.maxHp, HERMIT_TARGET_MAX_HP);
+                gameState.hp = gameState.maxHp;
+                gameState.atk = Math.max(gameState.atk, HERMIT_TARGET_ATK);
+                gameState.exp = 0;
+                gameState.nextExp = Math.round(30 * Math.pow(1.45, HERMIT_TARGET_LV - 1));
+                upgraded = true;
+                await saveState();
+                updateHud();
+                addLog('がんこ仙人の修行を突破！ Lv.' + HERMIT_TARGET_LV + ' に上がった！', 'is-good');
+              }
+              closeHermitModal();
+              showDialogue('がんこ仙人ゲンテツ', '修行の仙人',
+                upgraded
+                  ? 'おおっ、やるではないか！ 3問連続正解、見事じゃ！\n約束どおり、おぬしをこの里の平均である Lv.' + HERMIT_TARGET_LV + '（HP ' + gameState.maxHp + ' / 攻撃 ' + gameState.atk + '）まで引き上げてやろう！'
+                  : 'おぬし、すでに十分な実力じゃな。3問連続正解おめでとう！',
+                [{ label: 'ありがとうございます！', action: closeDialogue }]
+              );
+            }, 550);
+          } else {
+            playSfx('confirm');
+            if (fb) fb.textContent = '正解じゃ！（連続 ' + hermitState.streak + ' / 3） 次の問題にいくぞ！';
+            window.setTimeout(renderHermitQuestion, 600);
+          }
+        } else {
+          playSfx('cancel');
+          hermitState.streak = 0;
+          var badge2 = document.getElementById('hermit-streak-badge');
+          if (badge2) badge2.textContent = '連続 0 / 3';
+          if (fb) fb.textContent = '不正解じゃ！ 正解は「' + q.correct + '」。解説を読んで「わかった」を押すのじゃ！';
+          var expBox = document.getElementById('hermit-explain-box');
+          var expText = document.getElementById('hermit-explain-text');
+          if (expText) {
+            expText.textContent = q.explanation || ('正解は「' + q.correct + '」じゃ。');
+          }
+          if (expBox) expBox.classList.remove('hidden');
+        }
+      }
+
+      function acknowledgeHermitWrong() {
+        var expBox = document.getElementById('hermit-explain-box');
+        if (expBox) expBox.classList.add('hidden');
+        renderHermitQuestion();
+      }
+      window.acknowledgeHermitWrong = acknowledgeHermitWrong;
+
+      window.startHermitQuiz = startHermitQuiz;
+      window.closeHermitModal = closeHermitModal;
+
+      // =========================================================================
       // 9. INITIALIZATION & GLOBAL EXPORTS FOR INLINE HANDLERS
       // =========================================================================
       window.toggleAudio = toggleAudio;
@@ -2971,6 +3545,7 @@ HPも全回復しておいたわ。⚠️ 毒の餃子に気をつけて、無�
 
       async function initApp() {
         await loadState();
+        loadHermitCsvQuestions();
         animPos.x = gameState.playerPos.x;
         animPos.y = gameState.playerPos.y;
         updateHud();
