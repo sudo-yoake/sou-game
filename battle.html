@@ -4405,6 +4405,41 @@
       return list;
     }
 
+    function convertTanikansanCsvToQuestions(csvText) {
+      const rows = parseCsvRows(csvText);
+      if (rows.length <= 1) return [];
+      const list = [];
+
+      // tanikansan.csv layout:
+      // A(0): 問題ID, B(1): 単元, C(2): 制限時間(秒), D(3): 問題文,
+      // E(4): 正解, F(5)〜K(10): ダミー1〜6, L(11): 解説
+      for (let i = 1; i < rows.length; i++) {
+        const cols = rows[i];
+        if (!cols || cols.length < 8) continue;
+
+        const id = cols[0];
+        const unit = cols[1] || '単位換算';
+        const question = cols[3] || '';
+        const correct = cols[4] || '';
+        const dummies = [cols[5], cols[6], cols[7], cols[8], cols[9], cols[10]]
+          .filter(v => v && v.length > 0);
+        const explanation = cols[11] || '';
+
+        if (!id || !question || !correct || dummies.length < 3) continue;
+
+        list.push({
+          id: id,
+          subject: '単位換算',
+          category: `単位換算・${unit}`,
+          question: question,
+          correct: correct,
+          dummies: dummies,
+          explanation: explanation || `正解は「${correct}」です。`
+        });
+      }
+      return list;
+    }
+
     async function loadCsvQuestions() {
       const [shakaiText, rikaText, taniText] = await Promise.all([
         fetchCsvText('shakai.csv'),
@@ -4421,7 +4456,7 @@
       }
 
       if (taniText) {
-        const taniLoaded = convertCsvToQuestions(taniText, '単位換算');
+        const taniLoaded = convertTanikansanCsvToQuestions(taniText);
         if (taniLoaded.length > 0) {
           BOMB_QUIZ_BANK = taniLoaded;
         }
