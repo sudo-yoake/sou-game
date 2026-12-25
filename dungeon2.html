@@ -3400,6 +3400,247 @@
       }
       const bob = Math.sin(tick * 0.12 + e.x) > 0 ? -2 : 0;
 
+      // --- FF6-style detailed sprites for Dungeon 2 monsters (matching battle-v10.html) ---
+      if (e.defId === `kairyu_frog`) {
+        const fb = Math.sin(tick * 0.16 + e.x) * 2;
+        ctx.fillStyle = `rgba(4, 18, 28, 0.65)`;
+        ctx.beginPath(); ctx.ellipse(px + 20, py + 35, 13, 4.5, 0, 0, Math.PI * 2); ctx.fill();
+        // Water wave collar
+        ctx.fillStyle = `#1d5d7a`; ctx.fillRect(px + 7, py + 28 + fb * 0.4, 26, 5);
+        ctx.fillStyle = `#7cc4e8`; ctx.fillRect(px + 9, py + 27 + fb * 0.4, 22, 3);
+        // Back legs & flippers
+        ctx.fillStyle = `#1d5a8a`;
+        ctx.fillRect(px + 6, py + 24 + fb, 6, 9);
+        ctx.fillRect(px + 28, py + 24 + fb, 6, 9);
+        // Body
+        ctx.fillStyle = `#2a7b9e`; ctx.fillRect(px + 10, py + 15 + fb, 20, 14);
+        ctx.fillStyle = `#7cc4e8`; ctx.fillRect(px + 12, py + 13 + fb, 16, 12);
+        // Belly
+        ctx.fillStyle = `#e6f7ff`; ctx.fillRect(px + 14, py + 20 + fb, 12, 7);
+        // Crimson scarf (current ribbon)
+        ctx.fillStyle = `#e05a47`; ctx.fillRect(px + 11, py + 19 + fb, 18, 3);
+        // Prominent frog eyes
+        ctx.fillStyle = `#2a7b9e`;
+        ctx.fillRect(px + 11, py + 8 + fb, 6, 6);
+        ctx.fillRect(px + 23, py + 8 + fb, 6, 6);
+        ctx.fillStyle = `#ffd97d`;
+        ctx.fillRect(px + 12, py + 9 + fb, 4, 4);
+        ctx.fillRect(px + 24, py + 9 + fb, 4, 4);
+        ctx.fillStyle = `#0a101d`;
+        ctx.fillRect(px + 14, py + 10 + fb, 2, 2);
+        ctx.fillRect(px + 25, py + 10 + fb, 2, 2);
+        // Crown crest
+        ctx.fillStyle = `#ffd97d`; ctx.fillRect(px + 18, py + 6 + fb, 4, 4);
+        ctx.fillStyle = c.subjectShakai; ctx.fillRect(px + 31, py + 3, 6, 6);
+        return;
+      }
+
+      if (e.defId === `hana_slime`) {
+        const sb = Math.sin(tick * 0.14 + e.x) * 2;
+        ctx.fillStyle = `rgba(8, 22, 16, 0.62)`;
+        ctx.beginPath(); ctx.ellipse(px + 20, py + 35, 13, 4.5, 0, 0, Math.PI * 2); ctx.fill();
+        // Base green leaves
+        ctx.fillStyle = `#1f6e4d`;
+        ctx.fillRect(px + 7, py + 26 + sb, 26, 7);
+        ctx.fillStyle = `#52d19c`;
+        ctx.fillRect(px + 9, py + 19 + sb, 22, 13);
+        ctx.fillStyle = `#2f9e73`;
+        ctx.fillRect(px + 11, py + 15 + sb, 18, 12);
+        // Pink flower bud on top
+        ctx.fillStyle = `#c94c7a`;
+        ctx.fillRect(px + 14, py + 7 + sb, 12, 9);
+        ctx.fillStyle = `#ff9ec2`;
+        ctx.fillRect(px + 16, py + 5 + sb, 8, 9);
+        ctx.fillStyle = `#ffd97d`;
+        ctx.fillRect(px + 18, py + 6 + sb, 4, 4);
+        // Eyes
+        ctx.fillStyle = `#0a101d`;
+        ctx.fillRect(px + 14, py + 21 + sb, 3, 4);
+        ctx.fillRect(px + 23, py + 21 + sb, 3, 4);
+        ctx.fillStyle = `#ffffff`;
+        ctx.fillRect(px + 15, py + 22 + sb, 1, 2);
+        ctx.fillRect(px + 24, py + 22 + sb, 1, 2);
+        ctx.fillStyle = c.subjectRika; ctx.fillRect(px + 31, py + 3, 6, 6);
+        return;
+      }
+
+      if (e.defId === `fuyugoshi_bat`) {
+        const wb = Math.sin(tick * 0.25 + e.x) * 2.5;
+        ctx.fillStyle = `rgba(6, 10, 20, 0.52)`;
+        ctx.beginPath(); ctx.ellipse(px + 20, py + 36, 10, 3.5, 0, 0, Math.PI * 2); ctx.fill();
+        // Wide dark wings
+        ctx.fillStyle = `#2b3447`;
+        ctx.fillRect(px + 2, py + 12 + wb, 11, 12);
+        ctx.fillRect(px + 27, py + 12 + wb, 11, 12);
+        ctx.fillStyle = `#4f5d7a`;
+        ctx.fillRect(px + 4, py + 10 + wb, 8, 10);
+        ctx.fillRect(px + 28, py + 10 + wb, 8, 10);
+        ctx.fillStyle = `#9ba8bf`;
+        ctx.fillRect(px + 3, py + 10 + wb, 10, 2);
+        ctx.fillRect(px + 27, py + 10 + wb, 10, 2);
+        // Fluffy winter scarf & body
+        ctx.fillStyle = `#384359`; ctx.fillRect(px + 13, py + 13 + wb, 14, 15);
+        ctx.fillStyle = `#e6ecf8`; ctx.fillRect(px + 12, py + 19 + wb, 16, 4);
+        ctx.fillStyle = `#7cc4e8`; ctx.fillRect(px + 14, py + 22 + wb, 12, 2);
+        // Pointed ears
+        ctx.fillStyle = `#2b3447`;
+        ctx.fillRect(px + 13, py + 7 + wb, 4, 6);
+        ctx.fillRect(px + 23, py + 7 + wb, 4, 6);
+        // Glowing amber eyes & fangs
+        ctx.fillStyle = `#ffd97d`;
+        ctx.fillRect(px + 15, py + 14 + wb, 3, 2);
+        ctx.fillRect(px + 22, py + 14 + wb, 3, 2);
+        ctx.fillStyle = `#ffffff`;
+        ctx.fillRect(px + 17, py + 17 + wb, 2, 2);
+        ctx.fillRect(px + 21, py + 17 + wb, 2, 2);
+        ctx.fillStyle = c.subjectRika; ctx.fillRect(px + 31, py + 3, 6, 6);
+        return;
+      }
+
+      if (e.defId === `okinawa_spirit`) {
+        const sb = Math.sin(tick * 0.14 + e.x) * 2.5;
+        ctx.fillStyle = `rgba(10, 20, 32, 0.5)`;
+        ctx.beginPath(); ctx.ellipse(px + 20, py + 36, 10, 3.5, 0, 0, Math.PI * 2); ctx.fill();
+        // Swirling golden wind ring
+        ctx.strokeStyle = `rgba(255, 217, 125, 0.7)`; ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.ellipse(px + 20, py + 24 + sb, 14, 5, 0, 0, Math.PI * 2); ctx.stroke();
+        // Spirit robe
+        ctx.fillStyle = `#c98f32`; ctx.fillRect(px + 11, py + 14 + sb, 18, 15);
+        ctx.fillStyle = `#ffd97d`; ctx.fillRect(px + 13, py + 10 + sb, 14, 15);
+        ctx.fillStyle = `#fff3c4`; ctx.fillRect(px + 15, py + 8 + sb, 10, 10);
+        // Hibiscus blossom on head
+        ctx.fillStyle = `#ff5c6c`; ctx.fillRect(px + 10, py + 7 + sb, 6, 5);
+        ctx.fillStyle = `#ffd97d`; ctx.fillRect(px + 12, py + 9 + sb, 2, 2);
+        // Sky blue sash
+        ctx.fillStyle = `#7cc4e8`; ctx.fillRect(px + 12, py + 20 + sb, 16, 3);
+        // Eyes
+        ctx.fillStyle = `#0a101d`;
+        ctx.fillRect(px + 16, py + 14 + sb, 2, 3);
+        ctx.fillRect(px + 22, py + 14 + sb, 2, 3);
+        ctx.fillStyle = c.subjectShakai; ctx.fillRect(px + 31, py + 3, 6, 6);
+        return;
+      }
+
+      if (e.defId === `mitsudo_golem`) {
+        const gb = Math.sin(tick * 0.09 + e.x) * 1.5;
+        ctx.fillStyle = `rgba(4, 10, 20, 0.75)`;
+        ctx.beginPath(); ctx.ellipse(px + 20, py + 36, 15, 5.5, 0, 0, Math.PI * 2); ctx.fill();
+        // Legs
+        ctx.fillStyle = `#2a3b5c`;
+        ctx.fillRect(px + 11, py + 27 + gb, 6, 9);
+        ctx.fillRect(px + 23, py + 27 + gb, 6, 9);
+        // Heavy metal-blue torso
+        ctx.fillStyle = `#1d3557`; ctx.fillRect(px + 8, py + 11 + gb, 24, 18);
+        ctx.fillStyle = `#457b9d`; ctx.fillRect(px + 10, py + 13 + gb, 20, 14);
+        // Glowing density core (water/cyan)
+        ctx.fillStyle = `#0a101d`; ctx.fillRect(px + 15, py + 16 + gb, 10, 8);
+        ctx.fillStyle = `#7cc4e8`; ctx.fillRect(px + 16, py + 17 + gb, 8, 6);
+        ctx.fillStyle = `#e6f7ff`; ctx.fillRect(px + 18, py + 18 + gb, 4, 3);
+        // Shoulders & balance scale arms
+        ctx.fillStyle = `#2a3b5c`;
+        ctx.fillRect(px + 3, py + 13 + gb, 6, 13);
+        ctx.fillRect(px + 31, py + 13 + gb, 6, 13);
+        ctx.fillStyle = `#dfaa5b`;
+        ctx.fillRect(px + 3, py + 12 + gb, 6, 2);
+        ctx.fillRect(px + 31, py + 12 + gb, 6, 2);
+        // Head
+        ctx.fillStyle = `#1d3557`; ctx.fillRect(px + 13, py + 5 + gb, 14, 8);
+        ctx.fillStyle = `#ffd97d`;
+        ctx.fillRect(px + 15, py + 8 + gb, 3, 2);
+        ctx.fillRect(px + 22, py + 8 + gb, 3, 2);
+        ctx.fillStyle = c.subjectRika; ctx.fillRect(px + 31, py + 3, 6, 6);
+        return;
+      }
+
+      if (e.defId === `taiyo_sphinx`) {
+        const sb = Math.sin(tick * 0.1 + e.x) * 1.5;
+        ctx.fillStyle = `rgba(12, 8, 4, 0.72)`;
+        ctx.beginPath(); ctx.ellipse(px + 20, py + 36, 15, 5, 0, 0, Math.PI * 2); ctx.fill();
+        // Solar halo behind head
+        ctx.strokeStyle = `#ffd97d`; ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.arc(px + 20, py + 12 + sb, 11, 0, Math.PI * 2); ctx.stroke();
+        // Golden lion body & paws
+        ctx.fillStyle = `#8c6223`; ctx.fillRect(px + 9, py + 21 + sb, 22, 11);
+        ctx.fillStyle = `#dfaa5b`; ctx.fillRect(px + 11, py + 19 + sb, 18, 11);
+        ctx.fillStyle = `#ffd97d`;
+        ctx.fillRect(px + 8, py + 30, 7, 4);
+        ctx.fillRect(px + 25, py + 30, 7, 4);
+        // Pharaoh headdress (nemes)
+        ctx.fillStyle = `#1a3586`; ctx.fillRect(px + 11, py + 7 + sb, 18, 13);
+        ctx.fillStyle = `#ffd97d`;
+        ctx.fillRect(px + 11, py + 9 + sb, 18, 2);
+        ctx.fillRect(px + 11, py + 13 + sb, 18, 2);
+        // Face
+        ctx.fillStyle = `#f5cfa6`; ctx.fillRect(px + 15, py + 9 + sb, 10, 9);
+        ctx.fillStyle = `#0a101d`;
+        ctx.fillRect(px + 17, py + 12 + sb, 2, 2);
+        ctx.fillRect(px + 21, py + 12 + sb, 2, 2);
+        // Ruby gem on forehead
+        ctx.fillStyle = `#ff5c6c`; ctx.fillRect(px + 19, py + 6 + sb, 2, 3);
+        ctx.fillStyle = c.subjectRika; ctx.fillRect(px + 31, py + 3, 6, 6);
+        return;
+      }
+
+      if (e.defId === `sanmyaku_gargoyle`) {
+        const gb = Math.sin(tick * 0.12 + e.x) * 2;
+        ctx.fillStyle = `rgba(6, 8, 16, 0.72)`;
+        ctx.beginPath(); ctx.ellipse(px + 20, py + 36, 13, 4.5, 0, 0, Math.PI * 2); ctx.fill();
+        // Stone mountain wings
+        ctx.fillStyle = `#4a5568`;
+        ctx.fillRect(px + 2, py + 9 + gb, 10, 14);
+        ctx.fillRect(px + 28, py + 9 + gb, 10, 14);
+        ctx.fillStyle = `#9ba8bf`;
+        ctx.fillRect(px + 4, py + 7 + gb, 7, 11);
+        ctx.fillRect(px + 29, py + 7 + gb, 7, 11);
+        // Armored stone torso
+        ctx.fillStyle = `#2d3748`; ctx.fillRect(px + 11, py + 15 + gb, 18, 16);
+        ctx.fillStyle = `#718096`; ctx.fillRect(px + 13, py + 17 + gb, 14, 12);
+        ctx.fillStyle = `#dfaa5b`; ctx.fillRect(px + 14, py + 22 + gb, 12, 2);
+        // Horned head
+        ctx.fillStyle = `#4a5568`; ctx.fillRect(px + 13, py + 7 + gb, 14, 9);
+        ctx.fillStyle = `#e6ecf8`;
+        ctx.fillRect(px + 12, py + 4 + gb, 3, 4);
+        ctx.fillRect(px + 25, py + 4 + gb, 3, 4);
+        // Glowing red eyes
+        ctx.fillStyle = `#ff5c6c`;
+        ctx.fillRect(px + 15, py + 11 + gb, 3, 2);
+        ctx.fillRect(px + 22, py + 11 + gb, 3, 2);
+        ctx.fillStyle = c.subjectShakai; ctx.fillRect(px + 31, py + 3, 6, 6);
+        return;
+      }
+
+      if (e.defId === `kanto_dragon`) {
+        const db = Math.sin(tick * 0.14 + e.x) * 2;
+        ctx.fillStyle = `rgba(12, 6, 6, 0.78)`;
+        ctx.beginPath(); ctx.ellipse(px + 20, py + 36, 16, 5.5, 0, 0, Math.PI * 2); ctx.fill();
+        // Fiery wings
+        ctx.fillStyle = `#6b1d26`;
+        ctx.fillRect(px + 2, py + 10 + db, 10, 14);
+        ctx.fillRect(px + 28, py + 10 + db, 10, 14);
+        ctx.fillStyle = `#e07a5f`;
+        ctx.fillRect(px + 4, py + 8 + db, 7, 11);
+        ctx.fillRect(px + 29, py + 8 + db, 7, 11);
+        // Dragon body & river-blue belly
+        ctx.fillStyle = `#a83b2a`; ctx.fillRect(px + 10, py + 16 + db, 20, 16);
+        ctx.fillStyle = `#e07a5f`; ctx.fillRect(px + 12, py + 14 + db, 16, 14);
+        ctx.fillStyle = `#7cc4e8`; ctx.fillRect(px + 15, py + 19 + db, 10, 9);
+        // Head & golden horns
+        ctx.fillStyle = `#a83b2a`; ctx.fillRect(px + 12, py + 6 + db, 16, 10);
+        ctx.fillStyle = `#ffd97d`;
+        ctx.fillRect(px + 10, py + 2 + db, 3, 5);
+        ctx.fillRect(px + 27, py + 2 + db, 3, 5);
+        // Glowing eyes
+        ctx.fillStyle = `#ffd97d`;
+        ctx.fillRect(px + 15, py + 10 + db, 3, 2);
+        ctx.fillRect(px + 22, py + 10 + db, 3, 2);
+        // Claws
+        ctx.fillStyle = `#ffd97d`;
+        ctx.fillRect(px + 11, py + 31, 4, 4);
+        ctx.fillRect(px + 25, py + 31, 4, 4);
+        ctx.fillStyle = c.subjectShakai; ctx.fillRect(px + 31, py + 3, 6, 6);
+        return;
+      }
+
       // Shadow
       ctx.fillStyle = c.fogDim;
       ctx.beginPath();
