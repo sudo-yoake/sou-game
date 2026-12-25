@@ -2590,10 +2590,10 @@
           <button type="button" class="btn-secondary" onclick="closeAllModals()">まだこの階にとどまる</button>
         `;
       } else if (d.floor === 20) {
-        title.textContent = `▼ きじの森のキャラバン村（町2）への出口`;
-        desc.textContent = `地下3階を抜けると、森の秘密基地『きじの森のキャラバン村（town2.html）』へ出られる！ 進みますか？`;
+        title.textContent = `▼ ゆげの石窯の里（町4）への出口`;
+        desc.textContent = `地下20階を抜けると、温かい『ゆげの石窯の里（town4.html）』へ出られる！ 進みますか？`;
         actions.innerHTML = `
-          <button type="button" class="btn-primary" onclick="proceedToTown2()">🌲 町2（town2.html）へ進む</button>
+          <button type="button" class="btn-primary" onclick="proceedToTown2()">♨️ 町4（town4.html）へ進む</button>
           <button type="button" class="btn-secondary" onclick="closeAllModals()">まだこの階にとどまる</button>
         `;
       } else {
@@ -2624,7 +2624,7 @@
     async function proceedToTown2() {
       closeAllModals();
       playSfx(`stairs`);
-      gameState.player.lastTown = `きじの森のキャラバン村`;
+      gameState.player.lastTown = `ゆげの石窯の里`;
       gameState.dungeon = {
         floor: 0,
         stage: 1,
@@ -2643,13 +2643,13 @@
         enemies: []
       };
       await saveSharedState({
-        handoffTarget: `town2.html`,
-        handoffReason: `clear_dungeon1`,
+        handoffTarget: `town4.html`,
+        handoffReason: `clear_dungeon3`,
         locationType: `town`,
-        locationName: `きじの森のキャラバン村`,
+        locationName: `ゆげの石窯の里`,
         dungeonFloor: 0,
-        targetFile: `town2.html`,
-        lastTownFile: `town2.html`,
+        targetFile: `town4.html`,
+        lastTownFile: `town4.html`,
         dungeon: null
       });
 
@@ -2673,10 +2673,10 @@
                 atk: gameState.player.atk,
                 gold: gameState.player.gold,
                 locationType: 'town',
-                locationName: 'きじの森のキャラバン村',
+                locationName: 'ゆげの石窯の里',
                 dungeonFloor: 0,
-                targetFile: 'town2.html',
-                lastTownFile: 'town2.html',
+                targetFile: 'town4.html',
+                lastTownFile: 'town4.html',
                 updatedAt: Date.now()
               };
               ext.setItem('sou_rpg_save_slots_v1', JSON.stringify(slots));
@@ -2685,13 +2685,13 @@
         } catch (_) {}
       }
 
-      window.location.href = `town2.html`;
+      window.location.href = `town4.html`;
     }
 
     async function proceedAfterBossClear(targetTown) {
       closeAllModals();
       playSfx(`stairs`);
-      const townName = targetTown === `town3.html` ? `次の町` : `きじの森のキャラバン村`;
+      const townName = targetTown === `town4.html` ? `ゆげの石窯の里` : `しお風クロックタウン`;
       gameState.player.lastTown = townName;
       gameState.dungeon = {
         floor: 0,
@@ -2712,7 +2712,7 @@
       };
       await saveSharedState({
         handoffTarget: targetTown,
-        handoffReason: `clear_dungeon2`,
+        handoffReason: `clear_dungeon3`,
         locationType: `town`,
         locationName: townName,
         dungeonFloor: 0,
@@ -3015,8 +3015,8 @@
       gameState.battle = null;
       gameState.battleResult = null;
       closeAllModals();
-      generateFloor(1);
-      addLog(`🏰 ${gameState.player.lastTown}で休んでHP全快！ B1Fから再出発した！`);
+      generateFloor(11);
+      addLog(`🏰 ${gameState.player.lastTown}で休んでHP全快！ B11Fから再出発した！`);
       await saveSharedState();
     }
 
@@ -3111,12 +3111,12 @@
         atk: 10,
         atkBonus: 0,
         gold: 120,
-        lastTown: `きじの森のキャラバン村`,
+        lastTown: `しお風クロックタウン`,
         bag: [`gyoza`, `gyoza`, `bomb`, `torch`]
       };
       closeAllModals();
-      generateFloor(1);
-      addLog(`B1Fから新しく冒険をはじめた！`);
+      generateFloor(11);
+      addLog(`B11Fから新しく冒険をはじめた！`);
       saveSharedState();
     }
 
@@ -3979,7 +3979,7 @@
       if (saved && saved.lastTownFile) {
         returnTownFile = saved.lastTownFile;
       } else {
-        returnTownFile = `town2.html`;
+        returnTownFile = `town3.html`;
       }
       if (saved && !saved.player && typeof saved.lv === 'number') {
         const bag = [];
@@ -4018,7 +4018,7 @@
           if (saved.dungeon && Array.isArray(saved.dungeon.map) && saved.dungeon.map.length === GRID_H) {
             gameState.dungeon = Object.assign(gameState.dungeon, saved.dungeon);
           } else {
-            generateFloor(saved.dungeon ? saved.dungeon.floor || 1 : 1);
+            generateFloor(saved.dungeon ? saved.dungeon.floor || 11 : 11);
           }
           const defeatedBoss = (outcome === `win` && (
             saved.battleResult.enemyUid === `boss_20_magma_majin` ||
@@ -4035,7 +4035,7 @@
           }
           if (defeatedBoss) {
             playSfx(`levelup`);
-            addLog(`🎉 知識を閉ざす鉄の番人を倒した！ 次の町への道が開いた！`);
+            addLog(`🎉 記憶を封じる溶岩魔人を倒した！ 次の町への道が開いた！`);
             setTimeout(function () { openModal(`modal-boss-clear`); }, 120);
           }
           gameState.battleResult = null;
