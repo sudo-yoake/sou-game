@@ -1020,6 +1020,13 @@
         </div>
         <div class="shop-row">
           <div>
+            <strong>⚡ ニジョウ切りソード <span id="bag-sword-count" class="badge is-brass">x0</span></strong>
+            <div style="font-size: 0.82rem; color: var(--on-surface-variant);">11×11〜19×19の2乗クイズ9連撃！（バトル専用）</div>
+          </div>
+          <span class="badge">戦闘専用</span>
+        </div>
+        <div class="shop-row">
+          <div>
             <strong>✨ ほしのしずく 使用回数 <span id="bag-star-count" class="badge is-positive">0回</span></strong>
             <div style="font-size: 0.82rem; color: var(--on-surface-variant);">最大HPを永久強化した星の結晶の記録。</div>
           </div>
@@ -1040,6 +1047,7 @@
         <div>
           <strong>🌟 星見のとりでの主な施設</strong>
           <ul style="margin: var(--space-xs) 0; padding-left: 1.25rem; line-height: 1.65;">
+            <li><strong>中央広場・西側 (11, 15)</strong>：<strong>電脳剣士カイト</strong>がいます。ニジョウ切りソードの説明を聞き、1本だけ受け取れます。</li>
             <li><strong>中央広場・研究机のそば (14, 15)</strong>：<strong>お父さんのメモと修理道具</strong>が残されています。補給物資と最終チェッククイズあり！</li>
             <li><strong>北の転送門 (15, 1)</strong>：地下31階〜40階の迷宮の入口。<code>dungeon5.html</code> へ移動します。</li>
             <li><strong>北東・天文台 (24, 6)</strong>：観測隊長シリウスがいます。地下31〜40階と最奥の町の情報を聞けます。</li>
@@ -1392,6 +1400,60 @@
           }
         },
 
+        // --- Swordmaster who explains & gives 1 Nijou-giri Sword ---
+        {
+          id: 'swordmaster_kaito',
+          name: '電脳剣士カイト',
+          role: 'ニジョウ切りソードの使い手',
+          x: 11, y: 15, dir: 'right',
+          style: 'knight',
+          hasEvent: true,
+          badge: '剣',
+          greet: function () {
+            if (!gameState.flags.town5SwordReceived) {
+              return `よく来たな、ソウ！ 俺は「ニジョウ切りソード」を鍛える剣士カイトだ。
+
+【ニジョウ切りソードの説明】
+・バトル専用の特別な電脳剣だ！
+・使うと「11×11〜19×19」の2乗クイズ全9問がランダムで出るぞ。
+・連続正解するほどダメージが跳ね上がり、9連撃パーフェクトなら「ニジョウ切り・極！」で特大ダメージだ！
+
+決戦に備えて、特別に1本だけ授けよう！`;
+            }
+            return `【ニジョウ切りソードの説明】
+・11×11=121 〜 19×19=361 までの2乗クイズ全9問がバトルで出るぞ！
+・途中で間違えても、それまでの正解数に応じた斬撃が発動する。
+（※ここでもらえるのは1本だけだが、迷宮5の床にも落ちているぞ！）`;
+          },
+          choices: function () {
+            if (!gameState.flags.town5SwordReceived) {
+              return [
+                {
+                  label: '⚡ ニジョウ切りソードを受け取る（1本のみ）',
+                  action: function () {
+                    gameState.flags.town5SwordReceived = true;
+                    gameState.items.nijou_sword = (gameState.items.nijou_sword || 0) + 1;
+                    if (!gameState.player) gameState.player = {};
+                    if (!Array.isArray(gameState.player.bag)) gameState.player.bag = [];
+                    gameState.player.bag.push('nijou_sword');
+                    playSfx('fanfare');
+                    addLog('電脳剣士カイトから「⚡ ニジョウ切りソード」を1本受け取った！', 'is-brass');
+                    saveState();
+                    updateHud();
+                    showDialogue('電脳剣士カイト', 'ニジョウ切りソードの使い手',
+                      `「⚡ ニジョウ切りソード」を1本受け取った！
+バトル画面の「どうぐ」から選んで、9連撃パーフェクトを狙ってくれ！`,
+                      [{ label: 'ありがとう！（閉じる）', action: closeDialogue }]
+                    );
+                  }
+                },
+                { label: 'あとで受け取る', action: closeDialogue }
+              ];
+            }
+            return [{ label: 'わかった！（閉じる）', action: closeDialogue }];
+          }
+        },
+
         // --- Fortress Residents ---
         {
           id: 'ast_nova',
@@ -1505,7 +1567,8 @@
           items: {
             gyoza: 2,
             bomb: 1,
-            star: 0
+            star: 0,
+            nijou_sword: 0
           },
           flags: {
             elderGift: false,
@@ -1520,6 +1583,7 @@
             town5DadGift: false,
             town5QuizDone: false,
             town5InnVisited: false,
+            town5SwordReceived: false,
             talkedIds: []
           },
           playerPos: { x: 15, y: 18, dir: 'down' },
@@ -1937,6 +2001,8 @@
         if (bagB) bagB.textContent = `x${s.items.bomb}`;
         var bagS = document.getElementById('bag-star-count');
         if (bagS) bagS.textContent = `${s.items.star}回`;
+        var bagSw = document.getElementById('bag-sword-count');
+        if (bagSw) bagSw.textContent = `x${s.items.nijou_sword || 0}`;
       }
 
       // =========================================================================

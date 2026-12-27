@@ -1279,6 +1279,15 @@
             <option value="shokubutsu_titan">Lv.26 しょくぶつタイタン（強敵）</option>
             <option value="chikei_sphinx">Lv.26 ちけいスフィンクス</option>
             <option value="hoshi_majin">Lv.30 星見の古代魔人（HP340・B30Fボス）</option>
+            <option value="cyber_mage">Lv.31 電脳ワープ魔道士（ワープ魔法）</option>
+            <option value="neon_dragon">Lv.31 ネオン社会竜（直線炎・社会全）</option>
+            <option value="circuit_phantom">Lv.31 サーキット亡霊（壁通過・回路）</option>
+            <option value="pulse_runner">Lv.31 パルスランナー（2倍速・関東）</option>
+            <option value="core_warp_mage">Lv.36 中枢ワープ魔道士（ワープ魔法）</option>
+            <option value="plasma_dragon">Lv.36 プラズマ社会竜（直線炎・社会全）</option>
+            <option value="quantum_golem">Lv.36 クオンタムゴーレム（花・種子）</option>
+            <option value="cyber_sphinx">Lv.36 サイバースフィンクス（山脈・海流）</option>
+            <option value="cyber_overlord">Lv.40 電脳守護神・ゼロ（HP450・B40Fボス）</option>
           </select>
         </div>
         <button type="button" id="btn-bgm-toggle" class="btn-util is-active" onclick="toggleAudio()">
@@ -1516,6 +1525,14 @@
           <span id="modal-gyoza-qty" class="item-qty">×2</span>
         </button>
 
+        <button type="button" id="btn-use-rainbow" class="item-row-btn" onclick="useRainbowGyoza()" style="border-color: #ff2bd6;">
+          <div>
+            <div class="item-name">🌈 にじいろのぎょうざ（HP300回復）</div>
+            <div class="item-desc">七色に輝く究極のぎょうざ！ ソウのHPを300回復する</div>
+          </div>
+          <span id="modal-rainbow-qty" class="item-qty">×0</span>
+        </button>
+
         <button type="button" id="btn-use-bomb" class="item-row-btn" onclick="startUnitBomb()">
           <div>
             <div class="item-name">💣 たんいかんさんボム</div>
@@ -1523,6 +1540,38 @@
           </div>
           <span id="modal-bomb-qty" class="item-qty">×1</span>
         </button>
+
+        <button type="button" id="btn-use-sword" class="item-row-btn" onclick="startNijouSword()" style="border-color: #00f0ff;">
+          <div>
+            <div class="item-name">⚡ ニジョウ切りソード（2乗クイズ9連撃）</div>
+            <div class="item-desc">11×11〜19×19の2乗クイズ全9問！ 9連撃パーフェクトで極大斬撃ダメージ！</div>
+          </div>
+          <span id="modal-sword-qty" class="item-qty">×0</span>
+        </button>
+      </div>
+
+      <!-- Nijou-giri Sword 9-Streak Sub-Quiz View -->
+      <div id="sword-quiz-view" style="display: none;">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
+          <span id="sword-combo-badge" class="topbar-tag" style="border-color:#00f0ff; color:#00f0ff;">コンボ 0 / 9</span>
+          <span id="sword-est-dmg" class="control-label" style="color: var(--crit-gold); font-weight:700;">予想ダメージ: 0</span>
+        </div>
+        <p id="sword-step-label" class="control-label" style="margin: var(--space-xs) 0 0;">第 1 / 9 問（ニジョウ切りソード）</p>
+        <p id="sword-question-text" class="quiz-question-text">11 × 11 = ?</p>
+        <div id="sword-feedback" class="control-label" style="min-height: 22px; margin-top: var(--space-xs);"></div>
+        <div id="sword-choices-grid" class="choices-grid" style="margin-top: var(--space-sm);">
+          <button type="button" class="choice-btn" onclick="answerSwordChoice(0)"><span class="choice-key">1</span><span id="sword-choice-0">---</span></button>
+          <button type="button" class="choice-btn" onclick="answerSwordChoice(1)"><span class="choice-key">2</span><span id="sword-choice-1">---</span></button>
+          <button type="button" class="choice-btn" onclick="answerSwordChoice(2)"><span class="choice-key">3</span><span id="sword-choice-2">---</span></button>
+          <button type="button" class="choice-btn" onclick="answerSwordChoice(3)"><span class="choice-key">4</span><span id="sword-choice-3">---</span></button>
+        </div>
+        <div id="sword-explain-box" style="display: none; margin-top: var(--space-md); background: var(--background); border: 1px solid var(--error); border-radius: var(--rounded); padding: var(--space-md);">
+          <div id="sword-explain-title" style="font-weight: 800; color: var(--error); margin-bottom: var(--space-xs);"></div>
+          <p id="sword-explain-text" class="explain-body" style="padding: var(--space-sm) var(--space-md); margin-bottom: var(--space-sm);"></p>
+          <div style="display: flex; justify-content: flex-end;">
+            <button type="button" id="btn-sword-ok" class="btn-primary-ff" onclick="proceedAfterSwordExplain()">OK!</button>
+          </div>
+        </div>
       </div>
 
       <!-- Unit Conversion 3-Streak Sub-Quiz View -->
@@ -1964,6 +2013,251 @@
           <rect x="36" y="12" width="5" height="4" fill="#fff3a8"/>
           <rect x="15" y="53" width="13" height="4" fill="#ffd97d"/>
           <rect x="36" y="53" width="13" height="4" fill="#ffd97d"/>
+        </svg>`,
+      cyber_mage: `
+        <svg viewBox="0 0 64 64" width="160" height="160" shape-rendering="crispEdges" aria-hidden="true">
+          <defs>
+            <linearGradient id="cmRobe" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#0c283d"/><stop offset="100%" stop-color="#05111c"/>
+            </linearGradient>
+          </defs>
+          <!-- Outer Cyber Hex Magic Circle -->
+          <circle cx="32" cy="32" r="27" fill="none" stroke="#00f0ff" stroke-width="1.2" stroke-dasharray="4 3" opacity="0.6"/>
+          <rect x="14" y="14" width="36" height="36" fill="none" stroke="#00f0ff" stroke-width="1" opacity="0.45" transform="rotate(45 32 32)"/>
+          <rect x="16" y="16" width="32" height="32" fill="none" stroke="#ff2bd6" stroke-width="1" opacity="0.4"/>
+          <ellipse cx="32" cy="56" rx="20" ry="4.5" fill="#02050c" opacity="0.85"/>
+          <!-- Floating Shoulder Nodes -->
+          <rect x="6" y="20" width="6" height="12" fill="#061826" stroke="#00f0ff" stroke-width="1.5"/>
+          <rect x="8" y="22" width="2" height="8" fill="#00f0ff"/>
+          <rect x="52" y="20" width="6" height="12" fill="#061826" stroke="#ff2bd6" stroke-width="1.5"/>
+          <rect x="54" y="22" width="2" height="8" fill="#ff2bd6"/>
+          <!-- Tattered Cyber Robe -->
+          <path d="M14,54 L18,22 L46,22 L50,54 L42,48 L36,56 L32,49 L28,56 L22,48 Z" fill="url(#cmRobe)" stroke="#00f0ff" stroke-width="1.5"/>
+          <!-- Glowing Circuit Runes on Robe -->
+          <path d="M32,26 L32,46 M24,34 L40,34 M26,42 L38,42" stroke="#00f0ff" stroke-width="1.5" opacity="0.85"/>
+          <rect x="29" y="31" width="6" height="6" fill="#060d1c" stroke="#ff2bd6" stroke-width="1.5"/>
+          <rect x="31" y="33" width="2" height="2" fill="#00f0ff"/>
+          <!-- Hood & Void Face -->
+          <polygon points="15,24 32,2 49,24" fill="#0c283d" stroke="#00f0ff" stroke-width="1.5"/>
+          <polygon points="21,23 32,8 43,23" fill="#02050c"/>
+          <!-- Asymmetric Glitch Eyes -->
+          <rect x="24" y="16" width="5" height="4" fill="#00f0ff"/>
+          <rect x="25" y="17" width="2" height="2" fill="#ffffff"/>
+          <rect x="35" y="16" width="5" height="4" fill="#ff2bd6"/>
+          <rect x="37" y="17" width="2" height="2" fill="#ffe14d"/>
+          <!-- Orbiting Data Shards -->
+          <rect x="8" y="38" width="4" height="4" fill="#00f0ff"/>
+          <rect x="52" y="10" width="4" height="4" fill="#ff2bd6"/>
+          <rect x="54" y="42" width="3" height="3" fill="#00f0ff"/>
+        </svg>`,
+      core_warp_mage: `
+        <svg viewBox="0 0 64 64" width="164" height="164" shape-rendering="crispEdges" aria-hidden="true">
+          <circle cx="32" cy="32" r="28" fill="none" stroke="#b84dff" stroke-width="1.6" stroke-dasharray="6 3" opacity="0.75"/>
+          <circle cx="32" cy="32" r="22" fill="none" stroke="#ff2bd6" stroke-width="1.2" opacity="0.6"/>
+          <ellipse cx="32" cy="57" rx="22" ry="5" fill="#04010a" opacity="0.9"/>
+          <!-- Core Staff -->
+          <line x1="54" y1="54" x2="54" y2="12" stroke="#b84dff" stroke-width="3"/>
+          <circle cx="54" cy="10" r="5" fill="#ff2bd6" stroke="#00f0ff" stroke-width="1.5"/>
+          <rect x="53" y="9" width="2" height="2" fill="#ffffff"/>
+          <!-- Royal Cyber Mantle -->
+          <path d="M10,54 L16,20 L48,20 L54,54 L44,47 L38,56 L32,48 L26,56 L20,47 Z" fill="#1c0629" stroke="#ff2bd6" stroke-width="1.6"/>
+          <path d="M18,24 L46,24 M22,34 L42,34 M32,24 L32,48" stroke="#b84dff" stroke-width="1.5"/>
+          <!-- Crowned Hood -->
+          <path d="M14,22 L22,4 L32,12 L42,4 L50,22 Z" fill="#2d0b42" stroke="#ff2bd6" stroke-width="1.5"/>
+          <rect x="20" y="13" width="24" height="10" fill="#05010a"/>
+          <!-- Three Sinister Eyes -->
+          <rect x="23" y="16" width="4" height="3" fill="#ff2bd6"/>
+          <rect x="37" y="16" width="4" height="3" fill="#ff2bd6"/>
+          <rect x="30" y="14" width="4" height="4" fill="#00f0ff"/>
+          <rect x="31" y="15" width="2" height="2" fill="#ffffff"/>
+          <!-- Floating Shoulder Crystals -->
+          <polygon points="8,16 12,24 8,32 4,24" fill="#b84dff" stroke="#00f0ff" stroke-width="1"/>
+        </svg>`,
+      neon_dragon: `
+        <svg viewBox="0 0 64 64" width="166" height="166" shape-rendering="crispEdges" aria-hidden="true">
+          <ellipse cx="32" cy="57" rx="23" ry="5" fill="#06010f" opacity="0.88"/>
+          <!-- Jagged Wireframe Cyber Wings -->
+          <polygon points="18,28 2,8 8,24 1,36 16,38" fill="#12041f" stroke="#00f0ff" stroke-width="1.8"/>
+          <polygon points="46,28 62,8 56,24 63,36 48,38" fill="#12041f" stroke="#00f0ff" stroke-width="1.8"/>
+          <line x1="16" y1="28" x2="6" y2="16" stroke="#ff2bd6" stroke-width="1.2"/>
+          <line x1="48" y1="28" x2="58" y2="16" stroke="#ff2bd6" stroke-width="1.2"/>
+          <!-- Legs & Neon Claws -->
+          <rect x="18" y="45" width="8" height="11" fill="#1a0626" stroke="#ff2bd6" stroke-width="1.2"/>
+          <rect x="38" y="45" width="8" height="11" fill="#1a0626" stroke="#ff2bd6" stroke-width="1.2"/>
+          <rect x="16" y="53" width="12" height="4" fill="#00f0ff"/>
+          <rect x="36" y="53" width="12" height="4" fill="#00f0ff"/>
+          <!-- Armored Dragon Torso -->
+          <rect x="16" y="20" width="32" height="27" fill="#2a0836" stroke="#ff2bd6" stroke-width="1.6"/>
+          <rect x="20" y="23" width="24" height="21" fill="#092638"/>
+          <!-- Reactor Core Ribs -->
+          <rect x="22" y="25" width="20" height="3" fill="#00f0ff"/>
+          <rect x="22" y="31" width="20" height="3" fill="#ff2bd6"/>
+          <rect x="22" y="37" width="20" height="3" fill="#00f0ff"/>
+          <!-- Horned Head -->
+          <polygon points="16,12 10,2 22,9" fill="#00f0ff"/>
+          <polygon points="48,12 54,2 42,9" fill="#00f0ff"/>
+          <rect x="17" y="8" width="30" height="15" fill="#0b162e" stroke="#ff2bd6" stroke-width="1.8"/>
+          <rect x="22" y="13" width="6" height="4" fill="#ffe14d"/>
+          <rect x="36" y="13" width="6" height="4" fill="#ffe14d"/>
+          <rect x="24" y="14" width="2" height="2" fill="#000000"/>
+          <rect x="38" y="14" width="2" height="2" fill="#000000"/>
+          <rect x="26" y="19" width="12" height="3" fill="#ff2bd6"/>
+        </svg>`,
+      plasma_dragon: `
+        <svg viewBox="0 0 64 64" width="170" height="170" shape-rendering="crispEdges" aria-hidden="true">
+          <circle cx="32" cy="30" r="28" fill="none" stroke="#ff3399" stroke-width="1.2" stroke-dasharray="5 3" opacity="0.5"/>
+          <ellipse cx="32" cy="57" rx="24" ry="5.5" fill="#0a0112" opacity="0.9"/>
+          <!-- Plasma Wings -->
+          <polygon points="16,28 0,4 10,22 0,38 16,40" fill="#1f0419" stroke="#ff3399" stroke-width="2"/>
+          <polygon points="48,28 64,4 54,22 64,38 48,40" fill="#1f0419" stroke="#ff3399" stroke-width="2"/>
+          <polygon points="16,28 6,12 12,24 6,34 16,36" fill="#b84dff" opacity="0.65"/>
+          <polygon points="48,28 58,12 52,24 58,34 48,36" fill="#b84dff" opacity="0.65"/>
+          <!-- Legs -->
+          <rect x="17" y="45" width="9" height="11" fill="#1f0419" stroke="#ff3399" stroke-width="1.4"/>
+          <rect x="38" y="45" width="9" height="11" fill="#1f0419" stroke="#ff3399" stroke-width="1.4"/>
+          <rect x="15" y="53" width="13" height="4" fill="#ffe14d"/>
+          <rect x="36" y="53" width="13" height="4" fill="#ffe14d"/>
+          <!-- Plasma Core Torso -->
+          <rect x="15" y="19" width="34" height="28" fill="#2b0624" stroke="#ff3399" stroke-width="1.8"/>
+          <rect x="20" y="23" width="24" height="20" fill="#b84dff"/>
+          <rect x="24" y="26" width="16" height="14" fill="#090312"/>
+          <rect x="26" y="28" width="12" height="10" fill="#ffe14d"/>
+          <rect x="29" y="30" width="6" height="6" fill="#ffffff"/>
+          <!-- Crowned Head -->
+          <polygon points="16,10 8,0 24,8" fill="#ffe14d"/>
+          <polygon points="48,10 56,0 40,8" fill="#ffe14d"/>
+          <rect x="16" y="7" width="32" height="15" fill="#12031f" stroke="#00f0ff" stroke-width="1.8"/>
+          <rect x="21" y="12" width="6" height="4" fill="#00f0ff"/>
+          <rect x="37" y="12" width="6" height="4" fill="#00f0ff"/>
+          <rect x="23" y="13" width="2" height="2" fill="#ffffff"/>
+          <rect x="39" y="13" width="2" height="2" fill="#ffffff"/>
+        </svg>`,
+      circuit_phantom: `
+        <svg viewBox="0 0 64 64" width="156" height="156" shape-rendering="crispEdges" aria-hidden="true">
+          <ellipse cx="32" cy="56" rx="16" ry="4" fill="#020810" opacity="0.7"/>
+          <!-- Trailing Circuit Wisps -->
+          <path d="M18,46 L14,56 M26,48 L24,58 M38,48 L40,58 M46,46 L50,56" stroke="#5ef2ff" stroke-width="2" stroke-linecap="square" opacity="0.8"/>
+          <!-- Translucent Cloak -->
+          <path d="M14,48 L14,22 Q14,6 32,6 Q50,6 50,22 L50,48 L42,41 L36,50 L32,42 L28,50 L22,41 Z" fill="#092b3b" stroke="#5ef2ff" stroke-width="1.8"/>
+          <!-- PCB Traces Inside Body -->
+          <path d="M32,12 L32,42 M20,28 L44,28 M24,36 L40,36" stroke="#00f0ff" stroke-width="1.5" opacity="0.75"/>
+          <circle cx="20" cy="28" r="2" fill="#ff2bd6"/>
+          <circle cx="44" cy="28" r="2" fill="#ff2bd6"/>
+          <!-- Hollow Visor & Glitch Eyes -->
+          <rect x="19" y="16" width="26" height="11" fill="#02060f" stroke="#5ef2ff" stroke-width="1"/>
+          <rect x="23" y="19" width="5" height="5" fill="#ff2bd6"/>
+          <rect x="36" y="19" width="5" height="5" fill="#ff2bd6"/>
+          <rect x="25" y="20" width="2" height="2" fill="#ffffff"/>
+          <rect x="38" y="20" width="2" height="2" fill="#ffffff"/>
+          <!-- Floating Error Spark -->
+          <rect x="10" y="14" width="4" height="4" fill="#00f0ff"/>
+          <rect x="50" y="34" width="4" height="4" fill="#ff2bd6"/>
+        </svg>`,
+      pulse_runner: `
+        <svg viewBox="0 0 64 64" width="156" height="156" shape-rendering="crispEdges" aria-hidden="true">
+          <ellipse cx="32" cy="56" rx="18" ry="4.5" fill="#030d08" opacity="0.82"/>
+          <!-- Speed Afterimages -->
+          <line x1="2" y1="18" x2="18" y2="18" stroke="#7cff6b" stroke-width="2" opacity="0.65"/>
+          <line x1="0" y1="28" x2="16" y2="28" stroke="#00f0ff" stroke-width="2" opacity="0.65"/>
+          <line x1="4" y1="38" x2="18" y2="38" stroke="#7cff6b" stroke-width="2" opacity="0.65"/>
+          <!-- Antennae -->
+          <rect x="22" y="4" width="3" height="12" fill="#7cff6b"/>
+          <rect x="39" y="4" width="3" height="12" fill="#7cff6b"/>
+          <rect x="21" y="2" width="5" height="3" fill="#00f0ff"/>
+          <rect x="38" y="2" width="5" height="3" fill="#00f0ff"/>
+          <!-- Droid Legs -->
+          <rect x="20" y="42" width="8" height="12" fill="#0c2419" stroke="#7cff6b" stroke-width="1.2"/>
+          <rect x="36" y="42" width="8" height="12" fill="#0c2419" stroke="#7cff6b" stroke-width="1.2"/>
+          <rect x="18" y="51" width="10" height="4" fill="#7cff6b"/>
+          <rect x="36" y="51" width="10" height="4" fill="#7cff6b"/>
+          <!-- Sleek Armored Body -->
+          <rect x="16" y="16" width="32" height="27" fill="#113022" stroke="#7cff6b" stroke-width="1.8"/>
+          <!-- Scanner Visor -->
+          <rect x="19" y="20" width="26" height="9" fill="#030806" stroke="#00f0ff" stroke-width="1"/>
+          <rect x="23" y="22" width="14" height="5" fill="#7cff6b"/>
+          <rect x="29" y="23" width="6" height="3" fill="#ffffff"/>
+          <!-- Side Energy Blades -->
+          <polygon points="16,24 6,34 10,44 16,38" fill="#00f0ff"/>
+          <polygon points="48,24 58,34 54,44 48,38" fill="#00f0ff"/>
+          <rect x="27" y="33" width="10" height="6" fill="#00f0ff"/>
+        </svg>`,
+      quantum_golem: `
+        <svg viewBox="0 0 64 64" width="166" height="166" shape-rendering="crispEdges" aria-hidden="true">
+          <ellipse cx="32" cy="57" rx="22" ry="5" fill="#020d0b" opacity="0.88"/>
+          <!-- Massive Legs -->
+          <rect x="16" y="43" width="11" height="14" fill="#061c1a" stroke="#00e5a8" stroke-width="1.5"/>
+          <rect x="37" y="43" width="11" height="14" fill="#061c1a" stroke="#00e5a8" stroke-width="1.5"/>
+          <!-- Floating Quantum Fists -->
+          <rect x="2" y="22" width="11" height="22" fill="#0d3b33" stroke="#00f0ff" stroke-width="1.6"/>
+          <rect x="4" y="28" width="7" height="10" fill="#00e5a8"/>
+          <rect x="51" y="22" width="11" height="22" fill="#0d3b33" stroke="#00f0ff" stroke-width="1.6"/>
+          <rect x="53" y="28" width="7" height="10" fill="#00e5a8"/>
+          <!-- Heavy Chassis -->
+          <rect x="15" y="15" width="34" height="30" fill="#0b2e29" stroke="#00e5a8" stroke-width="2"/>
+          <!-- Rotating Reactor Core -->
+          <rect x="24" y="22" width="16" height="16" fill="#041210" stroke="#00f0ff" stroke-width="1.5"/>
+          <rect x="26" y="24" width="12" height="12" fill="#00e5a8" transform="rotate(45 32 30)"/>
+          <rect x="29" y="27" width="6" height="6" fill="#ffe14d"/>
+          <!-- Armored Head -->
+          <rect x="21" y="5" width="22" height="12" fill="#061c1a" stroke="#00e5a8" stroke-width="1.6"/>
+          <rect x="24" y="9" width="5" height="4" fill="#00e5a8"/>
+          <rect x="35" y="9" width="5" height="4" fill="#00e5a8"/>
+          <rect x="26" y="10" width="2" height="2" fill="#ffffff"/>
+          <rect x="37" y="10" width="2" height="2" fill="#ffffff"/>
+        </svg>`,
+      cyber_sphinx: `
+        <svg viewBox="0 0 64 64" width="166" height="166" shape-rendering="crispEdges" aria-hidden="true">
+          <!-- Solar Hologram Halo -->
+          <circle cx="32" cy="18" r="18" fill="none" stroke="#ffe14d" stroke-width="1.8" stroke-dasharray="5 3" opacity="0.8"/>
+          <ellipse cx="32" cy="56" rx="22" ry="5" fill="#0d0a02" opacity="0.85"/>
+          <!-- Lion Chassis & Paws -->
+          <rect x="12" y="34" width="40" height="19" fill="#291f06" stroke="#ffe14d" stroke-width="1.5"/>
+          <rect x="8" y="48" width="14" height="7" fill="#ffe14d"/>
+          <rect x="42" y="48" width="14" height="7" fill="#ffe14d"/>
+          <!-- Cyber Nemes Headdress -->
+          <rect x="16" y="10" width="32" height="24" fill="#0c1b3b" stroke="#00f0ff" stroke-width="1.5"/>
+          <rect x="16" y="13" width="32" height="3" fill="#ffe14d"/>
+          <rect x="16" y="19" width="32" height="3" fill="#ffe14d"/>
+          <rect x="16" y="25" width="32" height="3" fill="#ffe14d"/>
+          <!-- Metallic Face -->
+          <rect x="23" y="14" width="18" height="16" fill="#1b2844" stroke="#ffe14d" stroke-width="1.2"/>
+          <rect x="26" y="19" width="4" height="3" fill="#00f0ff"/>
+          <rect x="34" y="19" width="4" height="3" fill="#00f0ff"/>
+          <rect x="27" y="20" width="1.5" height="1.5" fill="#ffffff"/>
+          <rect x="35" y="20" width="1.5" height="1.5" fill="#ffffff"/>
+          <!-- Forehead Ruby -->
+          <rect x="29" y="6" width="6" height="6" fill="#ff2bd6" stroke="#ffe14d" stroke-width="1"/>
+        </svg>`,
+      cyber_overlord: `
+        <svg viewBox="0 0 64 64" width="190" height="190" shape-rendering="crispEdges" aria-hidden="true">
+          <!-- Dual Counter Halo Rings -->
+          <circle cx="32" cy="32" r="30" fill="none" stroke="#00f0ff" stroke-width="1.5" stroke-dasharray="6 4" opacity="0.85"/>
+          <circle cx="32" cy="32" r="24" fill="none" stroke="#ff2bd6" stroke-width="1.5" opacity="0.8"/>
+          <rect x="14" y="14" width="36" height="36" fill="none" stroke="#ff2bd6" stroke-width="1" transform="rotate(45 32 32)" opacity="0.5"/>
+          <ellipse cx="32" cy="59" rx="22" ry="4.5" fill="#02030a" opacity="0.92"/>
+          <!-- Cyber Angel Wings -->
+          <polygon points="16,32 0,8 12,18 2,34 14,42" fill="#092638" stroke="#00f0ff" stroke-width="1.8"/>
+          <polygon points="48,32 64,8 52,18 62,34 50,42" fill="#092638" stroke="#00f0ff" stroke-width="1.8"/>
+          <line x1="14" y1="30" x2="4" y2="16" stroke="#ff2bd6" stroke-width="1.4"/>
+          <line x1="50" y1="30" x2="60" y2="16" stroke="#ff2bd6" stroke-width="1.4"/>
+          <!-- Heavy Armored Legs -->
+          <rect x="18" y="45" width="10" height="13" fill="#060d1c" stroke="#00f0ff" stroke-width="1.4"/>
+          <rect x="36" y="45" width="10" height="13" fill="#060d1c" stroke="#00f0ff" stroke-width="1.4"/>
+          <!-- Overlord Chassis -->
+          <rect x="14" y="17" width="36" height="30" fill="#060d1c" stroke="#ff2bd6" stroke-width="2"/>
+          <rect x="18" y="21" width="28" height="22" fill="#240933"/>
+          <!-- Glowing "0" Core Eye -->
+          <rect x="23" y="25" width="18" height="14" fill="#00f0ff"/>
+          <rect x="26" y="28" width="12" height="8" fill="#060d1c"/>
+          <rect x="29" y="30" width="6" height="4" fill="#ff2bd6"/>
+          <!-- Crowned Helm & Horns -->
+          <polygon points="18,12 10,0 24,8" fill="#00f0ff"/>
+          <polygon points="46,12 54,0 40,8" fill="#00f0ff"/>
+          <rect x="20" y="6" width="24" height="12" fill="#092638" stroke="#00f0ff" stroke-width="1.8"/>
+          <rect x="23" y="10" width="6" height="4" fill="#ffe14d"/>
+          <rect x="35" y="10" width="6" height="4" fill="#ffe14d"/>
+          <rect x="25" y="11" width="2" height="2" fill="#ff2bd6"/>
+          <rect x="37" y="11" width="2" height="2" fill="#ff2bd6"/>
         </svg>`,
       hoshi_majin: `
         <svg viewBox="0 0 64 64" width="182" height="182" shape-rendering="crispEdges" aria-hidden="true">
@@ -2573,7 +2867,16 @@
       { id: 'gokuen_dragon', name: 'ごくえん社会竜', lv: 26, maxHp: 98, atk: 21, exp: 74, sprite: 'gokuen_dragon', subject: '社会', unitKeywords: [] },
       { id: 'shokubutsu_titan', name: 'しょくぶつタイタン', lv: 26, maxHp: 118, atk: 24, exp: 84, sprite: 'golem', subject: '理科', unitKeywords: ['花', '種子', '冬越し'] },
       { id: 'chikei_sphinx', name: 'ちけいスフィンクス', lv: 26, maxHp: 88, atk: 19, exp: 68, sprite: 'tengu', subject: '社会', unitKeywords: ['山脈', '海流', '沖縄'] },
-      { id: 'hoshi_majin', name: '星見の古代魔人', lv: 30, maxHp: 340, atk: 28, exp: 280, sprite: 'hoshi_majin', subject: '社会', unitKeywords: [] }
+      { id: 'hoshi_majin', name: '星見の古代魔人', lv: 30, maxHp: 340, atk: 28, exp: 280, sprite: 'hoshi_majin', subject: '社会', unitKeywords: [] },
+      { id: 'cyber_mage', name: '電脳ワープ魔道士', lv: 31, maxHp: 88, atk: 20, exp: 72, sprite: 'cyber_mage', subject: '理科', unitKeywords: [] },
+      { id: 'neon_dragon', name: 'ネオン社会竜', lv: 31, maxHp: 108, atk: 24, exp: 88, sprite: 'neon_dragon', subject: '社会', unitKeywords: [] },
+      { id: 'circuit_phantom', name: 'サーキット亡霊', lv: 31, maxHp: 92, atk: 21, exp: 78, sprite: 'circuit_phantom', subject: '理科', unitKeywords: ['回路', '豆電球', '電流'] },
+      { id: 'pulse_runner', name: 'パルスランナー', lv: 31, maxHp: 84, atk: 20, exp: 74, sprite: 'pulse_runner', subject: '社会', unitKeywords: ['関東', '川', '人口'] },
+      { id: 'core_warp_mage', name: '中枢ワープ魔道士', lv: 36, maxHp: 112, atk: 25, exp: 96, sprite: 'core_warp_mage', subject: '社会', unitKeywords: [] },
+      { id: 'plasma_dragon', name: 'プラズマ社会竜', lv: 36, maxHp: 132, atk: 28, exp: 112, sprite: 'plasma_dragon', subject: '社会', unitKeywords: [] },
+      { id: 'quantum_golem', name: 'クオンタムゴーレム', lv: 36, maxHp: 145, atk: 30, exp: 120, sprite: 'quantum_golem', subject: '理科', unitKeywords: ['花', '種子', '冬越し'] },
+      { id: 'cyber_sphinx', name: 'サイバースフィンクス', lv: 36, maxHp: 120, atk: 26, exp: 102, sprite: 'cyber_sphinx', subject: '社会', unitKeywords: ['山脈', '海流', '沖縄'] },
+      { id: 'cyber_overlord', name: '電脳守護神・ゼロ', lv: 40, maxHp: 450, atk: 34, exp: 400, sprite: 'cyber_overlord', subject: '社会', unitKeywords: [] }
     ];
 
     const QUIZ_BANK = [
@@ -2901,7 +3204,7 @@
         if (!this.enabled || this.synthTimer) return;
         this.ensureCtx();
         this.bgmPlaying = true;
-        const isBoss = (typeof enemy !== 'undefined' && enemy && (enemy.id === 'book_golem' || enemy.id === 'magma_majin' || enemy.id === 'hoshi_majin'));
+        const isBoss = (typeof enemy !== 'undefined' && enemy && (enemy.id === 'book_golem' || enemy.id === 'magma_majin' || enemy.id === 'hoshi_majin' || enemy.id === 'cyber_overlord'));
         const leadNotes = isBoss ? [
           220.00, 261.63, 311.13, 329.63, 293.66, 0, 261.63, 246.94,
           220.00, 0, 329.63, 349.23, 392.00, 440.00, 392.00, 349.23,
@@ -2998,6 +3301,22 @@
         });
       },
 
+      sfxSwordSlash(isPerfect) {
+        if (!this.enabled) return;
+        const ctx = this.ensureCtx();
+        if (!ctx) return;
+        const t = ctx.currentTime;
+        const shots = isPerfect ? 4 : 2;
+        for (let i = 0; i < shots; i++) {
+          const st = t + i * 0.08;
+          this.playTone(1350 + i * 180, 'sawtooth', 0.07, 0.14, st);
+          this.playTone(620 - i * 80, 'square', 0.11, 0.12, st + 0.03);
+        }
+        if (isPerfect) {
+          this.playTone(1760, 'square', 0.25, 0.15, t + 0.3);
+        }
+      },
+
       sfxBomb() {
         if (!this.enabled) return;
         const ctx = this.ensureCtx();
@@ -3042,6 +3361,8 @@
       nextExp: 30,
       gyoza: 2,
       bomb: 1,
+      rainbow_gyoza: 0,
+      nijou_sword: 0,
       wins: 0,
       battles: 0
     };
@@ -3062,7 +3383,8 @@
       currentQuestion: null,
       shuffledChoices: [],
       lastResult: 'IN_PROGRESS',
-      bombState: { active: false, waitingOk: false, step: 0, correctCount: 0, questions: [], currentChoices: [] }
+      bombState: { active: false, waitingOk: false, step: 0, correctCount: 0, questions: [], currentChoices: [] },
+      swordState: { active: false, waitingOk: false, step: 0, correctCount: 0, questions: [], currentChoices: [] }
     };
 
     function getExternalBridgeStorage() {
@@ -3100,6 +3422,16 @@
             shared.atk = hero.atk;
             shared.exp = hero.exp;
             shared.nextExp = hero.nextExp;
+            shared.items = {
+              ...(shared.items || {}),
+              gyoza: hero.gyoza,
+              bomb: hero.bomb,
+              rainbow_gyoza: hero.rainbow_gyoza || 0,
+              nijou_sword: hero.nijou_sword || 0
+            };
+            const prevBag = Array.isArray(prevPlayer.bag) ? prevPlayer.bag.filter(x => x !== 'rainbow_gyoza' && x !== 'nijou_sword') : [];
+            for (let ri = 0; ri < (hero.rainbow_gyoza || 0); ri++) prevBag.push('rainbow_gyoza');
+            for (let si = 0; si < (hero.nijou_sword || 0); si++) prevBag.push('nijou_sword');
             shared.player = {
               ...prevPlayer,
               lv: hero.lv,
@@ -3107,7 +3439,8 @@
               maxHp: hero.maxHp,
               atk: hero.atk,
               exp: hero.exp,
-              nextExp: hero.nextExp
+              nextExp: hero.nextExp,
+              bag: prevBag
             };
 
             if (battleState.lastResult === 'WIN') {
@@ -3154,6 +3487,14 @@
           const rawShared = sharedStore.getItem('sou_rpg_shared_state_v1');
           if (rawShared) {
             const shared = JSON.parse(rawShared);
+            if (shared) {
+              const sItems = shared.items || {};
+              const sBag = (shared.player && Array.isArray(shared.player.bag)) ? shared.player.bag : [];
+              const rgCount = Math.max(Number(sItems.rainbow_gyoza) || 0, sBag.filter(x => x === 'rainbow_gyoza').length);
+              const nsCount = Math.max(Number(sItems.nijou_sword) || 0, sBag.filter(x => x === 'nijou_sword').length);
+              hero.rainbow_gyoza = rgCount;
+              hero.nijou_sword = nsCount;
+            }
             if (shared && shared.battle && shared.battle.enemyId) {
               pendingDungeonEnemy = shared.battle;
               const idx = ENEMIES.findIndex(e => e.id === shared.battle.enemyId);
@@ -3249,8 +3590,8 @@
       const hBox = document.getElementById('hero-sprite-box');
       if (eBox) {
         eBox.innerHTML = ENEMY_SVGS[enemy.sprite] || ENEMY_SVGS.slime;
-        const d3Ids = ['kairyu_frog','hana_slime','fuyugoshi_bat','okinawa_spirit','mitsudo_golem','taiyo_sphinx','sanmyaku_gargoyle','kanto_dragon','denryu_wolf','yokai_titan','hyoketsu_jelly','shio_ghost','hayabusa_tengu','netsu_golem','kuroshio_slime'];
-        const boxPx = (enemy.id === 'book_golem' || enemy.id === 'magma_majin' || enemy.id === 'hoshi_majin') ? '182px' : (d3Ids.includes(enemy.id) ? '152px' : '');
+        const d3Ids = ['kairyu_frog','hana_slime','fuyugoshi_bat','okinawa_spirit','mitsudo_golem','taiyo_sphinx','sanmyaku_gargoyle','kanto_dragon','denryu_wolf','yokai_titan','hyoketsu_jelly','shio_ghost','hayabusa_tengu','netsu_golem','kuroshio_slime','cyber_mage','neon_dragon','circuit_phantom','pulse_runner','core_warp_mage','plasma_dragon','quantum_golem','cyber_sphinx'];
+        const boxPx = (enemy.id === 'book_golem' || enemy.id === 'magma_majin' || enemy.id === 'hoshi_majin' || enemy.id === 'cyber_overlord') ? '182px' : (d3Ids.includes(enemy.id) ? '152px' : '');
         eBox.style.width = boxPx;
         eBox.style.height = boxPx;
         eBox.className = 'sprite-box is-idle';
@@ -3720,26 +4061,36 @@
 
       const listView = document.getElementById('item-list-view');
       const bombView = document.getElementById('bomb-quiz-view');
+      const swordView = document.getElementById('sword-quiz-view');
       const footer = document.getElementById('item-modal-footer');
       if (listView) listView.style.display = 'grid';
       if (bombView) bombView.style.display = 'none';
+      if (swordView) swordView.style.display = 'none';
       if (footer) footer.style.display = 'flex';
 
       const gQty = document.getElementById('modal-gyoza-qty');
       const bQty = document.getElementById('modal-bomb-qty');
+      const rQty = document.getElementById('modal-rainbow-qty');
+      const sQty = document.getElementById('modal-sword-qty');
       const gBtn = document.getElementById('btn-use-gyoza');
       const bBtn = document.getElementById('btn-use-bomb');
+      const rBtn = document.getElementById('btn-use-rainbow');
+      const sBtn = document.getElementById('btn-use-sword');
       if (gQty) gQty.textContent = `×${hero.gyoza}`;
       if (bQty) bQty.textContent = `×${hero.bomb}`;
+      if (rQty) rQty.textContent = `×${hero.rainbow_gyoza || 0}`;
+      if (sQty) sQty.textContent = `×${hero.nijou_sword || 0}`;
       if (gBtn) gBtn.disabled = hero.gyoza <= 0 || hero.hp >= hero.maxHp;
       if (bBtn) bBtn.disabled = hero.bomb <= 0;
+      if (rBtn) rBtn.disabled = (hero.rainbow_gyoza || 0) <= 0 || hero.hp >= hero.maxHp;
+      if (sBtn) sBtn.disabled = (hero.nijou_sword || 0) <= 0;
 
       const modal = document.getElementById('item-modal');
       if (modal) modal.classList.add('is-open');
     }
 
     function closeItemModal() {
-      if (battleState.bombState.active) return;
+      if (battleState.bombState.active || battleState.swordState.active) return;
       const modal = document.getElementById('item-modal');
       if (modal) modal.classList.remove('is-open');
       if (battleState.phase === 'ITEM') {
@@ -3767,6 +4118,206 @@
       if (battleState.phase === 'ITEM') {
         resumeTimer();
       }
+    }
+
+    async function useRainbowGyoza() {
+      if ((hero.rainbow_gyoza || 0) <= 0 || hero.hp >= hero.maxHp) return;
+      hero.rainbow_gyoza -= 1;
+      const prevHp = hero.hp;
+      hero.hp = Math.min(hero.maxHp, hero.hp + 300);
+      const healed = hero.hp - prevHp;
+      updateHUD();
+      await persistGameState();
+
+      const modal = document.getElementById('item-modal');
+      if (modal) modal.classList.remove('is-open');
+
+      AudioEngine.sfxHeal();
+      triggerFlash('flash-heal');
+      spawnDamagePopup('hero', `+${healed}`, 'is-heal');
+      setLog(`🌈 にじいろのぎょうざを たべた！ HPが ${healed} 回復した！`);
+
+      if (battleState.phase === 'ITEM') {
+        resumeTimer();
+      }
+    }
+
+    const NIJOU_SWORD_BANK = [
+      { n: 11, q: `11 × 11 = ?`, a: `121`, d: [`111`, `131`, `122`] },
+      { n: 12, q: `12 × 12 = ?`, a: `144`, d: [`124`, `142`, `164`] },
+      { n: 13, q: `13 × 13 = ?`, a: `169`, d: [`139`, `166`, `196`] },
+      { n: 14, q: `14 × 14 = ?`, a: `196`, d: [`169`, `186`, `194`] },
+      { n: 15, q: `15 × 15 = ?`, a: `225`, d: [`215`, `235`, `255`] },
+      { n: 16, q: `16 × 16 = ?`, a: `256`, d: [`246`, `266`, `226`] },
+      { n: 17, q: `17 × 17 = ?`, a: `289`, d: [`279`, `299`, `269`] },
+      { n: 18, q: `18 × 18 = ?`, a: `324`, d: [`314`, `334`, `342`] },
+      { n: 19, q: `19 × 19 = ?`, a: `361`, d: [`341`, `351`, `371`] }
+    ];
+
+    function calcSwordDamage(correctCount) {
+      if (correctCount <= 0) return Math.max(10, Math.round(hero.atk * 0.5));
+      if (correctCount >= 9) return Math.max(350, Math.round(hero.atk * 6));
+      return Math.round(hero.atk * (1 + correctCount * 0.45));
+    }
+
+    function startNijouSword() {
+      if ((hero.nijou_sword || 0) <= 0) return;
+      hero.nijou_sword -= 1;
+      updateHUD();
+
+      const shuffled = shuffleArray(NIJOU_SWORD_BANK);
+      battleState.swordState = {
+        active: true,
+        waitingOk: false,
+        step: 0,
+        correctCount: 0,
+        questions: shuffled,
+        currentChoices: []
+      };
+
+      const listView = document.getElementById('item-list-view');
+      const bombView = document.getElementById('bomb-quiz-view');
+      const swordView = document.getElementById('sword-quiz-view');
+      const footer = document.getElementById('item-modal-footer');
+      if (listView) listView.style.display = 'none';
+      if (bombView) bombView.style.display = 'none';
+      if (swordView) swordView.style.display = 'block';
+      if (footer) footer.style.display = 'none';
+
+      renderSwordQuestion();
+    }
+
+    function setSwordChoicesLocked(locked) {
+      document.querySelectorAll('#sword-choices-grid .choice-btn').forEach((btn) => {
+        btn.disabled = locked;
+      });
+    }
+
+    function renderSwordQuestion() {
+      const ss = battleState.swordState;
+      const item = ss.questions[ss.step];
+      ss.currentChoices = shuffleArray([item.a, ...item.d]);
+      ss.waitingOk = false;
+
+      const expBox = document.getElementById('sword-explain-box');
+      if (expBox) expBox.style.display = 'none';
+
+      const comboBadge = document.getElementById('sword-combo-badge');
+      const estDmg = document.getElementById('sword-est-dmg');
+      const stepEl = document.getElementById('sword-step-label');
+      const qEl = document.getElementById('sword-question-text');
+      const fbEl = document.getElementById('sword-feedback');
+      if (comboBadge) comboBadge.textContent = `コンボ ${ss.correctCount} / 9`;
+      if (estDmg) estDmg.textContent = `予想ダメージ: ${calcSwordDamage(ss.correctCount)}`;
+      if (stepEl) stepEl.textContent = `第 ${ss.step + 1} / 9 問（ニジョウ切りソード）`;
+      if (qEl) qEl.textContent = item.q;
+      if (fbEl) fbEl.textContent = `9問連続正解で「ニジョウ切り・極！」発動！`;
+
+      const btns = document.querySelectorAll('#sword-choices-grid .choice-btn');
+      btns.forEach((btn, idx) => {
+        btn.disabled = false;
+        btn.classList.remove('is-correct', 'is-wrong');
+        const cEl = document.getElementById(`sword-choice-${idx}`);
+        if (cEl) cEl.textContent = ss.currentChoices[idx] || '';
+      });
+    }
+
+    async function answerSwordChoice(idx) {
+      const ss = battleState.swordState;
+      if (!ss.active || ss.waitingOk) return;
+      const item = ss.questions[ss.step];
+      const chosen = ss.currentChoices[idx];
+      const fbEl = document.getElementById('sword-feedback');
+
+      setSwordChoicesLocked(true);
+      const btns = document.querySelectorAll('#sword-choices-grid .choice-btn');
+      btns.forEach((btn, i) => {
+        if (ss.currentChoices[i] === item.a) btn.classList.add('is-correct');
+        else if (i === idx && chosen !== item.a) btn.classList.add('is-wrong');
+      });
+
+      if (chosen === item.a) {
+        ss.correctCount += 1;
+        AudioEngine.sfxHeal();
+        const comboBadge = document.getElementById('sword-combo-badge');
+        const estDmg = document.getElementById('sword-est-dmg');
+        if (comboBadge) comboBadge.textContent = `コンボ ${ss.correctCount} / 9`;
+        if (estDmg) estDmg.textContent = `予想ダメージ: ${calcSwordDamage(ss.correctCount)}`;
+        if (fbEl) fbEl.textContent = `⚡ 正解！ ${ss.correctCount}連撃！`;
+        await waitMs(320);
+        ss.step += 1;
+        if (ss.step >= 9) {
+          await executeNijouSwordSlash(true);
+        } else {
+          renderSwordQuestion();
+        }
+      } else {
+        ss.waitingOk = true;
+        AudioEngine.sfxWrong();
+        if (fbEl) fbEl.textContent = `コンボ終了… 解説を確認して OK! を押そう。`;
+        const expBox = document.getElementById('sword-explain-box');
+        const expTitle = document.getElementById('sword-explain-title');
+        const expText = document.getElementById('sword-explain-text');
+        if (expTitle) expTitle.textContent = `❌ ざんねん！ 正解は『${item.a}』`;
+        if (expText) expText.textContent = `${item.n} × ${item.n} = ${item.a} だよ！`;
+        if (expBox) expBox.style.display = 'block';
+      }
+    }
+
+    async function proceedAfterSwordExplain() {
+      const ss = battleState.swordState;
+      if (!ss.active || !ss.waitingOk) return;
+      ss.waitingOk = false;
+      await executeNijouSwordSlash(false);
+    }
+
+    async function executeNijouSwordSlash(isPerfect) {
+      const ss = battleState.swordState;
+      const count = ss.correctCount;
+      const dmg = calcSwordDamage(count);
+      ss.active = false;
+      ss.waitingOk = false;
+
+      const modal = document.getElementById('item-modal');
+      if (modal) modal.classList.remove('is-open');
+
+      battleState.phase = 'ANIMATING';
+      setChoicesLocked(true);
+
+      if (isPerfect) {
+        setLog(`⚡ 9連撃パーフェクト！ ニジョウ切り・極！ ${enemy.name}に ${dmg} の特大ダメージ！`);
+        await showTelop(`⚡ 9連撃パーフェクト！ ニジョウ切り・極！`, 'is-crit', 950);
+      } else {
+        setLog(`⚡ ニジョウ切りソード（${count}連撃）！ ${enemy.name}に ${dmg} のダメージ！`);
+        await showTelop(`ニジョウ切り ${count}連撃！`, count > 0 ? 'is-crit' : 'is-enemy-turn', 720);
+      }
+
+      AudioEngine.sfxSwordSlash(isPerfect);
+      playSlashEffect(true);
+      triggerFlash('flash-white');
+      triggerShake(true);
+      await waitMs(180);
+      playSlashEffect(true);
+      triggerFlash(isPerfect ? 'flash-gold' : 'flash-white');
+
+      await waitMs(220);
+      enemy.hp = Math.max(0, enemy.hp - dmg);
+      updateHUD();
+
+      const eBox = document.getElementById('enemy-sprite-box');
+      if (eBox) eBox.className = 'sprite-box anim-hurt';
+      spawnDamagePopup('enemy', isPerfect ? `極 -${dmg}!` : `-${dmg}`, 'is-crit');
+      await persistGameState();
+
+      await waitMs(650);
+      if (eBox) eBox.className = 'sprite-box is-idle';
+
+      if (enemy.hp <= 0) {
+        await handleVictory();
+        return;
+      }
+
+      await executeEnemyTurn();
     }
 
     function startUnitBomb() {
@@ -4141,7 +4692,7 @@
       enemy = { ...base, hp: base.maxHp };
 
       const audioEl = document.getElementById('local-bgm-audio');
-      const targetSrc = (enemy.id === 'book_golem' || enemy.id === 'magma_majin' || enemy.id === 'hoshi_majin') ? 'bgm/tyuboss.mp3' : 'bgm/battle.mp3';
+      const targetSrc = (enemy.id === 'book_golem' || enemy.id === 'magma_majin' || enemy.id === 'hoshi_majin' || enemy.id === 'cyber_overlord') ? 'bgm/tyuboss.mp3' : 'bgm/battle.mp3';
       if (audioEl) {
         const currentAttr = audioEl.getAttribute('src') || '';
         if (currentAttr !== targetSrc) {
@@ -4482,6 +5033,8 @@
           const idx = parseInt(ev.key, 10) - 1;
           if (battleState.bombState.active && !battleState.bombState.waitingOk) {
             answerBombChoice(idx);
+          } else if (battleState.swordState.active && !battleState.swordState.waitingOk) {
+            answerSwordChoice(idx);
           } else if (battleState.phase === 'QUIZ') {
             submitChoice(idx);
           }
