@@ -1274,7 +1274,7 @@
             <option value="taiyo_sphinx">Lv.3 たいようスフィンクス</option>
             <option value="sanmyaku_gargoyle">Lv.3 さんみゃくガーゴイル</option>
             <option value="kanto_dragon">Lv.4 トネガワ竜</option>
-            <option value="book_golem">Lv.10 知識を閉ざす鉄の番人（中ボス）</option>
+            <option value="book_golem">Lv.10 知識を閉ざす鉄の番人（HP900・中ボス）</option>
             <option value="denryu_wolf">Lv.11 でんりゅうウルフ</option>
             <option value="yokai_titan">Lv.13 やまおとしタイタン</option>
             <option value="hyoketsu_jelly">Lv.11 ひょうけつクラゲ</option>
@@ -1282,7 +1282,7 @@
             <option value="hayabusa_tengu">Lv.16 はやぶさ天狗</option>
             <option value="netsu_golem">Lv.16 ねつでんどうゴーレム</option>
             <option value="kuroshio_slime">Lv.16 マグマスライム</option>
-            <option value="magma_majin">Lv.20 記憶を封じる溶岩魔人（HP980・B20Fボス）</option>
+            <option value="magma_majin">Lv.20 記憶を封じる溶岩魔人（HP1600・B20Fボス）</option>
             <option value="kagaku_ghost">Lv.21 かがくの亡霊（壁通過・理科全）</option>
             <option value="kaen_dragon">Lv.21 かえん社会竜（直線炎・社会全）</option>
             <option value="kanto_chimera">Lv.21 かんとうキメラ</option>
@@ -1291,7 +1291,7 @@
             <option value="gokuen_dragon">Lv.26 ごくえん社会竜（直線炎・社会全）</option>
             <option value="shokubutsu_titan">Lv.26 しょくぶつタイタン（強敵）</option>
             <option value="chikei_sphinx">Lv.26 ちけいスフィンクス</option>
-            <option value="hoshi_majin">Lv.30 星見の古代魔人（HP340・B30Fボス）</option>
+            <option value="hoshi_majin">Lv.30 星見の古代魔人（HP2600・B30Fボス）</option>
             <option value="cyber_mage">Lv.31 電脳ワープ魔道士（ワープ魔法）</option>
             <option value="neon_dragon">Lv.31 ネオン社会竜（直線炎・社会全）</option>
             <option value="circuit_phantom">Lv.31 サイエンス亡霊（壁通過・理科SCI_081以降）</option>
@@ -1300,7 +1300,7 @@
             <option value="plasma_dragon">Lv.36 プラズマ社会竜（直線炎・社会全）</option>
             <option value="quantum_golem">Lv.36 クオンタムゴーレム（理科SCI_081以降）</option>
             <option value="cyber_sphinx">Lv.36 サイバースフィンクス（社会SOC_066以降）</option>
-            <option value="cyber_overlord">Lv.40 電脳守護神・ゼロ（HP450・B40Fボス）</option>
+            <option value="cyber_overlord">Lv.40 電脳守護神・ゼロ（HP3800・B40Fボス）</option>
           </select>
         </div>
         <button type="button" id="btn-bgm-toggle" class="btn-util is-active" onclick="toggleAudio()">
@@ -2892,7 +2892,7 @@
       { id: 'taiyo_sphinx', name: 'たいようスフィンクス', lv: 3, maxHp: 56, atk: 14, exp: 32, sprite: 'taiyo_sphinx', subject: '理科', unitKeywords: ['太陽', '気温', '百葉箱', '月', '星'] },
       { id: 'sanmyaku_gargoyle', name: 'さんみゃくガーゴイル', lv: 3, maxHp: 52, atk: 13, exp: 30, sprite: 'sanmyaku_gargoyle', subject: '社会', unitKeywords: ['山地', '山脈', '盆地', '地形', '国土'] },
       { id: 'kanto_dragon', name: 'トネガワ竜', lv: 4, maxHp: 75, atk: 16, exp: 45, sprite: 'kanto_dragon', subject: '社会', unitKeywords: ['関東', '人口', '平地'] },
-      { id: 'book_golem', name: '知識を閉ざす鉄の番人', lv: 10, maxHp: 520, atk: 18, exp: 220, sprite: 'book_golem', subject: '社会', unitKeywords: [] },
+      { id: 'book_golem', name: '知識を閉ざす鉄の番人', lv: 10, maxHp: 900, atk: 24, exp: 320, sprite: 'book_golem', subject: '社会', unitKeywords: [] },
       { id: 'denryu_wolf', name: 'でんりゅうウルフ', lv: 11, maxHp: 46, atk: 11, exp: 28, sprite: 'denryu_wolf', subject: '理科', unitKeywords: ['豆電球', '回路', '電流', '乾電池'] },
       { id: 'yokai_titan', name: 'やまおとしタイタン', lv: 13, maxHp: 95, atk: 22, exp: 60, sprite: 'yokai_titan', subject: '社会', unitKeywords: ['山地', '山脈', '盆地', '地形', '国土', '平野'] },
       { id: 'hyoketsu_jelly', name: 'ひょうけつクラゲ', lv: 11, maxHp: 44, atk: 11, exp: 26, sprite: 'hyoketsu_jelly', subject: '理科', unitKeywords: ['水', '氷', '温度', '体積'] },
@@ -2900,7 +2900,7 @@
       { id: 'hayabusa_tengu', name: 'はやぶさ天狗', lv: 16, maxHp: 64, atk: 15, exp: 44, sprite: 'hayabusa_tengu', subject: '社会', unitKeywords: ['海流', '気候', '地方', '半島'] },
       { id: 'netsu_golem', name: 'ねつでんどうゴーレム', lv: 16, maxHp: 62, atk: 15, exp: 42, sprite: 'netsu_golem', subject: '理科', unitKeywords: ['熱', '体積', '空気', '金属'] },
       { id: 'kuroshio_slime', name: 'マグマスライム', lv: 16, maxHp: 60, atk: 14, exp: 40, sprite: 'kuroshio_slime', subject: '理科', unitKeywords: ['太陽', '気温', '月', '星'] },
-      { id: 'magma_majin', name: '記憶を封じる溶岩魔人', lv: 20, maxHp: 980, atk: 24, exp: 420, sprite: 'magma_majin', subject: '社会', unitKeywords: [] },
+      { id: 'magma_majin', name: '記憶を封じる溶岩魔人', lv: 20, maxHp: 1600, atk: 45, exp: 520, sprite: 'magma_majin', subject: '社会', unitKeywords: [] },
       { id: 'kagaku_ghost', name: 'かがくの亡霊', lv: 21, maxHp: 68, atk: 15, exp: 48, sprite: 'kagaku_ghost', subject: '理科', unitKeywords: [] },
       { id: 'kaen_dragon', name: 'かえん社会竜', lv: 21, maxHp: 82, atk: 18, exp: 58, sprite: 'kaen_dragon', subject: '社会', unitKeywords: [] },
       { id: 'kanto_chimera', name: 'かんとうキメラ', lv: 21, maxHp: 74, atk: 16, exp: 52, sprite: 'golem', subject: '社会', unitKeywords: ['関東', '川', '人口'] },
@@ -2909,7 +2909,7 @@
       { id: 'gokuen_dragon', name: 'ごくえん社会竜', lv: 26, maxHp: 98, atk: 21, exp: 74, sprite: 'gokuen_dragon', subject: '社会', unitKeywords: [] },
       { id: 'shokubutsu_titan', name: 'しょくぶつタイタン', lv: 26, maxHp: 118, atk: 24, exp: 84, sprite: 'golem', subject: '理科', unitKeywords: ['花', '種子', '冬越し'] },
       { id: 'chikei_sphinx', name: 'ちけいスフィンクス', lv: 26, maxHp: 88, atk: 19, exp: 68, sprite: 'tengu', subject: '社会', unitKeywords: ['山脈', '海流', '沖縄'] },
-      { id: 'hoshi_majin', name: '星見の古代魔人', lv: 30, maxHp: 340, atk: 28, exp: 280, sprite: 'hoshi_majin', subject: '社会', unitKeywords: [] },
+      { id: 'hoshi_majin', name: '星見の古代魔人', lv: 30, maxHp: 2600, atk: 75, exp: 750, sprite: 'hoshi_majin', subject: '社会', unitKeywords: [] },
       { id: 'cyber_mage', name: '電脳ワープ魔道士', lv: 31, maxHp: 88, atk: 20, exp: 72, sprite: 'cyber_mage', subject: '理科', unitKeywords: [] },
       { id: 'neon_dragon', name: 'ネオン社会竜', lv: 31, maxHp: 108, atk: 24, exp: 88, sprite: 'neon_dragon', subject: '社会', unitKeywords: [] },
       { id: 'circuit_phantom', name: 'サイエンス亡霊', lv: 31, maxHp: 92, atk: 21, exp: 78, sprite: 'circuit_phantom', subject: '理科', unitKeywords: [], minIdPrefix: 'SCI_', minIdNum: 81 },
@@ -2918,7 +2918,7 @@
       { id: 'plasma_dragon', name: 'プラズマ社会竜', lv: 36, maxHp: 132, atk: 28, exp: 112, sprite: 'plasma_dragon', subject: '社会', unitKeywords: [] },
       { id: 'quantum_golem', name: 'クオンタムゴーレム', lv: 36, maxHp: 145, atk: 30, exp: 120, sprite: 'quantum_golem', subject: '理科', unitKeywords: [], minIdPrefix: 'SCI_', minIdNum: 81 },
       { id: 'cyber_sphinx', name: 'サイバースフィンクス', lv: 36, maxHp: 120, atk: 26, exp: 102, sprite: 'cyber_sphinx', subject: '社会', unitKeywords: [], minIdPrefix: 'SOC_', minIdNum: 66 },
-      { id: 'cyber_overlord', name: '電脳守護神・ゼロ', lv: 40, maxHp: 450, atk: 34, exp: 400, sprite: 'cyber_overlord', subject: '社会', unitKeywords: [] }
+      { id: 'cyber_overlord', name: '電脳守護神・ゼロ', lv: 40, maxHp: 3800, atk: 105, exp: 1100, sprite: 'cyber_overlord', subject: '社会', unitKeywords: [] }
     ];
 
     const QUIZ_BANK = [
@@ -5143,6 +5143,7 @@
       await loadInitialState();
       await loadCsvQuestions();
 
+      startBattleWithEnemy(currentEnemyIdx);
       AudioEngine.initFirstInteraction();
 
       const unlockAudio = function () {
@@ -5169,8 +5170,6 @@
           else if (battleState.phase === 'SYNC') closeSyncModal();
         }
       });
-
-      startBattleWithEnemy(currentEnemyIdx);
 
       if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
         window.notebookAppApi.notifyAppReady();

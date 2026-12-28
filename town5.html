@@ -1236,18 +1236,22 @@
             var list = [];
             if (!gameState.flags.town5DadGift) {
               list.push({
-                label: '🧰 お父さんが残した補給物資を受け取る（200G ＆ ぎょうざ×2 ＆ ボム×2）',
+                label: '🧰 お父さんが残した補給物資を受け取る（200G ＆ ぎょうざ×2 ＆ ボム×2 ＆ ニジョウ切りソード×1）',
                 action: function () {
                   gameState.flags.town5DadGift = true;
                   gameState.gold += 200;
                   gameState.items.gyoza += 2;
                   gameState.items.bomb += 2;
+                  gameState.items.nijou_sword = (gameState.items.nijou_sword || 0) + 1;
+                  if (!gameState.player) gameState.player = {};
+                  if (!Array.isArray(gameState.player.bag)) gameState.player.bag = [];
+                  gameState.player.bag.push('nijou_sword');
                   playSfx('fanfare');
-                  addLog('お父さんの補給物資（200G・ぎょうざ×2・ボム×2）を受け取った！', 'is-brass');
+                  addLog('お父さんの補給物資（200G・ぎょうざ×2・ボム×2・ニジョウ切りソード×1）を受け取った！', 'is-brass');
                   saveState();
                   updateHud();
                   showDialogue('お父さんのメモと修理道具', '研究机に残された伝言（星見のとりで）',
-                    `修理道具の箱の中から、200G と「ぎょうざ×2」「たんいかんさんボム×2」が出てきた！
+                    `修理道具の箱の中から、200G と「ぎょうざ×2」「たんいかんさんボム×2」「⚡ ニジョウ切りソード×1」が出てきた！
 『無理はするなよ、ソウ』——お父さんの声が聞こえた気がした。`,
                     [{ label: 'ありがとう、お父さん！', action: closeDialogue }]
                   );
