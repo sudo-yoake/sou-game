@@ -1161,6 +1161,24 @@
     </div>
   </div>
 
+  <!-- MODAL: ARES (旅の勇者アレス) -->
+  <div id="modal-ares" class="overlay-backdrop" role="dialog" aria-modal="true" aria-labelledby="ares-modal-title">
+    <div class="rpg-window overlay-dialog">
+      <div class="dialog-header">
+        <span id="ares-modal-title">🧭 旅の勇者アレス</span>
+      </div>
+      <p id="ares-modal-desc" class="dialog-text"></p>
+      <div class="dialog-actions">
+        <button type="button" class="btn-primary" onclick="confirmAresReturnToTown()">
+          はい（近くの町へ帰る）
+        </button>
+        <button type="button" class="btn-secondary" onclick="closeAllModals()">
+          いいえ（このまま挑む）
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- MODAL 6: TITLE EXIT CONFIRMATION -->
   <div id="modal-title-exit" class="overlay-backdrop" role="dialog" aria-modal="true" aria-labelledby="exit-modal-title">
     <div class="rpg-window overlay-dialog">
@@ -1456,6 +1474,7 @@
         rooms: [],
         stairs: { x: 0, y: 0 },
         returnGate: null, // { x, y } on every 10th floor
+        npc: null,
         items: [],    // { id, x, y }
         enemies: []   // { uid, defId, name, subject, topic, hp, maxHp, atk, exp, x, y, color, shape, desc }
       },
@@ -1571,6 +1590,7 @@
           rooms: gameState.dungeon.rooms,
           stairs: gameState.dungeon.stairs,
           returnGate: gameState.dungeon.returnGate,
+          npc: gameState.dungeon.npc || null,
           items: gameState.dungeon.items,
           enemies: gameState.dungeon.enemies
         },
@@ -2105,6 +2125,7 @@
         rooms: rooms,
         stairs: stairs,
         returnGate: returnGate,
+        npc: floor === 10 ? { id: `ares`, name: `旅の勇者アレス`, x: Math.min(GRID_W - 2, startRoom.cx + 1), y: startRoom.cy } : null,
         items: items,
         enemies: enemies
       };
@@ -2267,6 +2288,12 @@
 
       const nx = d.x + dx;
       const ny = d.y + dy;
+
+      if (d.npc && d.npc.x === nx && d.npc.y === ny) {
+        stopDash();
+        openAresModal();
+        return false;
+      }
 
       const enemyAhead = findEnemyAt(nx, ny);
       if (enemyAhead) {
@@ -2556,6 +2583,14 @@
 
       if (d.x === d.stairs.x && d.y === d.stairs.y) {
         openStairsOrGateModal(`stairs`);
+        return;
+      }
+
+      if (d.npc && (
+        (d.npc.x === d.x + d.dirX && d.npc.y === d.y + d.dirY) ||
+        Math.max(Math.abs(d.npc.x - d.x), Math.abs(d.npc.y - d.y)) <= 1
+      )) {
+        openAresModal();
         return;
       }
 
@@ -3258,6 +3293,76 @@
       return { wall: c.b1Wall, wallTop: c.b1WallTop, floor: c.b1Floor, floorAlt: c.b1FloorAlt, decor: c.b1WallTop };
     }
 
+    function openAresModal() {
+      stopDash();
+      const descEl = document.getElementById(`ares-modal-desc`);
+      if (descEl) {
+        descEl.innerHTML = `よお、ソウ。この先の『知識を閉ざす鉄の番人』はとてつもなく強いぞ。\n帰るのも勇気だ。きじの森のキャラバン村へ戻って、アイテムやレベルを整えてからまた挑戦しないか？\n私と一緒に近くの村へ帰るか？`.replace(/\n/g, `<br>`);
+      }
+      openModal(`modal-ares`);
+    }
+
+    async function confirmAresReturnToTown() {
+      closeAllModals();
+      gameState.player.hp = gameState.player.maxHp;
+      gameState.player.lastTown = `きじの森のキャラバン村`;
+      await saveSharedState({
+        handoffTarget: `town2.html`,
+        handoffReason: `ares_return`,
+        locationType: `town`,
+        locationName: `きじの森のキャラバン村`,
+        dungeonFloor: 0,
+        targetFile: `town2.html`,
+        lastTownFile: `town2.html`,
+        dungeon: null
+      });
+      window.location.href = `town2.html`;
+    }
+
+    function drawAresSprite(ctx, px, py, tick) {
+      const bob = Math.sin(tick * 0.14) > 0 ? -1 : 0;
+      ctx.fillStyle = `rgba(0, 0, 0, 0.45)`;
+      ctx.beginPath();
+      ctx.ellipse(px + 20, py + 34, 10, 4, 0, 0, Math.PI * 2);
+      ctx.fill();
+      // Cape
+      ctx.fillStyle = `#c94c4c`;
+      ctx.fillRect(px + 9, py + 19 + bob, 4, 12);
+      // Tunic
+      ctx.fillStyle = `#2d8a68`;
+      ctx.fillRect(px + 12, py + 19 + bob, 16, 13);
+      // Gold trim
+      ctx.fillStyle = `#ffd447`;
+      ctx.fillRect(px + 13, py + 19 + bob, 14, 4);
+      // Sword
+      ctx.fillStyle = `#e6f2ff`;
+      ctx.fillRect(px + 29, py + 10 + bob, 3, 12);
+      ctx.fillStyle = `#ffd447`;
+      ctx.fillRect(px + 27, py + 21 + bob, 7, 2);
+      // Head
+      ctx.fillStyle = `#f5cfa6`;
+      ctx.fillRect(px + 13, py + 8 + bob, 14, 10);
+      // Hair & headband
+      ctx.fillStyle = `#d98a36`;
+      ctx.fillRect(px + 12, py + 5 + bob, 16, 5);
+      ctx.fillStyle = `#e05252`;
+      ctx.fillRect(px + 12, py + 9 + bob, 16, 2);
+      // Eyes
+      ctx.fillStyle = `#0a101d`;
+      ctx.fillRect(px + 16, py + 12 + bob, 2, 3);
+      ctx.fillRect(px + 22, py + 12 + bob, 2, 3);
+      // Badge
+      ctx.fillStyle = `#0a101d`;
+      ctx.fillRect(px + 12, py - 8 + bob, 16, 11);
+      ctx.strokeStyle = `#7cc4e8`;
+      ctx.lineWidth = 1;
+      ctx.strokeRect(px + 12, py - 8 + bob, 16, 11);
+      ctx.fillStyle = `#7cc4e8`;
+      ctx.font = `bold 9px sans-serif`;
+      ctx.textAlign = `center`;
+      ctx.fillText(`戻`, px + 20, py + 1 + bob);
+    }
+
     function drawSouSprite(ctx, px, py, tick) {
       const c = uiState.themeColors;
       const bob = Math.sin(tick * 0.14) > 0 ? -1 : 0;
@@ -3795,6 +3900,11 @@
             if (idx !== -1) {
               drawItemSprite(ctx, d.items[idx].id, px, py, tick);
             }
+          }
+
+          // Ares NPC (boss floor)
+          if (d.npc && d.npc.x === tx && d.npc.y === ty && (visNow || d.mapRevealed)) {
+            drawAresSprite(ctx, px, py, tick);
           }
 
           // Enemies (shown only if visible now or floor revealed)

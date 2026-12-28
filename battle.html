@@ -1249,6 +1249,19 @@
         <div class="control-group">
           <label for="enemy-select" class="control-label">対戦モンスター</label>
           <select id="enemy-select" class="ff-select" onchange="onSelectEnemy(this.value)">
+            <option value="chizukko">Lv.1 ちずっこ</option>
+            <option value="houi_ghost">Lv.1 ほういゴースト</option>
+            <option value="konchu_slime">Lv.1 こんちゅうスライム</option>
+            <option value="dam_kurage">Lv.2 ダムくらげ</option>
+            <option value="jouhatsu_frog">Lv.2 じょうはつカエル</option>
+            <option value="kigo_knight">Lv.2 きごうナイト</option>
+            <option value="koutsu_slime">Lv.2 ごみわけスライム</option>
+            <option value="tsuki_bat">Lv.2 つきかげコウモリ</option>
+            <option value="kigo_majin">Lv.3 きごう魔人</option>
+            <option value="kobun_gargoyle">Lv.3 こぶんガーゴイル</option>
+            <option value="shigen_sphinx">Lv.3 ちけいスフィンクス</option>
+            <option value="teko_golem">Lv.3 てこのゴーレム</option>
+            <option value="seiza_dragon">Lv.3 あんせきドラゴン</option>
             <option value="mameden_bot">Lv.1 まめでんきゅうボット</option>
             <option value="kanto_tanuki">Lv.1 かんとうタヌキ</option>
             <option value="plankton_jelly">Lv.1 ミドリムシクラゲ</option>
@@ -1281,12 +1294,12 @@
             <option value="hoshi_majin">Lv.30 星見の古代魔人（HP340・B30Fボス）</option>
             <option value="cyber_mage">Lv.31 電脳ワープ魔道士（ワープ魔法）</option>
             <option value="neon_dragon">Lv.31 ネオン社会竜（直線炎・社会全）</option>
-            <option value="circuit_phantom">Lv.31 サーキット亡霊（壁通過・回路）</option>
-            <option value="pulse_runner">Lv.31 パルスランナー（2倍速・関東）</option>
+            <option value="circuit_phantom">Lv.31 サイエンス亡霊（壁通過・理科SCI_081以降）</option>
+            <option value="pulse_runner">Lv.31 パルスランナー（2倍速・社会SOC_066以降）</option>
             <option value="core_warp_mage">Lv.36 中枢ワープ魔道士（ワープ魔法）</option>
             <option value="plasma_dragon">Lv.36 プラズマ社会竜（直線炎・社会全）</option>
-            <option value="quantum_golem">Lv.36 クオンタムゴーレム（花・種子）</option>
-            <option value="cyber_sphinx">Lv.36 サイバースフィンクス（山脈・海流）</option>
+            <option value="quantum_golem">Lv.36 クオンタムゴーレム（理科SCI_081以降）</option>
+            <option value="cyber_sphinx">Lv.36 サイバースフィンクス（社会SOC_066以降）</option>
             <option value="cyber_overlord">Lv.40 電脳守護神・ゼロ（HP450・B40Fボス）</option>
           </select>
         </div>
@@ -1525,10 +1538,26 @@
           <span id="modal-gyoza-qty" class="item-qty">×2</span>
         </button>
 
+        <button type="button" id="btn-use-gyoza-deluxe" class="item-row-btn" onclick="useGyozaDeluxe()">
+          <div>
+            <div class="item-name">✨ 特製パリパリぎょうざ</div>
+            <div class="item-desc">ソウのHPを55回復する（使用後、今の問題に戻ってカウント再開）</div>
+          </div>
+          <span id="modal-gyoza-deluxe-qty" class="item-qty">×0</span>
+        </button>
+
+        <button type="button" id="btn-use-hero-gyoza" class="item-row-btn" onclick="useHeroGyoza()">
+          <div>
+            <div class="item-name">👑 ゆうしゃのぎょうざ</div>
+            <div class="item-desc">ソウのHPを100回復する（使用後、今の問題に戻ってカウント再開）</div>
+          </div>
+          <span id="modal-hero-gyoza-qty" class="item-qty">×0</span>
+        </button>
+
         <button type="button" id="btn-use-rainbow" class="item-row-btn" onclick="useRainbowGyoza()" style="border-color: #ff2bd6;">
           <div>
-            <div class="item-name">🌈 にじいろのぎょうざ（HP300回復）</div>
-            <div class="item-desc">七色に輝く究極のぎょうざ！ ソウのHPを300回復する</div>
+            <div class="item-name">🌈 にじいろのぎょうざ（最大HPの50%回復）</div>
+            <div class="item-desc">七色に輝く究極のぎょうざ！ 最大HPの半分（50%）を回復する</div>
           </div>
           <span id="modal-rainbow-qty" class="item-qty">×0</span>
         </button>
@@ -2838,6 +2867,19 @@
     // 2. Monster Definitions & Question Banks (4th Grade Science & Social Studies)
     // =========================================================================
     const ENEMIES = [
+      { id: 'chizukko', name: 'ちずっこ', lv: 1, maxHp: 22, atk: 5, exp: 10, sprite: 'chizukko', subject: '社会', unitKeywords: ['地図記号'] },
+      { id: 'houi_ghost', name: 'ほういゴースト', lv: 1, maxHp: 25, atk: 6, exp: 12, sprite: 'tengu', subject: '社会', unitKeywords: ['方位', '東西南北', '都道府県'] },
+      { id: 'konchu_slime', name: 'こんちゅうスライム', lv: 1, maxHp: 20, atk: 5, exp: 9, sprite: 'slime', subject: '理科', unitKeywords: ['昆虫', 'こん虫'] },
+      { id: 'dam_kurage', name: 'ダムくらげ', lv: 2, maxHp: 34, atk: 8, exp: 18, sprite: 'hyoketsu_jelly', subject: '社会', unitKeywords: ['水', 'ダム', '川'] },
+      { id: 'jouhatsu_frog', name: 'じょうはつカエル', lv: 2, maxHp: 32, atk: 8, exp: 17, sprite: 'kairyu_frog', subject: '理科', unitKeywords: ['水', '沸騰', '温度', '三態'] },
+      { id: 'kigo_knight', name: 'きごうナイト', lv: 2, maxHp: 34, atk: 8, exp: 18, sprite: 'kigo_knight', subject: '社会', unitKeywords: ['地図記号'] },
+      { id: 'koutsu_slime', name: 'ごみわけスライム', lv: 2, maxHp: 36, atk: 9, exp: 20, sprite: 'slime', subject: '社会', unitKeywords: ['ごみ', 'くらし', '環境'] },
+      { id: 'tsuki_bat', name: 'つきかげコウモリ', lv: 2, maxHp: 35, atk: 9, exp: 19, sprite: 'fuyugoshi_bat', subject: '理科', unitKeywords: ['月', '星'] },
+      { id: 'kigo_majin', name: 'きごう魔人', lv: 3, maxHp: 56, atk: 14, exp: 32, sprite: 'kigo_majin', subject: '社会', unitKeywords: ['地図記号'] },
+      { id: 'kobun_gargoyle', name: 'こぶんガーゴイル', lv: 3, maxHp: 52, atk: 13, exp: 30, sprite: 'sanmyaku_gargoyle', subject: '社会', unitKeywords: ['伝統', '産業', '工業', '農業'] },
+      { id: 'shigen_sphinx', name: 'ちけいスフィンクス', lv: 3, maxHp: 55, atk: 13, exp: 32, sprite: 'taiyo_sphinx', subject: '社会', unitKeywords: ['地形', '平野', '山地', '気候'] },
+      { id: 'teko_golem', name: 'てこのゴーレム', lv: 3, maxHp: 58, atk: 14, exp: 34, sprite: 'golem', subject: '理科', unitKeywords: ['空気', '水', '体積', '温度'] },
+      { id: 'seiza_dragon', name: 'あんせきドラゴン', lv: 3, maxHp: 64, atk: 15, exp: 40, sprite: 'dragon', subject: '理科', unitKeywords: ['星座', '星', '季節'] },
       { id: 'mameden_bot', name: 'まめでんきゅうボット', lv: 1, maxHp: 24, atk: 6, exp: 11, sprite: 'bomber', subject: '理科', unitKeywords: ['豆電球', '回路', '電流', '乾電池'] },
       { id: 'kanto_tanuki', name: 'かんとうタヌキ', lv: 1, maxHp: 25, atk: 6, exp: 12, sprite: 'tengu', subject: '社会', unitKeywords: ['関東', '川', '平野'] },
       { id: 'plankton_jelly', name: 'ミドリムシクラゲ', lv: 1, maxHp: 22, atk: 5, exp: 10, sprite: 'slime', subject: '理科', unitKeywords: ['水中の生物', 'プランクトン', '顕微鏡'] },
@@ -2870,12 +2912,12 @@
       { id: 'hoshi_majin', name: '星見の古代魔人', lv: 30, maxHp: 340, atk: 28, exp: 280, sprite: 'hoshi_majin', subject: '社会', unitKeywords: [] },
       { id: 'cyber_mage', name: '電脳ワープ魔道士', lv: 31, maxHp: 88, atk: 20, exp: 72, sprite: 'cyber_mage', subject: '理科', unitKeywords: [] },
       { id: 'neon_dragon', name: 'ネオン社会竜', lv: 31, maxHp: 108, atk: 24, exp: 88, sprite: 'neon_dragon', subject: '社会', unitKeywords: [] },
-      { id: 'circuit_phantom', name: 'サーキット亡霊', lv: 31, maxHp: 92, atk: 21, exp: 78, sprite: 'circuit_phantom', subject: '理科', unitKeywords: ['回路', '豆電球', '電流'] },
-      { id: 'pulse_runner', name: 'パルスランナー', lv: 31, maxHp: 84, atk: 20, exp: 74, sprite: 'pulse_runner', subject: '社会', unitKeywords: ['関東', '川', '人口'] },
+      { id: 'circuit_phantom', name: 'サイエンス亡霊', lv: 31, maxHp: 92, atk: 21, exp: 78, sprite: 'circuit_phantom', subject: '理科', unitKeywords: [], minIdPrefix: 'SCI_', minIdNum: 81 },
+      { id: 'pulse_runner', name: 'パルスランナー', lv: 31, maxHp: 84, atk: 20, exp: 74, sprite: 'pulse_runner', subject: '社会', unitKeywords: [], minIdPrefix: 'SOC_', minIdNum: 66 },
       { id: 'core_warp_mage', name: '中枢ワープ魔道士', lv: 36, maxHp: 112, atk: 25, exp: 96, sprite: 'core_warp_mage', subject: '社会', unitKeywords: [] },
       { id: 'plasma_dragon', name: 'プラズマ社会竜', lv: 36, maxHp: 132, atk: 28, exp: 112, sprite: 'plasma_dragon', subject: '社会', unitKeywords: [] },
-      { id: 'quantum_golem', name: 'クオンタムゴーレム', lv: 36, maxHp: 145, atk: 30, exp: 120, sprite: 'quantum_golem', subject: '理科', unitKeywords: ['花', '種子', '冬越し'] },
-      { id: 'cyber_sphinx', name: 'サイバースフィンクス', lv: 36, maxHp: 120, atk: 26, exp: 102, sprite: 'cyber_sphinx', subject: '社会', unitKeywords: ['山脈', '海流', '沖縄'] },
+      { id: 'quantum_golem', name: 'クオンタムゴーレム', lv: 36, maxHp: 145, atk: 30, exp: 120, sprite: 'quantum_golem', subject: '理科', unitKeywords: [], minIdPrefix: 'SCI_', minIdNum: 81 },
+      { id: 'cyber_sphinx', name: 'サイバースフィンクス', lv: 36, maxHp: 120, atk: 26, exp: 102, sprite: 'cyber_sphinx', subject: '社会', unitKeywords: [], minIdPrefix: 'SOC_', minIdNum: 66 },
       { id: 'cyber_overlord', name: '電脳守護神・ゼロ', lv: 40, maxHp: 450, atk: 34, exp: 400, sprite: 'cyber_overlord', subject: '社会', unitKeywords: [] }
     ];
 
@@ -3361,6 +3403,8 @@
       nextExp: 30,
       gyoza: 2,
       bomb: 1,
+      gyoza_deluxe: 0,
+      hero_gyoza: 0,
       rainbow_gyoza: 0,
       nijou_sword: 0,
       wins: 0,
@@ -3426,10 +3470,16 @@
               ...(shared.items || {}),
               gyoza: hero.gyoza,
               bomb: hero.bomb,
+              gyoza_deluxe: hero.gyoza_deluxe || 0,
+              hero_gyoza: hero.hero_gyoza || 0,
               rainbow_gyoza: hero.rainbow_gyoza || 0,
               nijou_sword: hero.nijou_sword || 0
             };
-            const prevBag = Array.isArray(prevPlayer.bag) ? prevPlayer.bag.filter(x => x !== 'rainbow_gyoza' && x !== 'nijou_sword') : [];
+            const prevBag = Array.isArray(prevPlayer.bag) ? prevPlayer.bag.filter(x => x !== 'gyoza' && x !== 'bomb' && x !== 'gyoza_deluxe' && x !== 'hero_gyoza' && x !== 'rainbow_gyoza' && x !== 'nijou_sword') : [];
+            for (let gi = 0; gi < (hero.gyoza || 0); gi++) prevBag.push('gyoza');
+            for (let bi = 0; bi < (hero.bomb || 0); bi++) prevBag.push('bomb');
+            for (let di = 0; di < (hero.gyoza_deluxe || 0); di++) prevBag.push('gyoza_deluxe');
+            for (let hi = 0; hi < (hero.hero_gyoza || 0); hi++) prevBag.push('hero_gyoza');
             for (let ri = 0; ri < (hero.rainbow_gyoza || 0); ri++) prevBag.push('rainbow_gyoza');
             for (let si = 0; si < (hero.nijou_sword || 0); si++) prevBag.push('nijou_sword');
             shared.player = {
@@ -3480,6 +3530,13 @@
         }
       }
 
+      if (loaded && loaded.hero) {
+        hero = { ...hero, ...loaded.hero };
+        if (typeof loaded.currentEnemyIdx === 'number' && ENEMIES[loaded.currentEnemyIdx]) {
+          currentEnemyIdx = loaded.currentEnemyIdx;
+        }
+      }
+
       // ダンジョンからのエンカウント情報（sou_rpg_shared_state_v1）を読み込む
       const sharedStore = getExternalBridgeStorage();
       if (sharedStore) {
@@ -3490,8 +3547,12 @@
             if (shared) {
               const sItems = shared.items || {};
               const sBag = (shared.player && Array.isArray(shared.player.bag)) ? shared.player.bag : [];
+              const gdCount = Math.max(Number(sItems.gyoza_deluxe) || 0, sBag.filter(x => x === 'gyoza_deluxe').length);
+              const hgCount = Math.max(Number(sItems.hero_gyoza) || 0, sBag.filter(x => x === 'hero_gyoza').length);
               const rgCount = Math.max(Number(sItems.rainbow_gyoza) || 0, sBag.filter(x => x === 'rainbow_gyoza').length);
               const nsCount = Math.max(Number(sItems.nijou_sword) || 0, sBag.filter(x => x === 'nijou_sword').length);
+              hero.gyoza_deluxe = gdCount;
+              hero.hero_gyoza = hgCount;
               hero.rainbow_gyoza = rgCount;
               hero.nijou_sword = nsCount;
             }
@@ -3502,13 +3563,6 @@
             }
           }
         } catch (_) {}
-      }
-
-      if (loaded && loaded.hero) {
-        hero = { ...hero, ...loaded.hero };
-        if (typeof loaded.currentEnemyIdx === 'number' && ENEMIES[loaded.currentEnemyIdx]) {
-          currentEnemyIdx = loaded.currentEnemyIdx;
-        }
       }
 
       try {
@@ -3772,8 +3826,26 @@
       const keywords = Array.isArray(enemy.unitKeywords) ? enemy.unitKeywords : [];
       let sourcePool = QUIZ_BANK;
 
+      // 0. 問題IDの範囲指定（SOC_066以降 / SCI_081以降など）があれば優先して絞り込む
+      if (enemy.minIdPrefix && typeof enemy.minIdNum === 'number') {
+        const prefixUpper = enemy.minIdPrefix.toUpperCase();
+        const byIdRange = QUIZ_BANK.filter(q => {
+          if (!q.id) return false;
+          const up = String(q.id).toUpperCase();
+          if (!up.startsWith(prefixUpper)) return false;
+          const m = up.slice(prefixUpper.length).match(/^(\d+)/);
+          return m ? parseInt(m[1], 10) >= enemy.minIdNum : false;
+        });
+        if (byIdRange.length > 0) {
+          sourcePool = byIdRange;
+        } else if (enemy.subject) {
+          const bySubj = QUIZ_BANK.filter(q =>
+            q.subject === enemy.subject || (q.category && q.category.startsWith(enemy.subject))
+          );
+          if (bySubj.length > 0) sourcePool = bySubj;
+        }
       // 1. キーワード（地図記号など）に一致する問題があれば優先して絞り込む
-      if (keywords.length > 0) {
+      } else if (keywords.length > 0) {
         const matched = QUIZ_BANK.filter(q =>
           keywords.some(kw => (q.category && q.category.includes(kw)))
         );
@@ -4069,18 +4141,26 @@
       if (footer) footer.style.display = 'flex';
 
       const gQty = document.getElementById('modal-gyoza-qty');
+      const gdQty = document.getElementById('modal-gyoza-deluxe-qty');
+      const hgQty = document.getElementById('modal-hero-gyoza-qty');
       const bQty = document.getElementById('modal-bomb-qty');
       const rQty = document.getElementById('modal-rainbow-qty');
       const sQty = document.getElementById('modal-sword-qty');
       const gBtn = document.getElementById('btn-use-gyoza');
+      const gdBtn = document.getElementById('btn-use-gyoza-deluxe');
+      const hgBtn = document.getElementById('btn-use-hero-gyoza');
       const bBtn = document.getElementById('btn-use-bomb');
       const rBtn = document.getElementById('btn-use-rainbow');
       const sBtn = document.getElementById('btn-use-sword');
       if (gQty) gQty.textContent = `×${hero.gyoza}`;
+      if (gdQty) gdQty.textContent = `×${hero.gyoza_deluxe || 0}`;
+      if (hgQty) hgQty.textContent = `×${hero.hero_gyoza || 0}`;
       if (bQty) bQty.textContent = `×${hero.bomb}`;
       if (rQty) rQty.textContent = `×${hero.rainbow_gyoza || 0}`;
       if (sQty) sQty.textContent = `×${hero.nijou_sword || 0}`;
       if (gBtn) gBtn.disabled = hero.gyoza <= 0 || hero.hp >= hero.maxHp;
+      if (gdBtn) gdBtn.disabled = (hero.gyoza_deluxe || 0) <= 0 || hero.hp >= hero.maxHp;
+      if (hgBtn) hgBtn.disabled = (hero.hero_gyoza || 0) <= 0 || hero.hp >= hero.maxHp;
       if (bBtn) bBtn.disabled = hero.bomb <= 0;
       if (rBtn) rBtn.disabled = (hero.rainbow_gyoza || 0) <= 0 || hero.hp >= hero.maxHp;
       if (sBtn) sBtn.disabled = (hero.nijou_sword || 0) <= 0;
@@ -4120,11 +4200,56 @@
       }
     }
 
+    async function useGyozaDeluxe() {
+      if ((hero.gyoza_deluxe || 0) <= 0 || hero.hp >= hero.maxHp) return;
+      hero.gyoza_deluxe -= 1;
+      const prevHp = hero.hp;
+      hero.hp = Math.min(hero.maxHp, hero.hp + 55);
+      const healed = hero.hp - prevHp;
+      updateHUD();
+      await persistGameState();
+
+      const modal = document.getElementById('item-modal');
+      if (modal) modal.classList.remove('is-open');
+
+      AudioEngine.sfxHeal();
+      triggerFlash('flash-heal');
+      spawnDamagePopup('hero', `+${healed}`, 'is-heal');
+      setLog(`✨ 特製パリパリぎょうざを たべた！ HPが ${healed} 回復した！`);
+
+      if (battleState.phase === 'ITEM') {
+        resumeTimer();
+      }
+    }
+
+    async function useHeroGyoza() {
+      if ((hero.hero_gyoza || 0) <= 0 || hero.hp >= hero.maxHp) return;
+      hero.hero_gyoza -= 1;
+      const prevHp = hero.hp;
+      hero.hp = Math.min(hero.maxHp, hero.hp + 100);
+      const healed = hero.hp - prevHp;
+      updateHUD();
+      await persistGameState();
+
+      const modal = document.getElementById('item-modal');
+      if (modal) modal.classList.remove('is-open');
+
+      AudioEngine.sfxHeal();
+      triggerFlash('flash-heal');
+      spawnDamagePopup('hero', `+${healed}`, 'is-heal');
+      setLog(`👑 ゆうしゃのぎょうざを たべた！ HPが ${healed} 回復した！`);
+
+      if (battleState.phase === 'ITEM') {
+        resumeTimer();
+      }
+    }
+
     async function useRainbowGyoza() {
       if ((hero.rainbow_gyoza || 0) <= 0 || hero.hp >= hero.maxHp) return;
       hero.rainbow_gyoza -= 1;
       const prevHp = hero.hp;
-      hero.hp = Math.min(hero.maxHp, hero.hp + 300);
+      const healAmount = Math.max(1, Math.round(hero.maxHp * 0.5));
+      hero.hp = Math.min(hero.maxHp, hero.hp + healAmount);
       const healed = hero.hp - prevHp;
       updateHUD();
       await persistGameState();

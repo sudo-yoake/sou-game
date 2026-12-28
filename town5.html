@@ -1568,6 +1568,7 @@
             gyoza: 2,
             bomb: 1,
             star: 0,
+            rainbow_gyoza: 0,
             nijou_sword: 0
           },
           flags: {
@@ -1670,6 +1671,16 @@
         if (!mirrorObj.player) {
           mirrorObj.player = {};
         }
+        var syncedBag = Array.isArray(mirrorObj.player.bag)
+          ? mirrorObj.player.bag.filter(function (x) {
+              return x !== 'gyoza' && x !== 'bomb' && x !== 'rainbow_gyoza' && x !== 'nijou_sword';
+            })
+          : [];
+        for (var gi = 0; gi < (gameState.items.gyoza || 0); gi++) syncedBag.push('gyoza');
+        for (var bi = 0; bi < (gameState.items.bomb || 0); bi++) syncedBag.push('bomb');
+        for (var ri = 0; ri < (gameState.items.rainbow_gyoza || 0); ri++) syncedBag.push('rainbow_gyoza');
+        for (var si = 0; si < (gameState.items.nijou_sword || 0); si++) syncedBag.push('nijou_sword');
+
         mirrorObj.player = Object.assign({}, mirrorObj.player, {
           name: gameState.name || 'ソウ',
           lv: gameState.lv,
@@ -1679,7 +1690,8 @@
           exp: gameState.exp,
           nextExp: gameState.nextExp,
           gold: gameState.gold,
-          lastTown: '星見のとりで'
+          lastTown: '星見のとりで',
+          bag: syncedBag
         });
 
         writeLocalMirror(mirrorObj);
@@ -2331,6 +2343,53 @@
       }
       window.goToNextTownWarp = goToNextTownWarp;
 
+      // Evil Aura Warp (bottom-leftmost reachable tile) -> Lv+10 & jump to next dungeon boss floor
+      var EVIL_WARP_X = 6;
+      var EVIL_WARP_Y = 24;
+      var EVIL_WARP_DUNGEON = 'dungeon5.html';
+      var EVIL_WARP_FLOOR = 40;
+
+      async function goToBossFloorWarp() {
+        closeDialogue();
+        playSfx('warp');
+        for (var li = 0; li < 10; li++) {
+          gameState.lv += 1;
+          gameState.maxHp += 10;
+          gameState.hp = gameState.maxHp;
+          gameState.atk += 4;
+          gameState.nextExp = Math.round(gameState.nextExp * 1.45);
+        }
+        gameState.exp = 0;
+        addLog('邪悪な気に吸い込まれた！ レベルが10上がり、B' + EVIL_WARP_FLOOR + 'F へ飛ばされる……', 'is-brass');
+        gameState.playerPos = { x: 15, y: 18, dir: 'down' };
+        gameState.lastTownFile = 'town5.html';
+        gameState.lastTown = '星見のとりで';
+        gameState.targetFile = EVIL_WARP_DUNGEON;
+        gameState.locationType = 'dungeon';
+        gameState.locationName = 'ダンジョン 地下' + EVIL_WARP_FLOOR + '階';
+        gameState.dungeonFloor = EVIL_WARP_FLOOR;
+        gameState.dungeon = { floor: EVIL_WARP_FLOOR };
+        await saveState();
+        updateHud();
+
+        if (window.location.protocol === 'file:') {
+          window.location.href = EVIL_WARP_DUNGEON;
+          return;
+        }
+        try {
+          var res = await fetch(EVIL_WARP_DUNGEON, { method: 'HEAD' });
+          if (res.ok) {
+            window.location.href = EVIL_WARP_DUNGEON;
+            return;
+          }
+        } catch (e) {}
+        showDialogue('邪悪な気', '中ボス階ワープ',
+          'レベルが10上がった！（現在 Lv.' + gameState.lv + '）\n同じフォルダに ' + EVIL_WARP_DUNGEON + ' を配置すると自動で地下' + EVIL_WARP_FLOOR + '階へ遷移します。',
+          [{ label: 'わかった！', action: closeDialogue }]
+        );
+      }
+      window.goToBossFloorWarp = goToBossFloorWarp;
+
       function openBagModal() {
         stopHoldMove();
         uiState.activeOverlay = 'bag';
@@ -2540,6 +2599,23 @@
         if (isOverlayOpen()) return;
 
         var p = gameState.playerPos;
+        if (p.x === EVIL_WARP_X && p.y === EVIL_WARP_Y) {
+          playSfx('warp');
+          showDialogue('邪悪な気', '底知れぬ闇の誘い',
+            '邪悪な気が呼んでいる。力を得る代わりに吸い込まれるがいいか？',
+            [
+              {
+                label: 'はい',
+                action: function () { goToBossFloorWarp(); }
+              },
+              {
+                label: 'いいえ',
+                action: closeDialogue
+              }
+            ]
+          );
+          return;
+        }
         if (p.x === DEV_WARP_X && p.y === DEV_WARP_Y) {
           playSfx('warp');
           showDialogue('時空のゆがみ', '制作者用デバッグワープ',

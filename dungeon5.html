@@ -1162,6 +1162,24 @@
     </div>
   </div>
 
+  <!-- MODAL: ARES (旅の勇者アレス) -->
+  <div id="modal-ares" class="overlay-backdrop" role="dialog" aria-modal="true" aria-labelledby="ares-modal-title">
+    <div class="rpg-window overlay-dialog">
+      <div class="dialog-header">
+        <span id="ares-modal-title">🧭 旅の勇者アレス</span>
+      </div>
+      <p id="ares-modal-desc" class="dialog-text"></p>
+      <div class="dialog-actions">
+        <button type="button" class="btn-primary" onclick="confirmAresReturnToTown()">
+          はい（近くの町へ帰る）
+        </button>
+        <button type="button" class="btn-secondary" onclick="closeAllModals()">
+          いいえ（このまま挑む）
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- MODAL 6: TITLE EXIT CONFIRMATION -->
   <div id="modal-title-exit" class="overlay-backdrop" role="dialog" aria-modal="true" aria-labelledby="exit-modal-title">
     <div class="rpg-window overlay-dialog">
@@ -1267,7 +1285,7 @@
         name: `にじいろのぎょうざ`,
         kind: `heal`,
         power: 300,
-        desc: `七色に輝く究極のぎょうざ！ HPを300回復する。（バトルでも使用可能）`
+        desc: `七色に輝く究極のぎょうざ！ 最大HPの半分（50%）を回復する。（バトルでも使用可能）`
       },
       nijou_sword: {
         id: `nijou_sword`,
@@ -1340,10 +1358,11 @@
         },
         {
           id: `circuit_phantom`,
-          name: `サーキット亡霊`,
+          name: `サイエンス亡霊`,
           subject: `理科`,
-          topic: `回路・豆電球・電流`,
-          unitKeywords: [`回路`, `豆電球`, `電流`],
+          topic: `理科 SCI_081以降`,
+          unitKeywords: [],
+          minIdNum: 81,
           baseHp: 92,
           baseAtk: 21,
           baseExp: 78,
@@ -1352,14 +1371,15 @@
           speed: 1,
           aiMode: `chase`,
           phaseWalls: true,
-          desc: `壁をすり抜けて迫る電子亡霊！ 回路・電流クイズを出題。`
+          desc: `壁をすり抜けて迫る電子亡霊！ 理科（SCI_081以降）からランダム出題。`
         },
         {
           id: `pulse_runner`,
           name: `パルスランナー`,
           subject: `社会`,
-          topic: `関東・川・人口`,
-          unitKeywords: [`関東`, `川`, `人口`],
+          topic: `社会 SOC_066以降`,
+          unitKeywords: [],
+          minIdNum: 66,
           baseHp: 84,
           baseAtk: 20,
           baseExp: 74,
@@ -1367,7 +1387,7 @@
           shape: `bot`,
           speed: 2,
           aiMode: `chase`,
-          desc: `2倍速で駆け抜ける高速ドロイド！ 関東・川・人口クイズを出題。`
+          desc: `2倍速で駆け抜ける高速ドロイド！ 社会（SOC_066以降）からランダム出題。`
         }
       ],
       2: [
@@ -1407,8 +1427,9 @@
           id: `quantum_golem`,
           name: `クオンタムゴーレム`,
           subject: `理科`,
-          topic: `花・種子・冬越し`,
-          unitKeywords: [`花`, `種子`, `冬越し`],
+          topic: `理科 SCI_081以降`,
+          unitKeywords: [],
+          minIdNum: 81,
           baseHp: 145,
           baseAtk: 30,
           baseExp: 120,
@@ -1416,14 +1437,15 @@
           shape: `golem`,
           speed: 1,
           aiMode: `random`,
-          desc: `ランダムに移動する重装甲機！ 花・種子・冬越しクイズを出題。`
+          desc: `ランダムに移動する重装甲機！ 理科（SCI_081以降）からランダム出題。`
         },
         {
           id: `cyber_sphinx`,
           name: `サイバースフィンクス`,
           subject: `社会`,
-          topic: `山脈・海流・沖縄`,
-          unitKeywords: [`山脈`, `海流`, `沖縄`],
+          topic: `社会 SOC_066以降`,
+          unitKeywords: [],
+          minIdNum: 66,
           baseHp: 120,
           baseAtk: 26,
           baseExp: 102,
@@ -1431,7 +1453,7 @@
           shape: `sphinx`,
           speed: 1,
           aiMode: `chase`,
-          desc: `山脈・海流・沖縄の知識を試す電脳の守護獣。`
+          desc: `社会（SOC_066以降）の知識をランダムで試す電脳の守護獣。`
         }
       ]
     };
@@ -1468,6 +1490,7 @@
         rooms: [],
         stairs: { x: 0, y: 0 },
         returnGate: null, // { x, y } on every 10th floor
+        npc: null,
         items: [],    // { id, x, y }
         traps: [],    // { type: 'log'|'sleep', name, x, y, revealed }
         enemies: []   // { uid, defId, name, subject, topic, hp, maxHp, atk, exp, x, y, color, shape, desc }
@@ -1587,6 +1610,7 @@
           rooms: gameState.dungeon.rooms,
           stairs: gameState.dungeon.stairs,
           returnGate: gameState.dungeon.returnGate,
+          npc: gameState.dungeon.npc || null,
           items: gameState.dungeon.items,
           traps: gameState.dungeon.traps || [],
           enemies: gameState.dungeon.enemies
@@ -2146,6 +2170,7 @@
         rooms: rooms,
         stairs: stairs,
         returnGate: returnGate,
+        npc: floor === 40 ? { id: `ares`, name: `旅の勇者アレス`, x: Math.min(GRID_W - 2, startRoom.cx + 1), y: startRoom.cy } : null,
         items: items,
         traps: traps,
         enemies: enemies
@@ -2359,6 +2384,12 @@
 
       const nx = d.x + dx;
       const ny = d.y + dy;
+
+      if (d.npc && d.npc.x === nx && d.npc.y === ny) {
+        stopDash();
+        openAresModal();
+        return false;
+      }
 
       const enemyAhead = findEnemyAt(nx, ny);
       if (enemyAhead) {
@@ -2818,6 +2849,14 @@
         return;
       }
 
+      if (d.npc && (
+        (d.npc.x === d.x + d.dirX && d.npc.y === d.y + d.dirY) ||
+        Math.max(Math.abs(d.npc.x - d.x), Math.abs(d.npc.y - d.y)) <= 1
+      )) {
+        openAresModal();
+        return;
+      }
+
       const aheadEnemy = findEnemyAt(d.x + d.dirX, d.y + d.dirY);
       if (aheadEnemy) {
         triggerBattleEncounter(aheadEnemy);
@@ -3038,7 +3077,8 @@
 
       if (def.kind === `heal`) {
         const before = p.hp;
-        p.hp = Math.min(p.maxHp, p.hp + def.power);
+        const healAmt = itemId === `rainbow_gyoza` ? Math.max(1, Math.round(p.maxHp * 0.5)) : def.power;
+        p.hp = Math.min(p.maxHp, p.hp + healAmt);
         playSfx(`heal`);
         addLog(`「${def.name}」を食べた！ HPが ${p.hp - before} 回復した！`);
       } else if (def.kind === `buff`) {
@@ -3574,6 +3614,76 @@
         return { wall: c.b3Wall, wallTop: c.b3WallTop, floor: c.b3Floor, floorAlt: c.b3FloorAlt, decor: c.b3Glyph };
       }
       return { wall: c.b1Wall, wallTop: c.b1WallTop, floor: c.b1Floor, floorAlt: c.b1FloorAlt, decor: c.b1WallTop };
+    }
+
+    function openAresModal() {
+      stopDash();
+      const descEl = document.getElementById(`ares-modal-desc`);
+      if (descEl) {
+        descEl.innerHTML = `ここまでたどり着いたか、ソウ。この先の『電脳守護神・ゼロ』は今までで最強の相手だ。\n帰るのも勇気だ。星見のとりでへ戻って、アイテムやレベルを万全にしてから決戦に挑まないか？\n私と一緒に近くの砦へ帰るか？`.replace(/\n/g, `<br>`);
+      }
+      openModal(`modal-ares`);
+    }
+
+    async function confirmAresReturnToTown() {
+      closeAllModals();
+      gameState.player.hp = gameState.player.maxHp;
+      gameState.player.lastTown = `星見のとりで`;
+      await saveSharedState({
+        handoffTarget: `town5.html`,
+        handoffReason: `ares_return`,
+        locationType: `town`,
+        locationName: `星見のとりで`,
+        dungeonFloor: 0,
+        targetFile: `town5.html`,
+        lastTownFile: `town5.html`,
+        dungeon: null
+      });
+      window.location.href = `town5.html`;
+    }
+
+    function drawAresSprite(ctx, px, py, tick) {
+      const bob = Math.sin(tick * 0.14) > 0 ? -1 : 0;
+      ctx.fillStyle = `rgba(0, 0, 0, 0.45)`;
+      ctx.beginPath();
+      ctx.ellipse(px + 20, py + 34, 10, 4, 0, 0, Math.PI * 2);
+      ctx.fill();
+      // Cape
+      ctx.fillStyle = `#c94c4c`;
+      ctx.fillRect(px + 9, py + 19 + bob, 4, 12);
+      // Tunic
+      ctx.fillStyle = `#2d8a68`;
+      ctx.fillRect(px + 12, py + 19 + bob, 16, 13);
+      // Gold trim
+      ctx.fillStyle = `#ffd447`;
+      ctx.fillRect(px + 13, py + 19 + bob, 14, 4);
+      // Sword
+      ctx.fillStyle = `#e6f2ff`;
+      ctx.fillRect(px + 29, py + 10 + bob, 3, 12);
+      ctx.fillStyle = `#ffd447`;
+      ctx.fillRect(px + 27, py + 21 + bob, 7, 2);
+      // Head
+      ctx.fillStyle = `#f5cfa6`;
+      ctx.fillRect(px + 13, py + 8 + bob, 14, 10);
+      // Hair & headband
+      ctx.fillStyle = `#d98a36`;
+      ctx.fillRect(px + 12, py + 5 + bob, 16, 5);
+      ctx.fillStyle = `#e05252`;
+      ctx.fillRect(px + 12, py + 9 + bob, 16, 2);
+      // Eyes
+      ctx.fillStyle = `#0a101d`;
+      ctx.fillRect(px + 16, py + 12 + bob, 2, 3);
+      ctx.fillRect(px + 22, py + 12 + bob, 2, 3);
+      // Badge
+      ctx.fillStyle = `#0a101d`;
+      ctx.fillRect(px + 12, py - 8 + bob, 16, 11);
+      ctx.strokeStyle = `#7cc4e8`;
+      ctx.lineWidth = 1;
+      ctx.strokeRect(px + 12, py - 8 + bob, 16, 11);
+      ctx.fillStyle = `#7cc4e8`;
+      ctx.font = `bold 9px sans-serif`;
+      ctx.textAlign = `center`;
+      ctx.fillText(`戻`, px + 20, py + 1 + bob);
     }
 
     function drawSouSprite(ctx, px, py, tick) {
@@ -4287,6 +4397,11 @@
             if (idx !== -1) {
               drawItemSprite(ctx, d.items[idx].id, px, py, tick);
             }
+          }
+
+          // Ares NPC (boss floor)
+          if (d.npc && d.npc.x === tx && d.npc.y === ty && (visNow || d.mapRevealed)) {
+            drawAresSprite(ctx, px, py, tick);
           }
 
           // Enemies (wall-phasing ghosts remain visible inside walls)
