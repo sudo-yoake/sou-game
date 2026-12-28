@@ -13,76 +13,77 @@
     :root {
       color-scheme: dark;
 
-      /* Dawn Garage Plaza: Indigo Night fading to Golden Sunrise, Crimson & Pale Morning Blue */
-      --background: #101629;
-      --surface-container-low: #191f38;
-      --surface-container: #222645;
-      --surface-container-high: #2e3258;
+      /* Industrial Dawn Garage: Carbon Steel, Welding Amber, Hazard Gold & Plasma Cyan */
+      --background: #0c0f16;
+      --surface-container-low: #131824;
+      --surface-container: #1a2030;
+      --surface-container-high: #232b40;
 
-      --on-surface: #fff6e8;
-      --on-surface-variant: #d4c4b8;
+      --on-surface: #f7f3eb;
+      --on-surface-variant: #b8c0d4;
 
-      --outline: #8f6578;
-      --outline-variant: #4a3954;
+      --outline: #526080;
+      --outline-variant: #2c354d;
 
-      --primary: #ffba52;
-      --on-primary: #1a0f08;
-      --primary-container: #3d281c;
-      --on-primary-container: #ffe9be;
-      --secondary: #a87582;
-      --tertiary: #8cdfff;
-      --error: #ff5e6c;
+      --primary: #ff9e1b;
+      --on-primary: #140c02;
+      --primary-container: #38250b;
+      --on-primary-container: #ffdf9e;
+      --secondary: #687899;
+      --tertiary: #38e8ff;
+      --error: #ff4757;
       --on-error: #1f060a;
 
       --font-headline: 'Noto Sans JP', 'EB Garamond', serif;
       --font-body: 'Noto Sans JP', 'Plus Jakarta Sans', sans-serif;
       --font-label: 'JetBrains Mono', 'Noto Sans JP', monospace;
 
-      --rounded: 0.375rem;
-      --rounded-lg: 0.75rem;
+      --rounded: 0.25rem;
+      --rounded-lg: 0.5rem;
       --rounded-full: 9999px;
 
       --hairline: 1px solid var(--outline-variant);
       --hairline-strong: 1px solid var(--outline);
-      --panel-highlight: inset 0 1px 0 rgba(255, 243, 224, 0.08);
-      --brass-glow: radial-gradient(circle at 50% 0%, rgba(255, 190, 85, 0.16), transparent 55%);
-      --heading-tracking: 0.02em;
-      --label-tracking: 0.04em;
+      --panel-highlight: inset 0 1px 0 rgba(255, 224, 150, 0.08);
+      --brass-glow: radial-gradient(circle at 50% 0%, rgba(255, 158, 27, 0.16), transparent 55%),
+                    radial-gradient(circle at 85% 90%, rgba(56, 232, 255, 0.08), transparent 45%);
+      --heading-tracking: 0.03em;
+      --label-tracking: 0.06em;
       --sky-tint: color-mix(in srgb, var(--tertiary) 14%, transparent);
       --brass-tint: color-mix(in srgb, var(--primary) 18%, transparent);
 
-      /* Harbor RPG Window (Deep Navy & Lantern Gold Frame) */
-      --rpg-blue-top: #18365c;
-      --rpg-blue-bottom: #0b192e;
-      --rpg-border-outer: #f5dfb0;
-      --rpg-border-inner: #4f85b8;
-      --rpg-shadow: rgba(4, 10, 20, 0.82);
-      --overlay-backdrop: rgba(6, 12, 22, 0.82);
+      /* Garage Steel-Frame RPG Window */
+      --rpg-blue-top: #1c2436;
+      --rpg-blue-bottom: #0d121c;
+      --rpg-border-outer: #ffbe4f;
+      --rpg-border-inner: #3e4e70;
+      --rpg-shadow: rgba(0, 0, 0, 0.85);
+      --overlay-backdrop: rgba(6, 9, 15, 0.86);
 
-      /* Dawn Garage Plaza Canvas Tokens - Sunrise Indigo, Warm Amber & Morning Sky */
-      --town-grass: #1d2842;
-      --town-grass-alt: #253252;
-      --town-flower-a: #ff8c7a;
-      --town-flower-b: #ffcf6e;
-      --town-path: #5c4b52;
-      --town-path-edge: #3d3138;
-      --town-stone-wall: #584a63;
-      --town-stone-top: #a38896;
-      --town-roof-academy: #7a3548;
-      --town-roof-trim: #ffba52;
-      --town-roof-house: #4f3b63;
-      --town-wall-house: #f0dfd5;
-      --town-window-glow: #ffd475;
-      --town-door: #6e3d28;
-      --town-water: #19385e;
-      --town-water-shine: #9ee6ff;
-      --town-bridge: #9c7456;
-      --town-tree-dark: #192238;
-      --town-tree-mid: #283657;
-      --town-tree-light: #435782;
-      --town-portal-core: #8cdfff;
-      --town-portal-ring: #ffba52;
-      --town-cauldron: #ff9f43;
+      /* Dawn Garage Canvas Tokens */
+      --town-grass: #1c222e;
+      --town-grass-alt: #222938;
+      --town-flower-a: #ff9e1b;
+      --town-flower-b: #38e8ff;
+      --town-path: #343d4f;
+      --town-path-edge: #1e2430;
+      --town-stone-wall: #2b3242;
+      --town-stone-top: #586580;
+      --town-roof-academy: #6e2d39;
+      --town-roof-trim: #ff9e1b;
+      --town-roof-house: #333f59;
+      --town-wall-house: #4f5b73;
+      --town-window-glow: #ffcb47;
+      --town-door: #454d5e;
+      --town-water: #122436;
+      --town-water-shine: #38e8ff;
+      --town-bridge: #4c566b;
+      --town-tree-dark: #161b26;
+      --town-tree-mid: #283145;
+      --town-tree-light: #4a556e;
+      --town-portal-core: #38e8ff;
+      --town-portal-ring: #ff9e1b;
+      --town-cauldron: #ff9e1b;
 
       --hero-hair: #38231a;
       --hero-skin: #f5cfa6;
@@ -98,9 +99,9 @@
       --npc-knight-armor: #9fb8d1;
       --npc-cat: #222636;
 
-      --positive: #52d19c;
-      --warning: #ffbe55;
-      --focus: #ffbe55;
+      --positive: #38d9a9;
+      --warning: #ff9e1b;
+      --focus: #ff9e1b;
       --danger-tint: color-mix(in srgb, var(--error) 16%, transparent);
       --positive-tint: color-mix(in srgb, var(--positive) 14%, transparent);
 
@@ -173,7 +174,8 @@
     .hero-header {
       background-color: var(--background);
       background-image: var(--brass-glow);
-      border-bottom: var(--hairline);
+      border-top: 4px solid var(--primary);
+      border-bottom: 2px solid var(--outline-variant);
       padding: var(--space-sm) var(--space-lg);
     }
 
@@ -347,7 +349,8 @@
 
     .screen-card {
       background: var(--surface-container-low);
-      border: var(--hairline-strong);
+      border: 2px solid var(--outline);
+      box-shadow: 0 0 0 1px rgba(255, 158, 27, 0.2), 0 12px 32px rgba(0, 0, 0, 0.6);
       border-radius: var(--rounded-lg);
       overflow: hidden;
       position: relative;
@@ -2552,8 +2555,8 @@
         }
         if (ch === 'F') {
           playSfx('confirm');
-          showDialogue('星見の石壇と天体望遠鏡', '星見のとりでのシンボル',
-            `夜空へ伸びる天体望遠鏡と、古代の星明かりを映す石壇が静かに輝いている。`,
+          showDialogue('中央アークリアクター', '夜明けのガレージ広場の心臓部',
+            `お父さんが魔王の結界を食い止めている、巨大なエネルギーコアが力強く回転している！`,
             [{ label: '頼もしいな', action: closeDialogue }]
           );
           return true;
@@ -2838,183 +2841,209 @@
       function drawTile(ctx, ch, px, py, tx, ty, t) {
         var hash = (tx * 73 + ty * 37) & 7;
 
-        // Harbor blue-slate base stone plaza
+        // Concrete garage bay floor with subtle plate seams
         ctx.fillStyle = (tx + ty) % 2 === 0 ? PAL.grass : PAL.grassAlt;
         ctx.fillRect(px, py, TILE_PX, TILE_PX);
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.03)';
+        ctx.lineWidth = 1;
+        ctx.strokeRect(px + 0.5, py + 0.5, TILE_PX - 1, TILE_PX - 1);
 
         if (ch === '.') {
           if (hash === 0 || hash === 3) {
+            // Subtle floor rivets / plate bolts
             ctx.fillStyle = PAL.pathEdge;
-            ctx.fillRect(px + 8, py + 12, 10, 2);
-            ctx.fillRect(px + 22, py + 28, 10, 2);
+            ctx.fillRect(px + 4, py + 4, 2, 2);
+            ctx.fillRect(px + 34, py + 4, 2, 2);
+            ctx.fillRect(px + 4, py + 34, 2, 2);
+            ctx.fillRect(px + 34, py + 34, 2, 2);
           }
         } else if (ch === ',') {
-          // Sea-breeze lantern-lit stone tiles
-          ctx.fillStyle = PAL.pathEdge;
-          ctx.fillRect(px + 4, py + 4, TILE_PX - 8, TILE_PX - 8);
+          // Hazard caution zone tile with glowing floor beacon
+          ctx.fillStyle = '#262124';
+          ctx.fillRect(px + 2, py + 2, TILE_PX - 4, TILE_PX - 4);
+          ctx.fillStyle = '#ff9e1b';
+          ctx.fillRect(px + 2, py + 2, 8, 3);
+          ctx.fillRect(px + 18, py + 2, 8, 3);
+          ctx.fillRect(px + 30, py + 2, 8, 3);
+          ctx.fillRect(px + 2, py + 35, 8, 3);
+          ctx.fillRect(px + 18, py + 35, 8, 3);
+          ctx.fillRect(px + 30, py + 35, 8, 3);
           ctx.fillStyle = hash % 2 === 0 ? PAL.flowerA : PAL.flowerB;
-          ctx.fillRect(px + 10, py + 10, 4, 4);
-          ctx.fillRect(px + 26, py + 24, 4, 4);
-          ctx.fillStyle = PAL.ivory;
-          ctx.fillRect(px + 11, py + 11, 2, 2);
-          ctx.fillRect(px + 27, py + 25, 2, 2);
+          ctx.globalAlpha = 0.45 + 0.35 * Math.sin(t * 3 + tx);
+          ctx.fillRect(px + 16, py + 16, 8, 8);
+          ctx.globalAlpha = 1;
         } else if (ch === '=') {
-          // Blue cobblestone street
+          // Heavy-duty tarmac road / garage drive lane with amber dash markings
           ctx.fillStyle = PAL.path;
           ctx.fillRect(px, py, TILE_PX, TILE_PX);
           ctx.fillStyle = PAL.pathEdge;
-          ctx.fillRect(px, py + 19, TILE_PX, 2);
-          ctx.fillRect(px + ((ty % 2) * 20), py, 2, 20);
-          ctx.fillRect(px + (((ty + 1) % 2) * 20), py + 20, 2, 20);
+          ctx.fillRect(px, py + 38, TILE_PX, 2);
+          ctx.fillRect(px + 38, py, 2, TILE_PX);
+          if ((tx + ty) % 3 === 0) {
+            ctx.fillStyle = 'rgba(255, 190, 79, 0.28)';
+            ctx.fillRect(px + 14, py + 18, 12, 4);
+          }
         } else if (ch === 'H') {
-          // Wooden harbor pier / bridge over water
+          // Steel grated catwalk bridge with yellow hazard side rails
           ctx.fillStyle = PAL.water;
           ctx.fillRect(px, py, TILE_PX, TILE_PX);
           ctx.fillStyle = PAL.bridge;
-          ctx.fillRect(px, py + 2, TILE_PX, TILE_PX - 4);
-          ctx.fillStyle = PAL.pathEdge;
-          for (var b = 4; b < TILE_PX; b += 8) {
-            ctx.fillRect(px + b, py + 2, 2, TILE_PX - 4);
+          ctx.fillRect(px, py + 3, TILE_PX, TILE_PX - 6);
+          ctx.fillStyle = '#252b38';
+          for (var b = 4; b < TILE_PX; b += 6) {
+            ctx.fillRect(px + b, py + 6, 3, TILE_PX - 12);
           }
-          ctx.fillStyle = PAL.roofTrim;
-          ctx.fillRect(px, py + 2, TILE_PX, 3);
-          ctx.fillRect(px, py + TILE_PX - 5, TILE_PX, 3);
+          // Yellow hazard rails
+          ctx.fillStyle = '#ff9e1b';
+          ctx.fillRect(px, py + 1, TILE_PX, 4);
+          ctx.fillRect(px, py + TILE_PX - 5, TILE_PX, 4);
         } else if (ch === '~') {
-          // Animated night harbor sea
+          // Coolant / energy conduit moat with pulsing cyan lines
           ctx.fillStyle = PAL.water;
           ctx.fillRect(px, py, TILE_PX, TILE_PX);
-          var waveOff = Math.sin(t * 2.0 + tx * 0.8 + ty * 0.4) * 3;
+          var waveOff = Math.sin(t * 2.6 + tx * 0.9) * 4;
           ctx.fillStyle = PAL.waterShine;
-          ctx.globalAlpha = 0.4;
-          ctx.fillRect(px + 6 + waveOff, py + 10, 14, 3);
-          ctx.fillRect(px + 18 - waveOff, py + 26, 12, 3);
+          ctx.globalAlpha = 0.28;
+          ctx.fillRect(px + 4 + waveOff, py + 12, 18, 3);
+          ctx.fillRect(px + 14 - waveOff, py + 26, 16, 2);
           ctx.globalAlpha = 1;
         } else if (ch === 'T') {
-          // Harbor mooring bollards & iron fence posts
-          ctx.fillStyle = PAL.stoneWall;
-          ctx.fillRect(px + 10, py + 16, 20, 18);
+          // Steel oil drums & heavy garage I-beam pillar
+          ctx.fillStyle = PAL.treeDark;
+          ctx.fillRect(px + 6, py + 8, 28, 28);
           ctx.fillStyle = PAL.stoneTop;
-          ctx.fillRect(px + 12, py + 10, 16, 8);
-          ctx.fillStyle = PAL.roofTrim;
-          ctx.fillRect(px + 14, py + 8, 12, 3);
+          ctx.fillRect(px + 8, py + 4, 24, 20);
+          ctx.fillStyle = '#ff9e1b';
+          ctx.fillRect(px + 8, py + 12, 24, 4);
+          ctx.fillStyle = '#1b202b';
+          ctx.fillRect(px + 12, py + 6, 16, 4);
         } else if (ch === '#') {
-          // Stone pier wall
+          // Reinforced bunker blast wall with corner rivets
           ctx.fillStyle = PAL.stoneWall;
           ctx.fillRect(px, py, TILE_PX, TILE_PX);
           ctx.fillStyle = PAL.stoneTop;
-          ctx.fillRect(px + 2, py + 2, 16, 14);
-          ctx.fillRect(px + 22, py + 2, 16, 14);
-          ctx.fillRect(px + 10, py + 20, 18, 16);
+          ctx.fillRect(px + 2, py + 2, TILE_PX - 4, 14);
+          ctx.fillStyle = '#161b26';
+          ctx.fillRect(px + 2, py + 18, TILE_PX - 4, 3);
+          ctx.fillStyle = '#ff9e1b';
+          ctx.fillRect(px + 5, py + 5, 3, 3);
+          ctx.fillRect(px + 32, py + 5, 3, 3);
         } else if (ch === 'R') {
-          // Slate blue harbor roofs with golden trim
+          // Corrugated metal garage roof with hazard trim & skylights
           var isNorth = ty <= 6;
           ctx.fillStyle = isNorth ? PAL.roofAcademy : PAL.roofHouse;
           ctx.fillRect(px, py, TILE_PX, TILE_PX);
+          ctx.fillStyle = 'rgba(0, 0, 0, 0.22)';
+          for (var rr = 0; rr < TILE_PX; rr += 8) {
+            ctx.fillRect(px + rr, py, 3, TILE_PX - 4);
+          }
           ctx.fillStyle = PAL.roofTrim;
           ctx.fillRect(px, py + TILE_PX - 4, TILE_PX, 4);
-          ctx.fillStyle = PAL.ivory;
-          ctx.globalAlpha = 0.14;
-          ctx.fillRect(px + 4, py + 6, 32, 4);
-          ctx.fillRect(px + 4, py + 18, 32, 4);
-          ctx.globalAlpha = 1;
         } else if (ch === 'W') {
+          // Brushed steel garage bay wall with warm amber workshop windows
           ctx.fillStyle = PAL.wallHouse;
           ctx.fillRect(px, py, TILE_PX, TILE_PX);
           ctx.fillStyle = PAL.stoneWall;
           ctx.fillRect(px, py + TILE_PX - 6, TILE_PX, 6);
           if ((tx + ty) % 2 === 0) {
-            ctx.fillStyle = PAL.roofTrim;
-            ctx.fillRect(px + 10, py + 8, 20, 18);
+            ctx.fillStyle = '#1f2533';
+            ctx.fillRect(px + 8, py + 8, 24, 18);
             ctx.fillStyle = PAL.windowGlow;
-            ctx.fillRect(px + 13, py + 11, 14, 12);
-            ctx.fillStyle = PAL.stoneWall;
-            ctx.fillRect(px + 19, py + 11, 2, 12);
+            ctx.fillRect(px + 10, py + 10, 20, 14);
+            ctx.fillStyle = '#333b4f';
+            ctx.fillRect(px + 19, py + 10, 2, 14);
+            ctx.fillRect(px + 10, py + 16, 20, 2);
           }
         } else if (ch === 'D') {
-          ctx.fillStyle = PAL.wallHouse;
-          ctx.fillRect(px, py, TILE_PX, TILE_PX);
-          ctx.fillStyle = PAL.roofTrim;
-          ctx.fillRect(px + 7, py + 5, 26, 35);
+          // Roll-up steel shutter garage door
+          ctx.fillStyle = '#1f2533';
+          ctx.fillRect(px + 4, py + 4, 32, 36);
           ctx.fillStyle = PAL.door;
-          ctx.fillRect(px + 10, py + 8, 20, 32);
-          ctx.fillStyle = PAL.windowGlow;
-          ctx.fillRect(px + 24, py + 22, 4, 4);
+          ctx.fillRect(px + 6, py + 6, 28, 34);
+          ctx.fillStyle = '#252c3b';
+          for (var dd = 10; dd < 38; dd += 5) {
+            ctx.fillRect(px + 6, py + dd, 28, 2);
+          }
+          ctx.fillStyle = '#ff9e1b';
+          ctx.fillRect(px + 16, py + 32, 8, 3);
         } else if (ch === 'F') {
-          // Animated Clock Tower Centerpiece
-          ctx.fillStyle = PAL.path;
+          // Giant Central Arc-Reactor / Ignition Core (replaces clock tower!)
+          ctx.fillStyle = '#171c26';
           ctx.fillRect(px, py, TILE_PX, TILE_PX);
-          ctx.fillStyle = PAL.stoneWall;
+          ctx.fillStyle = '#2f3a4f';
           ctx.fillRect(px + 2, py + 2, TILE_PX - 4, TILE_PX - 4);
-          ctx.fillStyle = PAL.roofTrim;
-          ctx.fillRect(px + 5, py + 5, TILE_PX - 10, TILE_PX - 10);
-          ctx.fillStyle = PAL.ivory;
+          var fGlow = 0.55 + 0.45 * Math.sin(t * 4.5 + tx + ty);
+          var cGrad = ctx.createRadialGradient(px + 20, py + 20, 2, px + 20, py + 20, 16);
+          cGrad.addColorStop(0, '#ffffff');
+          cGrad.addColorStop(0.45, '#38e8ff');
+          cGrad.addColorStop(0.8, '#ff9e1b');
+          cGrad.addColorStop(1, 'rgba(56, 232, 255, 0)');
+          ctx.fillStyle = cGrad;
+          ctx.globalAlpha = 0.75 + fGlow * 0.25;
           ctx.beginPath();
-          ctx.arc(px + 20, py + 20, 11, 0, Math.PI * 2);
+          ctx.arc(px + 20, py + 20, 16, 0, Math.PI * 2);
           ctx.fill();
-          // Moving clock hands
-          var angle = t * 0.6;
-          ctx.strokeStyle = PAL.bg;
+          ctx.globalAlpha = 1;
+          ctx.strokeStyle = '#ffcb47';
           ctx.lineWidth = 2;
           ctx.beginPath();
-          ctx.moveTo(px + 20, py + 20);
-          ctx.lineTo(px + 20 + Math.cos(angle) * 7, py + 20 + Math.sin(angle) * 7);
-          ctx.stroke();
-          ctx.beginPath();
-          ctx.moveTo(px + 20, py + 20);
-          ctx.lineTo(px + 20 + Math.cos(angle * 0.2) * 5, py + 20 + Math.sin(angle * 0.2) * 5);
+          ctx.arc(px + 20, py + 20, 11, t * 2, t * 2 + Math.PI * 1.3);
           ctx.stroke();
         } else if (ch === 'L') {
-          // Golden Harbor Lantern Post
+          // Industrial caged halogen floodlight
           ctx.fillStyle = PAL.path;
           ctx.fillRect(px, py, TILE_PX, TILE_PX);
-          ctx.fillStyle = PAL.stoneWall;
-          ctx.fillRect(px + 17, py + 14, 6, 22);
-          ctx.fillStyle = PAL.roofTrim;
-          ctx.fillRect(px + 12, py + 5, 16, 11);
-          ctx.fillStyle = PAL.windowGlow;
-          ctx.fillRect(px + 15, py + 7, 10, 7);
-          var glowR = 30 + Math.sin(t * 3 + tx) * 3;
-          var grad = ctx.createRadialGradient(px + 20, py + 11, 2, px + 20, py + 11, glowR);
-          grad.addColorStop(0, 'rgba(255, 190, 85, 0.42)');
-          grad.addColorStop(1, 'rgba(255, 190, 85, 0)');
+          ctx.fillStyle = '#384359';
+          ctx.fillRect(px + 16, py + 12, 8, 24);
+          ctx.fillStyle = '#ff9e1b';
+          ctx.fillRect(px + 11, py + 5, 18, 9);
+          ctx.fillStyle = '#fff5cc';
+          ctx.fillRect(px + 13, py + 7, 14, 5);
+          var glowR = 34 + Math.sin(t * 3 + tx) * 4;
+          var grad = ctx.createRadialGradient(px + 20, py + 10, 2, px + 20, py + 10, glowR);
+          grad.addColorStop(0, 'rgba(255, 203, 71, 0.44)');
+          grad.addColorStop(1, 'rgba(255, 158, 27, 0)');
           ctx.fillStyle = grad;
           ctx.beginPath();
-          ctx.arc(px + 20, py + 11, glowR, 0, Math.PI * 2);
+          ctx.arc(px + 20, py + 10, glowR, 0, Math.PI * 2);
           ctx.fill();
         } else if (ch === 'B') {
+          // Steel briefing board with hazard header
           ctx.fillStyle = PAL.path;
           ctx.fillRect(px, py, TILE_PX, TILE_PX);
-          ctx.fillStyle = PAL.door;
-          ctx.fillRect(px + 18, py + 24, 4, 14);
-          ctx.fillStyle = PAL.roofTrim;
-          ctx.fillRect(px + 5, py + 6, 30, 20);
-          ctx.fillStyle = PAL.ivory;
-          ctx.fillRect(px + 8, py + 9, 24, 14);
-          ctx.fillStyle = PAL.stoneWall;
-          ctx.fillRect(px + 10, py + 12, 18, 2);
-          ctx.fillRect(px + 10, py + 17, 14, 2);
-        } else if (ch === 'P') {
-          ctx.fillStyle = PAL.path;
-          ctx.fillRect(px, py, TILE_PX, TILE_PX);
-          ctx.fillStyle = PAL.door;
+          ctx.fillStyle = '#2c3547';
           ctx.fillRect(px + 17, py + 24, 6, 14);
-          ctx.fillStyle = PAL.roofAcademy;
-          ctx.fillRect(px + 10, py + 8, 20, 18);
-          ctx.fillStyle = PAL.ivory;
-          ctx.fillRect(px + 14, py + 13, 12, 5);
-        } else if (ch === 'C') {
-          // Brass clockwork brazier / warm harbor lantern stand
+          ctx.fillStyle = '#ff9e1b';
+          ctx.fillRect(px + 4, py + 5, 32, 22);
+          ctx.fillStyle = '#111827';
+          ctx.fillRect(px + 6, py + 8, 28, 17);
+          ctx.fillStyle = '#38e8ff';
+          ctx.fillRect(px + 9, py + 11, 22, 2);
+          ctx.fillRect(px + 9, py + 16, 16, 2);
+        } else if (ch === 'P') {
+          // Pneumatic owl-mail dispatch terminal
           ctx.fillStyle = PAL.path;
           ctx.fillRect(px, py, TILE_PX, TILE_PX);
-          ctx.fillStyle = PAL.stoneWall;
-          ctx.fillRect(px + 10, py + 16, 20, 18);
-          ctx.fillStyle = PAL.roofTrim;
-          ctx.fillRect(px + 12, py + 10, 16, 8);
-          ctx.fillStyle = PAL.cauldron;
-          var pAlpha = 0.65 + 0.35 * Math.sin(t * 4);
-          ctx.globalAlpha = pAlpha;
-          ctx.fillRect(px + 14, py + 12, 12, 5);
-          ctx.globalAlpha = 1;
+          ctx.fillStyle = '#384359';
+          ctx.fillRect(px + 15, py + 22, 10, 16);
+          ctx.fillStyle = '#ff9e1b';
+          ctx.fillRect(px + 8, py + 6, 24, 18);
+          ctx.fillStyle = '#121826';
+          ctx.fillRect(px + 11, py + 9, 18, 11);
+          ctx.fillStyle = '#38e8ff';
+          ctx.fillRect(px + 14, py + 12, 12, 4);
+        } else if (ch === 'C') {
+          // Garage welding console / diagnostic terminal
+          ctx.fillStyle = PAL.path;
+          ctx.fillRect(px, py, TILE_PX, TILE_PX);
+          ctx.fillStyle = '#2a3345';
+          ctx.fillRect(px + 6, py + 12, 28, 22);
+          ctx.fillStyle = '#121722';
+          ctx.fillRect(px + 9, py + 14, 22, 12);
+          ctx.fillStyle = Math.sin(t * 6 + tx) > 0 ? '#38e8ff' : '#ff9e1b';
+          ctx.fillRect(px + 11, py + 17, 10, 4);
+          ctx.fillStyle = '#ff4757';
+          ctx.fillRect(px + 25, py + 17, 4, 4);
         } else if (ch === 'G') {
           ctx.fillStyle = PAL.path;
           ctx.fillRect(px, py, TILE_PX, TILE_PX);
@@ -3030,14 +3059,12 @@
             ctx.beginPath();
             ctx.arc(px + 20, py + 20, lr + 6, 0, Math.PI * 2);
             ctx.fill();
-            // Red laser barrier bars
             ctx.strokeStyle = '#ff6b81';
             ctx.lineWidth = 2;
             ctx.beginPath();
             ctx.moveTo(px + 4, py + 12); ctx.lineTo(px + 36, py + 12);
             ctx.moveTo(px + 4, py + 28); ctx.lineTo(px + 36, py + 28);
             ctx.stroke();
-            // Padlock icon
             ctx.fillStyle = '#fff5f5';
             ctx.fillRect(px + 14, py + 18, 12, 10);
             ctx.strokeStyle = '#fff5f5';
@@ -3046,13 +3073,13 @@
             ctx.arc(px + 20, py + 18, 4, Math.PI, 0);
             ctx.stroke();
           } else {
-            // Blue Unlocked Ancient Dungeon Portal
+            // Unlocked Cyan/Amber Plasma Warp Gate
             var r = 16 + Math.sin(t * 4) * 2;
             var pGrad = ctx.createRadialGradient(px + 20, py + 20, 3, px + 20, py + 20, r + 6);
-            pGrad.addColorStop(0, PAL.ivory);
-            pGrad.addColorStop(0.45, '#66d9ff');
-            pGrad.addColorStop(0.85, PAL.portalRing);
-            pGrad.addColorStop(1, 'rgba(102, 217, 255, 0)');
+            pGrad.addColorStop(0, '#ffffff');
+            pGrad.addColorStop(0.45, '#38e8ff');
+            pGrad.addColorStop(0.85, '#ff9e1b');
+            pGrad.addColorStop(1, 'rgba(56, 232, 255, 0)');
             ctx.fillStyle = pGrad;
             ctx.beginPath();
             ctx.arc(px + 20, py + 20, r + 6, 0, Math.PI * 2);
