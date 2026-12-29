@@ -1301,6 +1301,7 @@
             <option value="quantum_golem">Lv.36 クオンタムゴーレム（理科SCI_081以降）</option>
             <option value="cyber_sphinx">Lv.36 サイバースフィンクス（社会SOC_066以降）</option>
             <option value="cyber_overlord">Lv.40 電脳守護神・ゼロ（HP3800・B40Fボス）</option>
+            <option value="golden_myao">Lv.25 ゴールデン・ミャオ（超レア・経験値特大）</option>
           </select>
         </div>
         <button type="button" id="btn-bgm-toggle" class="btn-util is-active" onclick="toggleAudio()">
@@ -1549,7 +1550,7 @@
         <button type="button" id="btn-use-hero-gyoza" class="item-row-btn" onclick="useHeroGyoza()">
           <div>
             <div class="item-name">👑 ゆうしゃのぎょうざ</div>
-            <div class="item-desc">ソウのHPを100回復する（使用後、今の問題に戻ってカウント再開）</div>
+            <div class="item-desc">ソウのHPを250回復する（使用後、今の問題に戻ってカウント再開）</div>
           </div>
           <span id="modal-hero-gyoza-qty" class="item-qty">×0</span>
         </button>
@@ -2918,7 +2919,8 @@
       { id: 'plasma_dragon', name: 'プラズマ社会竜', lv: 36, maxHp: 132, atk: 28, exp: 112, sprite: 'plasma_dragon', subject: '社会', unitKeywords: [] },
       { id: 'quantum_golem', name: 'クオンタムゴーレム', lv: 36, maxHp: 145, atk: 30, exp: 120, sprite: 'quantum_golem', subject: '理科', unitKeywords: [], minIdPrefix: 'SCI_', minIdNum: 81 },
       { id: 'cyber_sphinx', name: 'サイバースフィンクス', lv: 36, maxHp: 120, atk: 26, exp: 102, sprite: 'cyber_sphinx', subject: '社会', unitKeywords: [], minIdPrefix: 'SOC_', minIdNum: 66 },
-      { id: 'cyber_overlord', name: '電脳守護神・ゼロ', lv: 40, maxHp: 3800, atk: 105, exp: 1100, sprite: 'cyber_overlord', subject: '社会', unitKeywords: [] }
+      { id: 'cyber_overlord', name: '電脳守護神・ゼロ', lv: 40, maxHp: 3800, atk: 105, exp: 1100, sprite: 'cyber_overlord', subject: '社会', unitKeywords: [] },
+      { id: 'golden_myao', name: 'ゴールデン・ミャオ', lv: 25, maxHp: 5, atk: 0, exp: 99999, sprite: 'slime', imageSrc: 'images/keikenchi.png', subject: '総合', unitKeywords: [], isRareExp: true }
     ];
 
     const QUIZ_BANK = [
@@ -3498,6 +3500,11 @@
                 outcome: 'win',
                 enemyUid: shared.battle && shared.battle.enemyUid ? shared.battle.enemyUid : null
               };
+            } else if (battleState.lastResult === 'ESCAPE') {
+              shared.battleResult = {
+                outcome: 'escape',
+                enemyUid: shared.battle && shared.battle.enemyUid ? shared.battle.enemyUid : null
+              };
             }
             shared.updatedAt = payload.updatedAt;
             extStore.setItem('sou_rpg_shared_state_v1', JSON.stringify(shared));
@@ -3643,11 +3650,28 @@
       const eBox = document.getElementById('enemy-sprite-box');
       const hBox = document.getElementById('hero-sprite-box');
       if (eBox) {
-        eBox.innerHTML = ENEMY_SVGS[enemy.sprite] || ENEMY_SVGS.slime;
-        const d3Ids = ['kairyu_frog','hana_slime','fuyugoshi_bat','okinawa_spirit','mitsudo_golem','taiyo_sphinx','sanmyaku_gargoyle','kanto_dragon','denryu_wolf','yokai_titan','hyoketsu_jelly','shio_ghost','hayabusa_tengu','netsu_golem','kuroshio_slime','cyber_mage','neon_dragon','circuit_phantom','pulse_runner','core_warp_mage','plasma_dragon','quantum_golem','cyber_sphinx'];
-        const boxPx = (enemy.id === 'book_golem' || enemy.id === 'magma_majin' || enemy.id === 'hoshi_majin' || enemy.id === 'cyber_overlord') ? '182px' : (d3Ids.includes(enemy.id) ? '152px' : '');
-        eBox.style.width = boxPx;
-        eBox.style.height = boxPx;
+        if (enemy.imageSrc) {
+          eBox.innerHTML = '';
+          const img = document.createElement('img');
+          img.src = enemy.imageSrc;
+          img.alt = enemy.name;
+          img.style.width = '185px';
+          img.style.height = '185px';
+          img.style.objectFit = 'contain';
+          img.style.borderRadius = '14px';
+          img.onerror = function () {
+            eBox.innerHTML = ENEMY_SVGS[enemy.sprite] || ENEMY_SVGS.slime;
+          };
+          eBox.appendChild(img);
+          eBox.style.width = '185px';
+          eBox.style.height = '185px';
+        } else {
+          eBox.innerHTML = ENEMY_SVGS[enemy.sprite] || ENEMY_SVGS.slime;
+          const d3Ids = ['kairyu_frog','hana_slime','fuyugoshi_bat','okinawa_spirit','mitsudo_golem','taiyo_sphinx','sanmyaku_gargoyle','kanto_dragon','denryu_wolf','yokai_titan','hyoketsu_jelly','shio_ghost','hayabusa_tengu','netsu_golem','kuroshio_slime','cyber_mage','neon_dragon','circuit_phantom','pulse_runner','core_warp_mage','plasma_dragon','quantum_golem','cyber_sphinx'];
+          const boxPx = (enemy.id === 'book_golem' || enemy.id === 'magma_majin' || enemy.id === 'hoshi_majin' || enemy.id === 'cyber_overlord') ? '182px' : (d3Ids.includes(enemy.id) ? '152px' : '');
+          eBox.style.width = boxPx;
+          eBox.style.height = boxPx;
+        }
         eBox.className = 'sprite-box is-idle';
       }
       if (hBox) {
@@ -3852,7 +3876,7 @@
         if (matched.length > 0) {
           sourcePool = matched;
         }
-      } else if (enemy.subject) {
+      } else if (enemy.subject && enemy.subject !== '総合') {
         // 2. キーワード指定がない敵は担当教科（社会 / 理科）で絞る
         const bySubj = QUIZ_BANK.filter(q =>
           q.subject === enemy.subject || (q.category && q.category.startsWith(enemy.subject))
@@ -3986,7 +4010,13 @@
       const eBox = document.getElementById('enemy-sprite-box');
       const variance = Math.floor(Math.random() * 5) - 2;
       let dmg = Math.max(8, hero.atk + variance);
-      if (isCrit) {
+      if (enemy.isRareExp === true) {
+        dmg = 1;
+        setLog(`正解！ とてもかたい！ ${enemy.name}に 1 のダメージ！`);
+        if (isCrit) {
+          await showTelop(`CRITICAL HIT!`, 'is-crit', 620);
+        }
+      } else if (isCrit) {
         dmg = Math.round(dmg * 1.2);
         setLog(`クリティカルヒット！（${elapsedSec.toFixed(1)}秒で正解） ${enemy.name}に ${dmg} のダメージ！`);
         await showTelop(`CRITICAL HIT! (+20% DMG)`, 'is-crit', 620);
@@ -4025,6 +4055,43 @@
       battleState.phase = 'ANIMATING';
       setChoicesLocked(true);
       updateTurnBadge(`ENEMY TURN`, true);
+
+      if (enemy.isRareExp === true) {
+        if (battleState.turn >= 5) {
+          setLog(`💨 ${enemy.name}は ものすごい速さで 逃げ出してしまった！`);
+          await showTelop(`💨 ${enemy.name}は ものすごい速さで 逃げ出してしまった！`, 'is-enemy-turn', 1100);
+          battleState.phase = 'ESCAPE';
+          battleState.lastResult = 'ESCAPE';
+          stopTimerLoop();
+          await persistGameState();
+
+          const rModal = document.getElementById('result-modal');
+          const rTitle = document.getElementById('result-title');
+          const rBadge = document.getElementById('result-badge');
+          const rBody = document.getElementById('result-body');
+          const rLvBox = document.getElementById('result-levelup-box');
+          const nextBtn = document.getElementById('btn-return-after-battle');
+          if (rTitle) {
+            rTitle.textContent = `逃げられてしまった…`;
+            rTitle.className = 'modal-title is-primary';
+          }
+          if (rBadge) rBadge.textContent = 'ESCAPE';
+          if (rBody) rBody.textContent = `${enemy.name}は ものすごい速さで 逃げ出してしまった！`;
+          if (rLvBox) rLvBox.style.display = 'none';
+          if (nextBtn) {
+            nextBtn.textContent = 'ダンジョンへ戻る';
+            nextBtn.style.display = 'inline-flex';
+          }
+          if (rModal) rModal.classList.add('is-open');
+          return;
+        }
+        const remainTurns = 5 - battleState.turn;
+        setLog(`🐾 ${enemy.name}は ブルブル おびえている！（あと${remainTurns}ターンで逃げ出しそうだ！）`);
+        await waitMs(700);
+        battleState.turn += 1;
+        renderQuizTurn();
+        return;
+      }
 
       setLog(`${enemy.name}の こうげき！`);
       await showTelop(`${enemy.name}の こうげき！`, 'is-enemy-turn', 820);
@@ -4226,7 +4293,7 @@
       if ((hero.hero_gyoza || 0) <= 0 || hero.hp >= hero.maxHp) return;
       hero.hero_gyoza -= 1;
       const prevHp = hero.hp;
-      hero.hp = Math.min(hero.maxHp, hero.hp + 100);
+      hero.hp = Math.min(hero.maxHp, hero.hp + 250);
       const healed = hero.hp - prevHp;
       updateHUD();
       await persistGameState();
@@ -4399,7 +4466,7 @@
     async function executeNijouSwordSlash(isPerfect) {
       const ss = battleState.swordState;
       const count = ss.correctCount;
-      const dmg = calcSwordDamage(count);
+      const dmg = enemy.isRareExp === true ? 1 : calcSwordDamage(count);
       ss.active = false;
       ss.waitingOk = false;
 
@@ -4590,7 +4657,7 @@
       const multipliers = [1.0, 1.5, 2.25, 3.375];
       const mult = multipliers[bs.correctCount] || 1.0;
       const multLabel = bs.correctCount === 3 ? '3.38' : mult.toFixed(2).replace(/\.00$/, '');
-      const dmg = Math.round(hero.atk * mult);
+      const dmg = enemy.isRareExp === true ? 1 : Math.round(hero.atk * mult);
 
       battleState.phase = 'ANIMATING';
       setChoicesLocked(true);
@@ -4638,7 +4705,17 @@
 
       hero.wins += 1;
       hero.battles += 1;
-      hero.exp += enemy.exp;
+      let gainExp = enemy.exp;
+      if (enemy.isRareExp === true) {
+        let total = 0;
+        let req = hero.nextExp;
+        for (let i = 0; i < 10; i++) {
+          total += req;
+          req = Math.round(req * 1.45);
+        }
+        gainExp = total;
+      }
+      hero.exp += gainExp;
 
       let dropMsg = '';
       if (hero.wins % 2 === 1) {
@@ -4691,7 +4768,7 @@
         rTitle.className = 'modal-title is-positive';
       }
       if (rBadge) rBadge.textContent = 'VICTORY';
-      if (rBody) rBody.textContent = `${enemy.exp} EXP をかくとく！${dropMsg}`;
+      if (rBody) rBody.textContent = `${gainExp} EXP をかくとく！${dropMsg}`;
       if (rLvBox && rLvTxt) {
         if (leveledUp) {
           rLvBox.style.display = 'block';
